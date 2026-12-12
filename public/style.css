@@ -215,6 +215,13 @@ nav>button{width:var(--control);height:max(36px,var(--control));font-size:calc(v
 #narrate{margin:0 .6em 0 .16em;position:relative;color:var(--brown)}
 #narrate:before{content:"";position:absolute;width:82%;aspect-ratio:1;border-radius:50%;background:var(--cream);z-index:-1}
 #narrate svg{width:46%;height:46%}
+#soundtrack{margin:0 .45em 0 -.45em;color:var(--gold)}
+#soundtrack svg{width:62%;height:62%}
+#soundtrack[aria-pressed="false"]{color:var(--cream)}
+#soundtrack[aria-pressed="false"]:after{
+  content:"";position:absolute;background:currentColor;width:.8em;height:2px;
+  transform:rotate(43deg);box-shadow:0 1px 1px var(--brown)
+}
 #dots{height:100%}
 .dot{
   width:var(--gap);height:max(38px,100%);position:relative;
@@ -281,6 +288,8 @@ nav>button{width:var(--control);height:max(36px,var(--control));font-size:calc(v
   #number{top:82.35%;left:50%;font-size:min(5cqw,2.83cqh)}
   nav{height:8.1cqh;bottom:max(.65cqh,calc(env(safe-area-inset-bottom) - 1.6cqh));--dot:clamp(6px,1.94cqw,12px);--gap:4.58cqw;--active:15cqw;--control:9.7cqw}
   #narrate{margin:0 1.1cqw}
+  nav:has(#soundtrack:not([hidden])){--gap:4cqw;--active:13cqw;--control:9cqw}
+  #soundtrack{margin:0 1.1cqw 0 0}
   #prev svg,#next svg{
     padding:.15em;border-radius:50%;
     background:#311807b3;stroke-width:2.5;

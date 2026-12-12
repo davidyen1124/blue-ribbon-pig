@@ -6,6 +6,8 @@ import { prepareTurn, clearTurn } from './page-turn.js'
 const byId = id => document.getElementById(id)
 const reader = byId('reader')
 const voice = byId('voice')
+const music = byId('music')
+const soundtrack = byId('soundtrack')
 const stage = byId('stage')
 const progress = document.createElement('input')
 progress.type = 'range'
@@ -22,6 +24,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const ending = pages.length + 1
 let page = 0
 let listenAgain = false
+let musicEnabled = true
 let progressFrame, noticeTimeout, drag, motion
 
 function notify(message) {
@@ -68,7 +71,7 @@ function showPage(n) {
 }
 
 // In listen mode the audio is the clock, including while paused or seeking.
-// Silent reading uses its own one-shot clock and never advances the page.
+// Self-reading uses its own one-shot clock, independent of the instrumental.
 let mounted, silentFrame, useAudio = false
 function paint(time) {
   if (mounted!==page) return
@@ -249,15 +252,17 @@ function render(n,initial=false) {
 // Keep the audio timeline authoritative even after seeking or tab suspension.
 // Each recorded chapter has a 900ms lead-in to let its page open.
 function updateProgress() {
-  if (!page || page===ending) return
+  if (!page || (page===ending && !useAudio)) return
   const time = voice.currentTime
   if (!voice.paused && !voice.seeking) {
-    const active = Math.min(pages.length, cues.findLastIndex(start => start <= time + .001) + 1)
+    // The last cue opens the closing illustration while the trio plays out.
+    const active = cues.findLastIndex(start => start <= time + .001) + 1
     if (active && active !== page) render(active)
   }
   const start = cues[page-1]
-  const end = cues[page]
   if (useAudio) paint(time-start)
+  if (page===ending) return
+  const end = cues[page]
   const fraction = Math.max(0, Math.min(1, (time-start)/(end-start)))
   progress.value = Math.round(fraction * 1000)
   progress.style.setProperty('--done', fraction * 100 + '%')
@@ -269,27 +274,50 @@ function tick() {
   if (!voice.paused) progressFrame = requestAnimationFrame(tick)
 }
 function syncControl() {
+  soundtrack.hidden = !page || listenAgain
+  soundtrack.setAttribute('aria-pressed', String(!music.paused))
+  soundtrack.title = music.paused ? '播放背景音樂' : '暫停背景音樂'
   if (voice.ended) setControl(narration, 'again', '從頭再聽')
   else if (voice.paused) setControl(narration, 'play', '播放旁白')
   else setControl(narration, 'pause', '暫停旁白')
 }
-function play() {
-  if (voice.error) {
-    voice.load()
-    voice.currentTime = cues[page - 1]
+// Use native media on iOS, including browsers without the Audio Session API.
+// Release the session while idle and request playback on the next user gesture.
+function audioCategory(type) {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = type
+  } catch { /* Native media can still play when session changes are unavailable. */ }
+}
+function idle() {
+  if (music.paused && voice.paused) audioCategory('ambient')
+  syncControl()
+}
+function play(track = voice) {
+  if (track===voice) music.pause()
+  if (track.error) {
+    track.load()
+    if (track===voice) track.currentTime = cues[page - 1]
   }
-  voice.play().catch(error => {
+  audioCategory('playback')
+  track.play().catch(error => {
     if (error.name !== 'AbortError') notify('無法播放，請再按一次播放鍵。')
-    syncControl()
+    idle()
   })
 }
 function go(n, listen = !voice.paused) {
   if (n < 0 || n > ending) return
-  if (!n) listenAgain = false
-  useAudio = Boolean(n && n!==ending && listen)
+  const startReading = n && !listen && !listenAgain && (!page || page===ending)
+  if (!n) {
+    listenAgain = false
+    music.pause()
+    music.currentTime = 0
+  }
+  useAudio = Boolean(n && listen)
+  if (useAudio) listenAgain = true
   if (!useAudio) voice.pause()
   render(n)
-  if (n===ending) return
+  if (startReading && musicEnabled && music.paused) play(music)
+  if (n===ending && !useAudio) return
   voice.currentTime = cues[Math.max(0, n - 1)]
   if (useAudio && voice.paused) play()
   updateProgress()
@@ -323,6 +351,13 @@ restart.onclick = () => go(1, listenAgain)
 byId('prev').onclick = () => step(-1)
 next.onclick = () => step(1)
 narration.onclick = toggleVoice
+soundtrack.onclick = () => {
+  musicEnabled = music.paused
+  if (musicEnabled) play(music)
+  else music.pause()
+}
+music.onplay = syncControl
+music.onpause = idle
 voice.onplay = () => {
   if (voice.paused || !page || page===ending) return
   listenAgain = true
@@ -335,10 +370,11 @@ voice.onplay = () => {
 voice.onpause = () => {
   cancelAnimationFrame(progressFrame)
   updateProgress()
-  syncControl()
+  idle()
 }
 voice.onended = () => {
   if (page===pages.length && voice.ended) go(ending, false)
+  if (page===ending) useAudio = false
 }
 voice.onseeked = voice.ontimeupdate = updateProgress
 
@@ -409,4 +445,5 @@ reader.onpointercancel = () => {
   drag = null
 }
 
+idle()
 render(0,true)

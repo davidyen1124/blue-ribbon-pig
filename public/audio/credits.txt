@@ -1,0 +1,16 @@
+兩個人的早餐 / Breakfast for Two
+Original score for 藍帶豬排 · 哼哼繪本
+
+Piano — Salamander Grand Piano v3 by Alexander Holm, SFZ remapping by kinwie.
+https://github.com/sfzinstruments/SalamanderGrandPiano
+Creative Commons Attribution 3.0 · https://creativecommons.org/licenses/by/3.0/
+
+Pizzicato double bass — VSCO 2 Community Edition by Versilian Studios.
+https://github.com/sgossner/VSCO-2-CE
+Soft mallet vibraphone — Versilian Community Sample Library, Versilian Studios
+and contributors. https://github.com/sgossner/VCSL
+Both CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Individual notes were trimmed, tuned, shaped, sequenced and mixed in stereo
+with room reflections. These recordings supply the instrument sounds.
+The performers did not play this arrangement as a group.
