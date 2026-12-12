@@ -7,7 +7,7 @@
       { "key": "Referrer-Policy", "value": "no-referrer" },
       { "key": "Content-Security-Policy", "value": "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'" }
     ]},
-    { "source": "/(art|audio|fonts)/(.*)", "headers": [
+    { "source": "/(art|audio|fonts|paper)/(.*)", "headers": [
       { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
     ]}
   ]

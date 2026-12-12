@@ -68,4 +68,4 @@ room.forEach((channel,c) => {
   }
   for(let i=0;i<length;i++) samples.writeInt16LE(Math.round(Math.tanh(channel[i])*9500),i*4+c*2)
 })
-execFileSync('ffmpeg',['-v','error','-y','-f','s16le','-ar',String(rate),'-ac','2','-i','pipe:0','-codec:a','libmp3lame','-b:a','128k','-metadata','title=阿排的早餐圓舞曲','public/audio/waltz.mp3'],{input:samples})
+execFileSync('ffmpeg',['-v','error','-y','-f','s16le','-ar',String(rate),'-ac','2','-i','pipe:0','-codec:a','libmp3lame','-b:a','128k','-metadata','title=阿排的早餐圓舞曲','production/first-edition/audio/waltz.mp3'],{input:samples})
