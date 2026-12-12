@@ -1,4 +1,4 @@
-import { players, playbill } from './players.js'
+import { asset, players, playbill } from './players.js'
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -35,7 +35,7 @@ function file(src) {
   return files.get(src)
 }
 function image(name) {
-  return file('paper/'+name+'.webp')
+  return file(asset(name))
 }
 export function preload(n) {
   if (!sets[n]) return

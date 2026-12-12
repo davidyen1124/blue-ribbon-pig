@@ -3,7 +3,12 @@
 // keep a held object on the same trajectory as its actor, even during a drag.
 import { perform, cast, sources } from './scenes.js'
 
-const asset = name => typeof name === 'number' ? 'players/'+name+'.webp' : 'paper/'+name+'.webp'
+// Both editions must request the revised prints even with cached artwork.
+const revised = new Set([9,10,'pig9','pig10'])
+export function asset(name) {
+  const folder = typeof name === 'number' ? 'players/' : 'paper/'
+  return folder+name+'.webp'+(revised.has(name)?'?v=2':'')
+}
 
 export function playbill(page) {
   return sources[page].map(asset)
@@ -21,12 +26,12 @@ function layer(name) {
 
 // The printed poses don't all split at the centre of their 1254px sheet.
 // Cut along transparent gutters, measured separately for the two rows.
-// In particular, the ears on page 9 begin above the halfway point.
+// The first row on page 9 is shorter than the full reveal below it.
 const gutters = {
   3:  {columns:[622,593]},
   4:  {row:623},
   8:  {row:618},
-  9:  {row:600,columns:[626,626]},
+  9:  {row:600,columns:[626,627]},
   10: {row:619},
   12: {columns:[627,602]},
   13: {columns:[627,619]}
@@ -65,7 +70,7 @@ function puppet(art,name) {
   let last, lastCell, unit
   // The anchor is the bottom centre of the square print. Artwork in sheets
   // is selected with a discrete cut, like replacing a stop-motion puppet.
-  return function pose(source,cell,x,y,size,angle=0,opacity=1,mirror=false) {
+  return function pose(source,cell,x,y,size,angle=0,opacity=1,mirror=false,scaleY=1) {
     // WebKit rasterizes a filtered layer at its layout size. Give an actor
     // entering from zero a larger backing as it grows, even after a seek.
     if (!unit || size>unit) {
@@ -82,7 +87,7 @@ function puppet(art,name) {
       last = source
       lastCell = cell
     }
-    el.style.transform = 'translate3d('+x*100/unit+'%,'+y*100/unit+'%,0) rotate('+angle+'deg) scale('+(mirror?-1:1)*size/unit+','+size/unit+')'
+    el.style.transform = 'translate3d('+x*100/unit+'%,'+y*100/unit+'%,0) rotate('+angle+'deg) scale('+(mirror?-1:1)*size/unit+','+scaleY*size/unit+')'
     el.style.opacity = opacity
   }
 }
