@@ -5,15 +5,15 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 // Cutouts use percentages of the paper stage, measured from its lower left.
 // Each is a rigid leaf with its own hinge and natural resting angle.
 const sets = [
-  ['kitchen', ['chef',10,14,80,86], ['whisk',-3,4,46,22], ['plate',46,2,55,34]],
+  ['kitchen', ['chef',10,14,80,86], ['plate',46,2,55,34]],
   ['barn', ['pig1',9,6,93,91], ['flowers',64,0,34,29]],
-  ['kitchen', ['pig2',10,6,80,89], ['toast',69,2,29,23], ['whisk',-1,6,34,17]],
+  ['kitchen', ['pig2',10,6,80,89], ['toast',69,2,29,23]],
   ['taipei', ['pig3',14,12,79,85], ['toaster',1,2,32,32]],
   ['campus', ['pig4',11,11,84,85], ['phone',-2,2,37,34]],
-  ['school', ['pig5',8,11,89,87], ['whisk',54,3,44,19]],
-  ['school', ['pig6',10,9,83,78], ['egg',58,66,24,19], ['whisk',-2,3,43,18]],
-  ['school', ['pig7',3,10,94,86], ['whisk',50,3,44,19]],
-  ['kitchen', ['pig8',10,13,76,80], ['ham',1,60,24,24], ['cheese',75,55,26,27], ['whisk',-1,4,43,17]],
+  ['school', ['pig5',8,11,89,87]],
+  ['school', ['pig6',10,9,83,78], ['egg',58,66,24,19]],
+  ['school', ['pig7',3,10,94,86]],
+  ['kitchen', ['pig8',10,13,76,80], ['ham',1,60,24,24], ['cheese',75,55,26,27]],
   ['kitchen', ['pig9',3,2,95,89]],
   ['kitchen', ['pig10',8,9,85,89], ['breakfast',60,-2,40,36]]
 ]

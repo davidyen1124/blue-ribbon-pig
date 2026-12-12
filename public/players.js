@@ -19,6 +19,41 @@ function layer(name) {
   return [hinge,stage]
 }
 
+// The printed poses don't all split at the centre of their 1254px sheet.
+// Cut along transparent gutters, measured separately for the two rows.
+// In particular, the ears on page 9 begin above the halfway point.
+const gutters = {
+  3:  {columns:[622,593]},
+  4:  {row:623},
+  8:  {row:618},
+  9:  {row:600,columns:[626,626]},
+  10: {row:619},
+  12: {columns:[627,602]},
+  13: {columns:[627,619]}
+}
+
+function selectPrint(el,source,cell) {
+  el.style.backgroundImage = 'url('+asset(source)+')'
+  if (cell<0) {
+    el.style.inset = '0'
+    el.style.backgroundSize = 'contain'
+    el.style.backgroundPosition = 'center bottom'
+    return
+  }
+  const lower = cell>1, right = cell%2===1
+  const split = gutters[source]
+  const midX = (split?.columns?.[Number(lower)] ?? 627)/1254
+  const midY = (split?.row ?? 627)/1254
+  const w = right ? 1-midX : midX
+  const h = lower ? 1-midY : midY
+  // Fit the whole rectangular frame on the square stage without stretching it.
+  const scale = Math.max(w,h)
+  const margin = (1-w/scale)*50
+  el.style.inset = ((1-h/scale)*100)+'% '+margin+'% 0'
+  el.style.backgroundSize = 100/w+'% '+100/h+'%'
+  el.style.backgroundPosition = (right?'100%':'0')+' '+(lower?'100%':'0')
+}
+
 function puppet(art) {
   const el = document.createElement('div')
   el.className = 'actor'
@@ -40,17 +75,10 @@ function puppet(art) {
       el.style.top = -unit+'%'
     }
     if (last!==source || lastCell!==cell) {
-      cutout.style.backgroundImage = 'url('+asset(source)+')'
-      last = source
+      selectPrint(cutout,source,cell)
       el.dataset.art = source
-      cutout.style.backgroundSize = cell<0?'contain':'200% 200%'
-      cutout.style.backgroundPosition = cell<0?'center bottom':
-        (cell%2?'100%':'0')+' '+(cell>1?'100%':'0')
-      // The gutters on these photographed sheets sit just off the centre line.
-      const inset = cell<0 ? 0 : (source===9 ? 2.8 : source===12 ? 2.4 : .6)
-      cutout.style.clipPath = cell<0?'none':'inset('+
-        [cell<2?0:inset,cell%2?0:inset,cell<2?inset:0,cell%2?inset:0].join('% ')+'%)'
       el.dataset.pose = cell
+      last = source
       lastCell = cell
     }
     el.style.transform = 'translate3d('+x*100/unit+'%,'+y*100/unit+'%,0) rotate('+angle+'deg) scale('+(mirror?-1:1)*size/unit+','+size/unit+')'

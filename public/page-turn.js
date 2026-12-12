@@ -7,29 +7,6 @@ const ctx = canvas.getContext('2d')
 const book = byId('reader')
 const portrait = matchMedia('(max-aspect-ratio: 1/1)')
 const {abs, sin, cos, PI} = Math
-const badge = new Image()
-badge.src = 'art/logo.webp'
-let stamp
-
-// The pig stamp is a luminance mask on the typeset page.
-function drawStamp(g, box) {
-  if (!badge.naturalWidth) return
-  if (!stamp) {
-    stamp = surface(240,160)
-    const ink = stamp.getContext('2d')
-    ink.drawImage(badge,0,0,240,160)
-    const pixels = ink.getImageData(0,0,240,160)
-    const {data} = pixels
-    for (let i=0;i<data.length;i+=4) {
-      data[i+3] = data[i]
-      data[i] = 8
-      data[i+1] = 38
-      data[i+2] = 129
-    }
-    ink.putImageData(pixels,0,0)
-  }
-  g.drawImage(stamp,...box)
-}
 
 function surface(w,h) {
   const c = document.createElement('canvas')
@@ -61,9 +38,6 @@ function copyInk(g, bounds, x0, y0) {
   }
   g.save()
   g.globalCompositeOperation = 'multiply'
-  drawImage(byId('sketch'))
-  drawStamp(g,rect(byId('brand').firstElementChild))
-  drawType(byId('brand').lastElementChild)
   if (!byId('leaf').hidden) {
     const title = byId('heading')
     drawType(title)

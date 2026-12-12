@@ -38,7 +38,6 @@ function setControl(button, symbol, label) {
 function print(n) {
   byId('front').hidden = !!n
   byId('leaf').hidden = !n
-  byId('printing').classList.toggle('reading', !!n)
   if (!n) return
   const {title,lines} = pages[n-1]
   byId('number').textContent = String(n).padStart(2,'0')
@@ -216,7 +215,6 @@ function render(n,initial=false) {
   page = n
   reader.dataset.page = n
   byId('prev').hidden = next.hidden = narration.hidden = !n
-  byId('brand').disabled = !n
   if (n === pages.length) setControl(next, 'home', '回到封面')
   else setControl(next, 'chevron', '下一頁')
   Array.from(dots.children).forEach((marker,i) => {
@@ -303,7 +301,6 @@ for (const [i, title] of ['封面', ...pages.map(p => p.title)].entries()) {
   marker.append(dot)
   dots.append(marker)
 }
-byId('brand').onclick = () => go(0)
 byId('listen').onclick = () => go(1, true)
 byId('read').onclick = () => go(1, false)
 byId('prev').onclick = () => step(-1)

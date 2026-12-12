@@ -18,12 +18,12 @@ export const linesAt = [
 
 // Extra sheets and individual prints, then the order from back to front.
 export const sources = [
-  ['chef','plate','whisk'], ['things'], ['props','pig2',13,15], [12],
+  ['chef','plate'], ['things'], ['props','pig2',13,15], [12],
   ['pig4','things'], [11], ['props','pig6',13,15], ['pig7'],
   [11,14,'props','pig8'], ['pig9'], [11,13,'pig10','things']
 ]
 export const cast = [
-  ['chef','whisk','plate'], ['pig1','flowers'], ['mum','pig2','egg'],
+  ['chef','plate'], ['pig1','flowers'], ['mum','pig2','egg'],
   ['pig3','bread','toaster','bills'], ['pig4','dad','phone'],
   ['principal','ribbon','pig5'], ['principal','pig6','toast','egg'],
   ['pig7'], ['butter','pig8','ham','cheese','crumbs'],
@@ -32,14 +32,13 @@ export const cast = [
 
 // pose(sheet, quadrant, horizontal centre, baseline, size, degrees, opacity, mirrored)
 // A negative quadrant selects a single full-resolution cutout.
-function kitchen(t,{chef,plate,whisk},ink) {
+function kitchen(t,{chef,plate},ink) {
   const mix = chatter(t,.15,1.7,4)
   const tilt = pulse(t,1.6,2.18)
   const pose = t<1.69 ? 0 : t<2.32 ? 1 : t<3.18 ? 2 : 3
-  chef(0,pose,49,87-3*tilt,87,mix*4-tilt*5)
+  chef(0,pose,49,87-2*tilt,83,mix*4-tilt*5)
   const serve = ease(t,2.97,3.56)
   plate('plate',-1,76,98-hop(t,3.07,3.74,5),49+5*serve,3*(1-serve))
-  whisk('whisk',-1,20,96,42,0,ease(t,3.19,3.64))
   crumbs(ink,t,1.67,29,66,.86,true)
   stars(ink,t,2.08,29,38,18)
   rays(ink,t,3.45,80,69,31,9)
@@ -92,7 +91,7 @@ function firstEgg(t,{mum,pig2,egg},ink) {
   const search = t>5.01 && t<5.94
   const served = t>12.51
   const size = 82-5*wind-6*hit+5*ease(t,7.54,7.8)-25*join
-  mum(13,t<11.96||served?2:3,85-11*join,91-hop(t,11.89,12.5,5),62*join,-4*join-3*wobble,join)
+  mum(13,t<11.96||served?2:3,84-12*join,91-hop(t,11.89,12.5,5),62*join,-4*join-3*wobble,join)
   if (served || search) pig2(15,served?1:0,49-20*join,94,size,-4*look)
   else pig2(landed?'pig2':2,landed?-1:pose,49-3*toss-20*join,94-hop(t,4.5,5.12,6),
     size,-4*wind+8*toss-7*look-3*wobble)
@@ -100,10 +99,12 @@ function firstEgg(t,{mum,pig2,egg},ink) {
     egg('props',0,54+4*wind,91-hop(t,2.44,2.72,2)-hop(t,3.02,3.3,2),28,-3+7*wind)
   } else if (t<5.44) {
     const a=phase(t,4.58,5.44)
-    egg('props',0,79-15*a,47-58*a-hop(t,4.58,5.44,17),26,-23+327*a)
+    const size = 26*(1-ease(t,4.78,5.33))
+    egg('props',0,76-17*a,34-30*a+size*.5-hop(t,4.58,5.44,5),size,-23+327*a)
   } else {
     const fall = phase(t,6.62,7.21)
-    egg('props',0,63-9*fall,-1+29*fall*fall+5*hit,34,24*(1-fall)+9,landed?0:1)
+    const size = 34*fall
+    egg('props',0,63-9*fall,4+7*fall*fall+size*.5+5*hit,size,24*(1-fall)+9,landed?0:1)
   }
   rays(ink,t,4.62,73,44,45,11)
   rays(ink,t,7.14,32,23,-53,12)
@@ -120,7 +121,7 @@ function rent(t,{pig3,bread,toaster,bills},ink) {
   pig3(3,pose,55,92-shock-idea,78+4*sip+4*ease(t,11.37,11.63),
     5*sip+3*panic-5*pulse(t,8.88,10.61)-chatter(t,12.38,13.49,3)*3)
   const drop=ease(t,4.26,5.08)
-  bills(12,2,84-6*drop,51+44*drop-hop(t,5.04,5.32,4),31,36-46*drop,drop*(1-ease(t,10.84,11.38)))
+  bills(12,2,80-2*drop,51+44*drop-hop(t,5.04,5.32,4),31,36-46*drop,drop*(1-ease(t,10.84,11.38)))
   const popped=hop(t,6.17,7.24,32)+hop(t,7.24,7.64,7)+hop(t,11.34,12.45,31)
   bread(12,1,17,89-popped-6*ease(t,6.11,6.38),21,-5+popped*.52)
   toaster(12,0,18,99-hop(t,6.12,6.39,2),32)
@@ -137,9 +138,9 @@ function phoneCall(t,{pig4,dad,phone},ink) {
   const talk = chatter(t,.97,3.08,5)+chatter(t,8.62,11.04,5)
   const whisper = chatter(t,6.09,7.36,3)+chatter(t,12.19,14.59,4)
   const spy = t>5.62 && t<8.5
-  pig4(spy?'pig4':4,spy?-1:t<8.5?0:2,52-26*enter+5*reply,91-2*talk,
+  pig4(spy?'pig4':4,spy?-1:t<8.5?0:2,52-24*enter+5*reply,91-2*talk,
     82-31*enter+14*reply+5*secret,-3*talk+4*secret-2*reply)
-  dad(4,t<11.94?1:3,97-25*enter,91-2*whisper-hop(t,4,4.71,7),
+  dad(4,t<11.94?1:3,95-25*enter,91-2*whisper-hop(t,4,4.71,7),
     59*enter-13*reply+5*secret,-5*secret-3*whisper,enter)
   phone('things',0,27+21*enter,99-hop(t,1.1,1.55,5)-hop(t,3.5,3.97,4),28,3*talk-3*whisper)
   rays(ink,t,1.54,21,38,-38)
@@ -156,12 +157,12 @@ function award(t,{principal,ribbon,pig5},ink) {
   const pride = pulse(t,8.93,10.88)
   const surprised = hop(t,3.44,4.08,10)+hop(t,4.08,4.45,3)+hop(t,9.98,10.56,5)
   const height = 65+9*lift+3*pride
-  principal(5,t<2.62?0:1,35,92-announce*1.6,height)
+  principal(5,t<2.62?0:1,39,92-announce*1.6,height)
   const length = 43*show+6*pride
   // Fix the top of the banner to the headmaster's raised fist.
   const angle = (1-show)*-28+Math.sin(5*(t-3))*7*Math.exp(-Math.max(t-3,0)*.37)+pride*7
-  ribbon(11,0,35-height*.215-length*Math.sin(angle*Math.PI/180),92-announce*1.6-height*.806+length,length,angle,show)
-  pig5(5,t<3.53?2:3,72,95-surprised,55+5*show+5*pride,4*pride)
+  ribbon(11,0,39-height*.215-length*Math.sin(angle*Math.PI/180),92-announce*1.6-height*.806+length,length,angle,show)
+  pig5(5,t<3.53?2:3,71,95-surprised,55+5*show+5*pride,4*pride)
   stars(ink,t,3.04,20,51,16)
   rays(ink,t,3.61,85,39,46)
   stars(ink,t,9.02,22,51,18)
@@ -179,9 +180,9 @@ function secondEgg(t,{principal,pig6,toast,egg},ink) {
     pig6('pig6',-1,51,94,84-3*duck)
   } else if (t>=4.72 && t<9.71) {
     const idea = t>=6.39
-    pig6(15,idea?3:2,32,93-hop(t,6.28,6.89,6),62+5*pulse(t,7.59,9.54),-3*pulse(t,4.75,5.92))
+    pig6(15,idea?3:2,34,93-hop(t,6.28,6.89,6),62+5*pulse(t,7.59,9.54),-3*pulse(t,4.75,5.92))
   } else {
-    pig6(6,pose,31+10*reach,92-4*flip-6*reach,63+10*reach,5*flip)
+    pig6(6,pose,33+8*reach,92-4*flip-6*reach,63+10*reach,5*flip)
   }
   const lift = ease(t,9.71,11.42)
   toast('props',1,59+17*lift,63-18*lift-hop(t,9.71,11.42,13),
@@ -190,14 +191,15 @@ function secondEgg(t,{principal,pig6,toast,egg},ink) {
     egg('props',0,36,90-hop(t,1.6,1.96,2.6)-hop(t,2,2.33,2),17)
   } else if (t<4.59) {
     const up = phase(t,3.37,4.59)
-    egg('props',0,52+17*up,55-62*up-hop(t,3.37,4.59,18),22,20+410*up)
+    egg('props',0,52+16*up,55-35*up-hop(t,3.37,4.59,7),21,20+340*up)
   } else {
     // Hold the egg high in slow motion during the explanation.
-    const hang = ease(t,5.15,6.24)
+    const hang = ease(t,4.59,6.24)
     const fall = phase(t,10.42,11.57)
     const jiggle = hop(t,11.57,11.82,1.35)+hop(t,11.82,11.94,1)
-    egg('props',0,64+11*hang+Math.sin(t*2)*3*(1-fall),-6+25*hang+20*fall**2-jiggle+2*duck,
-      21,350*hang-13*Math.sin(t*3)*(1-fall)+9*fall)
+    const tilt = (1-fall)*hang
+    egg('props',0,68+7*hang+Math.sin(t*2)*3*tilt,20+19*fall**2-jiggle+2*duck,
+      21,-13*Math.sin(t*3)*tilt+9*fall)
   }
   rays(ink,t,3.62,53,41,39)
   rays(ink,t,4.33,86,43,61,8)
@@ -242,8 +244,13 @@ function tumble(t,{pig8,butter,ham,cheese,crumbs:tray},ink) {
   const roll = ease(t,10.2,12.91)
   const impact = ease(t,12.56,13.09)
   const pat = ease(t,4.8,5.73)
-  butter(11,1,87-26*pat-44*skid,98-hop(t,6.65,7.61,22),23,skid*-290,pat*(1-ease(t,7.4,8.35)))
-  const x = 49+9*Math.sin(turns*Math.PI)+12*slip+19*Math.sin(arc*2*Math.PI)-10*arc
+  const kick = phase(t,6.5,7.86)
+  const spin = -kick*360
+  const radius = 11.5
+  butter(11,1,87-26*pat-42*kick-radius*Math.sin(spin*Math.PI/180),
+    86.5-hop(t,6.5,7.86,21)+radius*Math.cos(spin*Math.PI/180),
+    23,spin,pat*(1-ease(t,7.4,8.02)))
+  const x = 49+9*Math.sin(turns*Math.PI)+12*slip+14*Math.sin(arc*2*Math.PI)-10*arc
   const y = 92-6*step*(1-slip)-hop(t,6.34,7.76,10)-hop(t,7.76,12.94,32)+9*impact
   if (t<6.69) pig8(view%2?14:8,[0,0,1,1,2,2,1,3][view],x,y,69,-4*step,1,view===6)
   else {
@@ -263,7 +270,7 @@ function tumble(t,{pig8,butter,ham,cheese,crumbs:tray},ink) {
   cheese('props',3,83-52*wrap,85-30*wrap-hop(t,9.91,11.49,13),43,-28-282*wrap,
     ease(t,9.47,10.03)*(1-ease(t,11.54,12.04)))
   const slide=ease(t,11.49,12.64)
-  tray(11,2,89-38*slide,108-hop(t,12.97,13.48,5),73,0,slide)
+  tray(11,2,65-14*slide,108-hop(t,12.97,13.48,5),55+18*slide,0,slide)
   rays(ink,t,6.52,69,84,66)
   crumbs(ink,t,12.87,52,77,1.16)
   crumbs(ink,t,13.2,51,77,.73)
@@ -292,7 +299,7 @@ function home(t,{mum,pig10,breakfast,cheese},ink) {
   const hug = ease(t,4.55,6.38)
   const hold = t>=6.14
   const share = ease(t,3.43,4.29)
-  mum(10,1,79-9*walk-9*hug,93,61+10*hug,-5*hug,hold?0:1)
+  mum(10,1,72-3*walk-9*hug,93,61+10*hug,-5*hug,hold?0:1)
   if (hold) {
     const talk=chatter(t,8.37,10.52,4)+chatter(t,11.37,12.22,2)
     const squeeze = ease(t,12.74,13.89)

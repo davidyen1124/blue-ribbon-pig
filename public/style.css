@@ -58,27 +58,14 @@ img{display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
 #table,#printing,#turn,.theatre{position:absolute;inset:0;width:100%;height:100%}
 #turn{z-index:5;pointer-events:none}
 #table{z-index:-1}
-#brand{
-  position:absolute;
-  top:14.7%;
-  left:12.5%;
-  color:var(--blue);
-  letter-spacing:.035em;
-  gap:.28em;
-  font-size:1.84cqw;
-  line-height:1;
-  -webkit-text-stroke:.028em;
-}
-.mark{width:2.72em;height:1.8em;background:currentColor;mask:url(art/logo.webp) center/contain no-repeat luminance}
 #front {
   position:absolute;
   width:34.6%;
-  top:23.1%;
+  top:25.5%;
   left:10.9%;
   text-align:center;
 }
-h1 img,#sketch {width:100%;mix-blend-mode:multiply}
-h1 img{height:27.9cqh}
+h1 img{width:100%;height:27.9cqh;mix-blend-mode:multiply}
 #front p {
   line-height:1.25;
   font-size:2.25cqw;
@@ -105,11 +92,10 @@ h1 img{height:27.9cqh}
 }
 .modes svg{width:1.27em;height:1.25em;stroke-width:2}
 #listen svg{width:1.1em;height:1.1em;margin-left:-.13em}
-#sketch{position:absolute;width:19.4%;height:10.8%;left:16.8%;top:71%;object-fit:fill}
 #leaf{position:absolute;inset:0;pointer-events:none}
 h2,#lines{position:absolute;left:13.25%}
 h2{
-  top:23.3%;
+  top:22%;
   color:var(--blue);
   font-size:min(6.6cqw,11.9cqh);
   line-height:1.18;
@@ -129,7 +115,7 @@ h2:after {
   border-radius:55%;
   transform:rotate(-1deg);
 }
-#lines{top:43%;font-size:calc(var(--fit,1) * min(2.13cqw,3.82cqh));line-height:5.88cqh;letter-spacing:.022em;pointer-events:auto}
+#lines{top:43.8%;font-size:calc(var(--fit,1) * min(2.13cqw,3.82cqh));line-height:5.88cqh;letter-spacing:.022em;pointer-events:auto}
 .quote{text-indent:-.46em}
 #number{
   position:absolute;top:79.7%;left:26.85%;transform:translateX(-50%);
@@ -137,7 +123,6 @@ h2:after {
   display:flex;gap:.58em;align-items:center;
 }
 #number:after,#number:before{content:"";width:2.15em;height:1px;background:#75432490}
-#printing.reading #sketch{width:18.8%;height:10.6%;top:68.2%;left:17.5%}
 
 /* Each printed part is hinged at the foot of the cutout. */
 #stage{
@@ -168,7 +153,7 @@ h2:after {
 /* A square camera keeps the skillet, egg and toast together on every screen. */
 .ensemble{inset:0;width:100%;height:100%}
 .playfield{
-  --size:min(51.1cqw,84.3cqh);
+  --size:min(48cqw,79cqh);
   position:absolute;
   left:50%;bottom:2.7%;
   width:var(--size);height:var(--size);
@@ -253,6 +238,18 @@ nav>button{width:var(--control);height:max(36px,var(--control));font-size:calc(v
   nav button:hover,.modes button:hover{transform:translateY(-2px)}
   .dot button:hover:before{background:var(--gold)}
 }
+/* In short landscape windows reserve space for the home indicator below
+   the book. The visible icons fit in the margin, with larger touch targets. */
+@media(orientation:landscape) and (max-height:480px){
+  #reader{
+    height:min(calc(100dvh - env(safe-area-inset-bottom)),76vw);
+    margin-bottom:env(safe-area-inset-bottom);
+  }
+  nav{bottom:.45cqh}
+  nav>button{font-size:min(7.4cqh,30px)}
+  #narrate:before{width:min(7.6cqh,82%)}
+  #narrate svg{width:min(4cqh,46%);height:min(4cqh,46%)}
+}
 @media(min-aspect-ratio:2/1){
   #reader{mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}
 }
@@ -262,33 +259,31 @@ nav>button{width:var(--control);height:max(36px,var(--control));font-size:calc(v
 @media(max-aspect-ratio:1/1){
   #reader{width:min(100vw,73dvh);height:min(100dvh,235vw);mask-image:none}
   #stage .piece:not(.ensemble)[data-part="ham"]{bottom:53%}
-  #brand{top:10.3%;left:10.2%;font-size:min(3.05cqw,1.61cqh);gap:.35em}
   #stage{left:5.3%;top:.4%;width:89.4%;height:50.5%}
   #stage .scenery{height:74%}
-  .playfield{--size:min(89.4cqw,50.5cqh)}
-  .reading #brand span:last-child{display:none}
-  .reading #brand:after{content:"";position:absolute;inset:-.7em}
-  #front{top:50.7%;left:10%;width:80%}
+  .playfield{--size:min(88cqw,46.75cqh)}
+  #front{top:53%;left:10%;width:80%}
   h1 img{height:17.4cqh;object-fit:fill}
   #front p{font-size:min(5.55cqw,3.13cqh);margin-top:-.4cqh}
-  .modes{margin-top:2.15cqh;gap:2.55cqw}
+  .modes{margin-top:3cqh;gap:2.55cqw}
   .modes button{font-size:min(5.05cqw,2.9cqh);min-height:2.1em;width:44%}
-  #sketch{top:79.8%;width:41%;height:6.5%;left:29.5%}
-  #printing.reading #sketch{display:none}
   h2{top:51%;left:12.8%;font-size:min(9.8cqw,5cqh)}
   #lines{top:59.7%;left:12%;font-size:calc(var(--fit,1) * min(5.1cqw,2.86cqh));line-height:5.27cqh;letter-spacing:0}
   #number{top:82.35%;left:50%;font-size:min(5cqw,2.83cqh)}
   nav{height:8.1cqh;bottom:max(.65cqh,calc(env(safe-area-inset-bottom) - 1.6cqh));--dot:clamp(6px,1.94cqw,12px);--gap:4.58cqw;--active:15cqw;--control:9.7cqw}
   #narrate{margin:0 1.1cqw}
+  #prev svg,#next svg{
+    padding:.15em;border-radius:50%;
+    background:#311807b3;stroke-width:2.5;
+  }
   #reader[data-page="0"] nav{--gap:5.7cqw;--dot:clamp(7px,2cqw,14px)}
 }
 @media(max-aspect-ratio:27/50){
-  #stage .piece:not(.ensemble)[data-part="chef"]{width:94%;left:5%;height:85%;bottom:14%}
+  #stage .piece:not(.ensemble)[data-part="chef"]{width:92%;left:5%;height:81%;bottom:14%}
   #stage [data-part="chef"] img{object-fit:fill}
 }
 @media(min-aspect-ratio:3/5) and (max-aspect-ratio:1/1){
   .modes{margin-top:1.25cqh}
-  #sketch{top:80.6%;height:5.6%}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{transition:none!important;animation:none!important}
