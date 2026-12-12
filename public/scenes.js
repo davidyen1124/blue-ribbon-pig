@@ -1,20 +1,49 @@
 import { phase, ease, pulse, hop, chatter, rays, stars, hearts, crumbs, swirl } from './accents.js'
+import { cues } from './book.js'
 
 // Entry times of the four printed lines, measured against the Mandarin takes.
 // These are local to each chapter, including the page-turn lead-in.
 export const linesAt = [
   [],
-  [.90,3.09,6.03,10.49],
-  [.90,4.16,7.60,9.67],
-  [1.10,4.42,8.15,11.43],
-  [.90,3.98,8.67,12.18],
-  [1,5.03,6.87,8.97],
-  [.99,3.79,7.61,9.60],
-  [1.03,5.53,9.39,12.45],
-  [1.06,4.47,7.57,11.92],
-  [.94,4.87,8.51,10.83],
-  [1.11,4.46,8.37,12.79]
+  [.90,2.58,4.94,8.86],
+  [.90,3.90,6.67,8.38],
+  [.96,4.23,7.55,9.75],
+  [.92,3.32,6.78,10.08],
+  [.96,4.26,5.82,7.67],
+  [.90,3.35,6.85,8.37],
+  [.90,5.17,8.10,9.88],
+  [.90,3.14,5.61,8.76],
+  [.90,3.97,6.68,8.71],
+  [.95,4.36,7.57,11.00]
 ]
+
+// The poses below use their own timeline. Match each line and the end pose to
+// the recording, so a tap or a backwards seek lands on the same gesture.
+const actionBeats = [
+  [],
+  [0,.90,3.09,6.03,10.49,13.05],
+  [0,.90,4.16,7.60,9.67,13.13],
+  [0,1.10,4.42,8.15,11.43,13.61],
+  [0,.90,3.98,8.67,12.18,14.73],
+  [0,1,5.03,6.87,8.97,11.05],
+  [0,.99,3.79,7.61,9.60,12.01],
+  [0,1.03,5.53,9.39,12.45,14.89],
+  [0,1.06,4.47,7.57,11.92,14.81],
+  [0,.94,4.87,8.51,10.83,15.37],
+  [0,1.11,4.46,8.37,12.79,16.09]
+]
+
+function syncToVoice(draw, page) {
+  if (!page) return draw
+  const times = [0, ...linesAt[page], cues[page]-cues[page-1]]
+  const beats = actionBeats[page]
+  return (seconds, actors, ink) => {
+    let i = 0
+    while (i < times.length-2 && seconds >= times[i+1]) i++
+    const p = phase(seconds, times[i], times[i+1])
+    draw(beats[i] + p*(beats[i+1]-beats[i]), actors, ink)
+  }
+}
 
 // Extra sheets and individual prints, then the order from back to front.
 export const sources = [
@@ -135,8 +164,8 @@ function phoneCall(t,{pig4,dad,phone},ink) {
   const enter = ease(t,3.28,4.29)
   const reply = ease(t,8.17,8.77)-ease(t,11.63,12.19)
   const secret = ease(t,5.41,6.19)-ease(t,7.32,7.98)
-  const talk = chatter(t,.97,3.08,5)+chatter(t,8.62,11.04,5)
-  const whisper = chatter(t,6.09,7.36,3)+chatter(t,12.19,14.59,4)
+  const talk = chatter(t,.97,3.39,5)+chatter(t,9.30,11.69,5)
+  const whisper = chatter(t,6.50,7.94,3)+chatter(t,12.24,14.16,4)
   const spy = t>5.62 && t<8.5
   pig4(spy?'pig4':4,spy?-1:t<8.5?0:2,52-24*enter+5*reply,91-2*talk,
     82-31*enter+14*reply+5*secret,-3*talk+4*secret-2*reply)
@@ -215,7 +244,7 @@ function graduation(t,{pig7},ink) {
   const tied = t>=14.06
   pig7(tied?'pig7':7,tied?-1:pose,50,94-2*serious-3*laugh-hop(t,14.03,14.58,4),
     85+6*ease(t,1.8,4.79)-6*ease(t,5.31,6.12)-6*bow,-2*serious+3*laugh-3*bow)
-  // Four seconds of deadpan silence get their own beat.
+  // Hold the deadpan look until the principal breaks the silence.
   if (t>2.74 && t<5.49) {
     for (let i=0;i<3;i++) {
       ink.beginPath()
@@ -325,4 +354,4 @@ function home(t,{mum,pig10,breakfast,cheese},ink) {
 export const perform = [
   kitchen, newborn, firstEgg, rent, phoneCall, award,
   secondEgg, graduation, tumble, crispy, home
-]
+].map(syncToVoice)
