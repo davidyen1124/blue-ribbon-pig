@@ -1,0 +1,321 @@
+import { phase, ease, pulse, hop, chatter, rays, stars, hearts, crumbs, swirl } from './accents.js'
+
+// Entry times of the four printed lines, measured against the Mandarin takes.
+// These are local to each chapter, including the page-turn lead-in.
+export const linesAt = [
+  [],
+  [.90,3.09,6.03,10.49],
+  [.90,4.16,7.60,9.67],
+  [1.10,4.42,8.15,11.43],
+  [.90,3.98,8.67,12.18],
+  [1,5.03,6.87,8.97],
+  [.99,3.79,7.61,9.60],
+  [1.03,5.53,9.39,12.45],
+  [1.06,4.47,7.57,11.92],
+  [.94,4.87,8.51,10.83],
+  [1.11,4.46,8.37,12.79]
+]
+
+// Extra sheets and individual prints, then the order from back to front.
+export const sources = [
+  ['chef','plate','whisk'], ['things'], ['props','pig2',13,15], [12],
+  ['pig4','things'], [11], ['props','pig6',13,15], ['pig7'],
+  [11,14,'props','pig8'], ['pig9'], [11,13,'pig10','things']
+]
+export const cast = [
+  ['chef','whisk','plate'], ['pig1','flowers'], ['mum','pig2','egg'],
+  ['pig3','bread','toaster','bills'], ['pig4','dad','phone'],
+  ['principal','ribbon','pig5'], ['principal','pig6','toast','egg'],
+  ['pig7'], ['butter','pig8','ham','cheese','crumbs'],
+  ['pig9'], ['mum','pig10','breakfast','cheese']
+]
+
+// pose(sheet, quadrant, horizontal centre, baseline, size, degrees, opacity, mirrored)
+// A negative quadrant selects a single full-resolution cutout.
+function kitchen(t,{chef,plate,whisk},ink) {
+  const mix = chatter(t,.15,1.7,4)
+  const tilt = pulse(t,1.6,2.18)
+  const pose = t<1.69 ? 0 : t<2.32 ? 1 : t<3.18 ? 2 : 3
+  chef(0,pose,49,87-3*tilt,87,mix*4-tilt*5)
+  const serve = ease(t,2.97,3.56)
+  plate('plate',-1,76,98-hop(t,3.07,3.74,5),49+5*serve,3*(1-serve))
+  whisk('whisk',-1,20,96,42,0,ease(t,3.19,3.64))
+  crumbs(ink,t,1.67,29,66,.86,true)
+  stars(ink,t,2.08,29,38,18)
+  rays(ink,t,3.45,80,69,31,9)
+}
+
+function newborn(t,{pig1,flowers},ink) {
+  const breath = ease(t,7.52,9.44)-ease(t,10.33,10.68)
+  const asks = chatter(t,10.49,11.34,2)+chatter(t,11.54,12.98,4)
+  const wake = hop(t,3.22,4.3,3)
+  const size = 83+8*breath+4*ease(t,10.37,10.76)
+  const pose = t<3.35 ? 0 : t<6.36 ? 1 : t<10.46 ? 2 : 3
+  pig1(1,pose,52,94-wake-asks*1.7-hop(t,10.38,10.92,5),size,
+    3*Math.sin(t*2)*pulse(t,.3,5.1)-2*asks-3*breath)
+  flowers('things',3,81,99,29,5*asks)
+  hearts(ink,t,.92,38,44)
+  if (t>4 && t<6) {
+    for (let i=0;i<3;i++) {
+      ink.fillStyle='#fff4cc'
+      ink.beginPath()
+      ink.arc(13+i*6,25,1.65*ease(t,4+i*.35,4.26+i*.35),0,Math.PI*2)
+      ink.fill()
+    }
+  }
+  // The little intake of breath and the hold before the punchline.
+  for (let i=0;i<3;i++) {
+    const p = phase(t,7.36+i*.41,8.5+i*.41)
+    if (p>0 && p<1) {
+      ink.strokeStyle='#fff5d6'
+      ink.lineWidth=.9
+      ink.beginPath()
+      ink.moveTo(4+23*p,32+i*3)
+      ink.quadraticCurveTo(15+20*p,32+i*3,18+19*p,41+i*3)
+      ink.stroke()
+    }
+  }
+  rays(ink,t,10.43,75,20,21)
+  rays(ink,t,11.59,28,46,-62,8)
+}
+
+function firstEgg(t,{mum,pig2,egg},ink) {
+  const wind = pulse(t,3.93,4.76)
+  const toss = pulse(t,4.42,5.21)
+  const hit = pulse(t,7.17,7.64)
+  const look = pulse(t,7.73,8.7)
+  const pose = t<4.58 ? 0 : t<5.02 ? 1 : t<7.21 ? 2 : 3
+  // After the impact the original high-resolution egg-on-head pose takes over.
+  const landed = t>7.54
+  const wobble = chatter(t,9.8,11.24,2)
+  const join = ease(t,7.57,8.57)
+  const search = t>5.01 && t<5.94
+  const served = t>12.51
+  const size = 82-5*wind-6*hit+5*ease(t,7.54,7.8)-25*join
+  mum(13,t<11.96||served?2:3,85-11*join,91-hop(t,11.89,12.5,5),62*join,-4*join-3*wobble,join)
+  if (served || search) pig2(15,served?1:0,49-20*join,94,size,-4*look)
+  else pig2(landed?'pig2':2,landed?-1:pose,49-3*toss-20*join,94-hop(t,4.5,5.12,6),
+    size,-4*wind+8*toss-7*look-3*wobble)
+  if (t<4.58) {
+    egg('props',0,54+4*wind,91-hop(t,2.44,2.72,2)-hop(t,3.02,3.3,2),28,-3+7*wind)
+  } else if (t<5.44) {
+    const a=phase(t,4.58,5.44)
+    egg('props',0,79-15*a,47-58*a-hop(t,4.58,5.44,17),26,-23+327*a)
+  } else {
+    const fall = phase(t,6.62,7.21)
+    egg('props',0,63-9*fall,-1+29*fall*fall+5*hit,34,24*(1-fall)+9,landed?0:1)
+  }
+  rays(ink,t,4.62,73,44,45,11)
+  rays(ink,t,7.14,32,23,-53,12)
+  stars(ink,t,7.25,54,24,30)
+  rays(ink,t,12.39,46,60,-15,7)
+}
+
+function rent(t,{pig3,bread,toaster,bills},ink) {
+  const shock = hop(t,5.52,6.14,7)
+  const sip = pulse(t,1.5,3.9)
+  const panic = chatter(t,5.72,7.47,5)
+  const idea = hop(t,11.31,11.97,6)
+  const pose = t<5.58?0:t<8.1?1:t<11.42?2:3
+  pig3(3,pose,55,92-shock-idea,78+4*sip+4*ease(t,11.37,11.63),
+    5*sip+3*panic-5*pulse(t,8.88,10.61)-chatter(t,12.38,13.49,3)*3)
+  const drop=ease(t,4.26,5.08)
+  bills(12,2,84-6*drop,51+44*drop-hop(t,5.04,5.32,4),31,36-46*drop,drop*(1-ease(t,10.84,11.38)))
+  const popped=hop(t,6.17,7.24,32)+hop(t,7.24,7.64,7)+hop(t,11.34,12.45,31)
+  bread(12,1,17,89-popped-6*ease(t,6.11,6.38),21,-5+popped*.52)
+  toaster(12,0,18,99-hop(t,6.12,6.39,2),32)
+  rays(ink,t,5.6,77,21,27)
+  rays(ink,t,6.53,16,38,-16,7)
+  stars(ink,t,11.41,31,34,16)
+}
+
+function phoneCall(t,{pig4,dad,phone},ink) {
+  // The speaker advances while the other end of the line listens.
+  const enter = ease(t,3.28,4.29)
+  const reply = ease(t,8.17,8.77)-ease(t,11.63,12.19)
+  const secret = ease(t,5.41,6.19)-ease(t,7.32,7.98)
+  const talk = chatter(t,.97,3.08,5)+chatter(t,8.62,11.04,5)
+  const whisper = chatter(t,6.09,7.36,3)+chatter(t,12.19,14.59,4)
+  const spy = t>5.62 && t<8.5
+  pig4(spy?'pig4':4,spy?-1:t<8.5?0:2,52-26*enter+5*reply,91-2*talk,
+    82-31*enter+14*reply+5*secret,-3*talk+4*secret-2*reply)
+  dad(4,t<11.94?1:3,97-25*enter,91-2*whisper-hop(t,4,4.71,7),
+    59*enter-13*reply+5*secret,-5*secret-3*whisper,enter)
+  phone('things',0,27+21*enter,99-hop(t,1.1,1.55,5)-hop(t,3.5,3.97,4),28,3*talk-3*whisper)
+  rays(ink,t,1.54,21,38,-38)
+  rays(ink,t,4.13,83,33,37)
+  stars(ink,t,5.67,23,53,18)
+  rays(ink,t,9.63,45,46,6)
+  rays(ink,t,12.11,85,42,61)
+}
+
+function award(t,{principal,ribbon,pig5},ink) {
+  const lift = ease(t,2.16,2.87)
+  const show = ease(t,2.66,3.6)
+  const announce = chatter(t,5,8.47,5)+chatter(t,8.94,10.97,4)
+  const pride = pulse(t,8.93,10.88)
+  const surprised = hop(t,3.44,4.08,10)+hop(t,4.08,4.45,3)+hop(t,9.98,10.56,5)
+  const height = 65+9*lift+3*pride
+  principal(5,t<2.62?0:1,35,92-announce*1.6,height)
+  const length = 43*show+6*pride
+  // Fix the top of the banner to the headmaster's raised fist.
+  const angle = (1-show)*-28+Math.sin(5*(t-3))*7*Math.exp(-Math.max(t-3,0)*.37)+pride*7
+  ribbon(11,0,35-height*.215-length*Math.sin(angle*Math.PI/180),92-announce*1.6-height*.806+length,length,angle,show)
+  pig5(5,t<3.53?2:3,72,95-surprised,55+5*show+5*pride,4*pride)
+  stars(ink,t,3.04,20,51,16)
+  rays(ink,t,3.61,85,39,46)
+  stars(ink,t,9.02,22,51,18)
+}
+
+function secondEgg(t,{principal,pig6,toast,egg},ink) {
+  const flip = pulse(t,3.25,3.97)
+  const reach = ease(t,9.34,10.91)
+  const duck = pulse(t,11.39,11.93)
+  const pose = t<3.37?0:t<4.72?1:2
+  const landing = t>=11.51
+  const watch = ease(t,3.48,4.87)
+  principal(t<3.78?13:6,t<3.78?1:3,72,93-hop(t,3.66,4.27,5),53+7*watch,0,landing?0:1)
+  if (landing) {
+    pig6('pig6',-1,51,94,84-3*duck)
+  } else if (t>=4.72 && t<9.71) {
+    const idea = t>=6.39
+    pig6(15,idea?3:2,32,93-hop(t,6.28,6.89,6),62+5*pulse(t,7.59,9.54),-3*pulse(t,4.75,5.92))
+  } else {
+    pig6(6,pose,31+10*reach,92-4*flip-6*reach,63+10*reach,5*flip)
+  }
+  const lift = ease(t,9.71,11.42)
+  toast('props',1,59+17*lift,63-18*lift-hop(t,9.71,11.42,13),
+    21,-14+18*lift,landing||t<9.71?0:1)
+  if (t<3.37) {
+    egg('props',0,36,90-hop(t,1.6,1.96,2.6)-hop(t,2,2.33,2),17)
+  } else if (t<4.59) {
+    const up = phase(t,3.37,4.59)
+    egg('props',0,52+17*up,55-62*up-hop(t,3.37,4.59,18),22,20+410*up)
+  } else {
+    // Hold the egg high in slow motion during the explanation.
+    const hang = ease(t,5.15,6.24)
+    const fall = phase(t,10.42,11.57)
+    const jiggle = hop(t,11.57,11.82,1.35)+hop(t,11.82,11.94,1)
+    egg('props',0,64+11*hang+Math.sin(t*2)*3*(1-fall),-6+25*hang+20*fall**2-jiggle+2*duck,
+      21,350*hang-13*Math.sin(t*3)*(1-fall)+9*fall)
+  }
+  rays(ink,t,3.62,53,41,39)
+  rays(ink,t,4.33,86,43,61,8)
+  stars(ink,t,6.36,49,53,16)
+  rays(ink,t,11.47,82,20,44,10)
+}
+
+function graduation(t,{pig7},ink) {
+  const serious = chatter(t,5.54,6.9,3)+chatter(t,7.42,9.23,4)
+  const laugh = chatter(t,9.33,11.62,5)
+  const bow = pulse(t,12.38,14.33)
+  const pose = t<5.52?0:t<9.38?1:t<12.53?2:3
+  const tied = t>=14.06
+  pig7(tied?'pig7':7,tied?-1:pose,50,94-2*serious-3*laugh-hop(t,14.03,14.58,4),
+    85+6*ease(t,1.8,4.79)-6*ease(t,5.31,6.12)-6*bow,-2*serious+3*laugh-3*bow)
+  // Four seconds of deadpan silence get their own beat.
+  if (t>2.74 && t<5.49) {
+    for (let i=0;i<3;i++) {
+      ink.beginPath()
+      ink.arc(28+i*7,13,2*ease(t,2.74+.68*i,3.02+.68*i),0,Math.PI*2)
+      ink.fillStyle='#fff7da'
+      ink.strokeStyle='#533116'
+      ink.lineWidth=.5
+      ink.fill()
+      ink.stroke()
+    }
+  }
+  rays(ink,t,5.45,76,26,66,9)
+  hearts(ink,t,9.3,43,36)
+  stars(ink,t,13.68,37,62,16)
+}
+
+function tumble(t,{pig8,butter,ham,cheese,crumbs:tray},ink) {
+  // An eighth-turn changes the photographed view. Three full rotations,
+  // then the last half-turn on the butter, with a slower wind-down.
+  const turns = 3*phase(t,1.33,3.9)+.5*ease(t,4.51,6.4)
+  const view = Math.round(turns*8)%8
+  const step = Math.abs(Math.sin(turns*Math.PI*2))
+  const skid = phase(t,6.37,7.96)
+  const slip = ease(t,6.38,7.05)
+  const arc = phase(t,7.76,12.92)
+  const roll = ease(t,10.2,12.91)
+  const impact = ease(t,12.56,13.09)
+  const pat = ease(t,4.8,5.73)
+  butter(11,1,87-26*pat-44*skid,98-hop(t,6.65,7.61,22),23,skid*-290,pat*(1-ease(t,7.4,8.35)))
+  const x = 49+9*Math.sin(turns*Math.PI)+12*slip+19*Math.sin(arc*2*Math.PI)-10*arc
+  const y = 92-6*step*(1-slip)-hop(t,6.34,7.76,10)-hop(t,7.76,12.94,32)+9*impact
+  if (t<6.69) pig8(view%2?14:8,[0,0,1,1,2,2,1,3][view],x,y,69,-4*step,1,view===6)
+  else {
+    const airborne=t>=7.64
+    const angle = -13*skid-181*roll
+    // Keep the torso at the centre of the spin as he rolls headfirst.
+    const size = 56-32*impact
+    const r = angle*Math.PI/180
+    pig8(airborne?'pig8':8,airborne?-1:3,x-size*.5*Math.sin(r),
+      y+size*.5*(Math.cos(r)-1),size,angle,1-impact)
+  }
+  if (turns>0 && turns<3.48) swirl(ink,t,50,76,36)
+  const slice=ease(t,8.14,9.43)
+  ham('props',2,23+47*slice,88-26*slice-hop(t,8.17,9.77,11),37,18+335*slice,
+    ease(t,7.83,8.51)*(1-ease(t,9.71,10.25)))
+  const wrap=ease(t,9.86,11.31)
+  cheese('props',3,83-52*wrap,85-30*wrap-hop(t,9.91,11.49,13),43,-28-282*wrap,
+    ease(t,9.47,10.03)*(1-ease(t,11.54,12.04)))
+  const slide=ease(t,11.49,12.64)
+  tray(11,2,89-38*slide,108-hop(t,12.97,13.48,5),73,0,slide)
+  rays(ink,t,6.52,69,84,66)
+  crumbs(ink,t,12.87,52,77,1.16)
+  crumbs(ink,t,13.2,51,77,.73)
+  stars(ink,t,13.75,50,60,24)
+}
+
+function crispy(t,{pig9},ink) {
+  const peek = hop(t,3.19,3.73,5)
+  const emerge = hop(t,4.9,5.61,6)
+  const glance = ease(t,8.31,8.95)-ease(t,10.39,11.04)
+  const blush = chatter(t,11.96,14.27,5)
+  const pose = t<3.25?0:t<5?1:t<8.53?-1:t<10.85?2:3
+  const size = 80+5*ease(t,4.78,5.2)+5*glance
+  pig9(pose<0?'pig9':9,pose,50,97-peek-emerge-2*blush,
+    size+3*pulse(t,2.51,3.52),chatter(t,.98,2.65,5)*4-5*glance+3*blush)
+  crumbs(ink,t,1.02,50,61,.58)
+  rays(ink,t,3.29,51,29,0,10)
+  crumbs(ink,t,4.93,50,56,.78)
+  stars(ink,t,5.06,50,46,37)
+  rays(ink,t,10.89,77,38,54)
+}
+
+function home(t,{mum,pig10,breakfast,cheese},ink) {
+  const step = chatter(t,.84,3.91,5)
+  const walk = ease(t,.88,3.75)
+  const hug = ease(t,4.55,6.38)
+  const hold = t>=6.14
+  const share = ease(t,3.43,4.29)
+  mum(10,1,79-9*walk-9*hug,93,61+10*hug,-5*hug,hold?0:1)
+  if (hold) {
+    const talk=chatter(t,8.37,10.52,4)+chatter(t,11.37,12.22,2)
+    const squeeze = ease(t,12.74,13.89)
+    const protest = chatter(t,13.04,15.64,6)
+    const pose=t<8.33?-1:t<13.19?2:3
+    pig10(pose<0?'pig10':10,pose,50,94-2*talk-2*protest-hop(t,6.17,6.84,4),
+      84+6*pulse(t,6.18,7.97)+5*squeeze,3*talk-3*protest)
+    const melt = ease(t,13.37,15.69)
+    const length = 29*melt
+    cheese(11,3,55+3*melt,59+length+2*protest,length,-6*melt,melt)
+  } else {
+    pig10(share>0?13:10,0,22+6*walk+14*hug,94-step*4,43+12*walk+9*hug,3*step-5*hug)
+    cheese(11,3,0,0,1,0,0)
+  }
+  breakfast('things',1,33+45*share,83+16*share-hop(t,3.43,4.29,15),27+7*share,10*(1-share),share>0?1:0)
+  rays(ink,t,3.84,77,52,60)
+  hearts(ink,t,6.13,32,34)
+  hearts(ink,t,9.08,69,32)
+  rays(ink,t,13.14,19,52,-62,9)
+  rays(ink,t,15.06,66,77,61,8)
+}
+
+export const perform = [
+  kitchen, newborn, firstEgg, rent, phoneCall, award,
+  secondEgg, graduation, tumble, crispy, home
+]

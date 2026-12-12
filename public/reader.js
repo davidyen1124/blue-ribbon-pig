@@ -1,5 +1,6 @@
 import { pages, cues } from './book.js'
-import { preload, build, fold, unfold, bounce } from './theatre.js'
+import { preload, build, fold, unfold } from './theatre.js'
+import { linesAt } from './scenes.js'
 import { prepareTurn, clearTurn } from './page-turn.js'
 
 const byId = id => document.getElementById(id)
@@ -42,26 +43,79 @@ function print(n) {
   const {title,lines} = pages[n-1]
   byId('number').textContent = String(n).padStart(2,'0')
   byId('heading').textContent = title
-  byId('lines').replaceChildren(...lines.map(line => {
-    const span = document.createElement('span')
-    if (line.startsWith('「')) span.className = 'quote'
-    span.textContent = line
-    return span
+  byId('lines').replaceChildren(...lines.map((line,i) => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    if (line.startsWith('「')) button.className = 'quote'
+    button.textContent = line
+    button.addEventListener('click', () => {
+      if (page===n) replay(linesAt[n][i])
+    })
+    return button
   }))
   // Fit the longest line to the usable portion of the leaf.
   const widest = Math.max(...lines.map(s => s.length))
   byId('lines').style.setProperty('--fit',Math.min(1,14/widest))
 }
 
+// In listen mode the audio is the clock, including while paused or seeking.
+// Silent reading uses its own one-shot clock and never advances the page.
+let mounted, silentFrame, useAudio = false
+function paint(time) {
+  if (mounted!==page) return
+  stage.firstElementChild.draw?.(time)
+  if (!page) return
+  const line = linesAt[page].findLastIndex(start=>start<=time)
+  const current = byId('lines').children[line]
+  const previous = byId('lines').querySelector('.speaking')
+  if (current!==previous) {
+    previous?.classList.remove('speaking')
+    current?.classList.add('speaking')
+  }
+}
+function runSilent(offset) {
+  cancelAnimationFrame(silentFrame)
+  if (reduced.matches) return
+  const duration = page ? cues[page]-cues[page-1] : 4.7
+  const silentStart = performance.now()-offset*1000
+  function frame(now) {
+    if (mounted!==page || useAudio) return
+    const seconds = (now-silentStart)/1000
+    if (page || seconds>=0) paint(Math.min(seconds,duration))
+    if (seconds<duration) silentFrame = requestAnimationFrame(frame)
+  }
+  frame(performance.now())
+}
+function replay(offset) {
+  if (!page) {
+    runSilent(0)
+  } else if (!voice.paused || reduced.matches) {
+    voice.currentTime = cues[page-1]+offset
+    useAudio = true
+    updateProgress()
+  } else {
+    useAudio = false
+    runSilent(offset)
+  }
+}
+
 function mount(n,animate) {
+  cancelAnimationFrame(silentFrame)
+  mounted = n
   const scene = build(n)
   stage.replaceChildren(scene)
   stage.setAttribute('role','img')
   stage.setAttribute('aria-label',n ? pages[n-1].alt :
     '阿排戴著廚師帽，繫著藍帶，鼻頭沾了麵粉，面前放著一盤藍帶豬排。')
   const ready = preload(n)
+  function begin() {
+    if (useAudio && page) paint(voice.currentTime-cues[page-1])
+    else if (n) runSilent(.57)
+    else runSilent(-3.5)
+  }
   if (!animate || reduced.matches) {
     unfold(scene,true)
+    begin()
   } else {
     // On a cold load the cutouts can arrive after their entrance would end.
     // Wait for these pieces, never for the rest of the book.
@@ -70,6 +124,7 @@ function mount(n,animate) {
       if (!scene.isConnected || !scene.hidden) return
       scene.hidden = false
       unfold(scene,reduced.matches)
+      begin()
     })
   }
   preload(n+1)
@@ -151,7 +206,10 @@ function settle() {
   drag = null
 }
 window.addEventListener('resize',settle)
-reduced.addEventListener('change',settle)
+reduced.addEventListener('change', () => {
+  settle()
+  mount(page,false)
+})
 
 function render(n,initial=false) {
   const last = page
@@ -188,6 +246,7 @@ function updateProgress() {
   }
   const start = cues[page-1]
   const end = cues[page]
+  if (useAudio) paint(time-start)
   const fraction = Math.max(0, Math.min(1, (time-start)/(end-start)))
   progress.value = Math.round(fraction * 1000)
   progress.style.setProperty('--done', fraction * 100 + '%')
@@ -216,6 +275,7 @@ function play() {
 function go(n, listen = !voice.paused) {
   if (n < 0 || n > pages.length) return
   if (!listen || !n) voice.pause()
+  useAudio = Boolean(n && listen)
   render(n)
   voice.currentTime = cues[Math.max(0, n - 1)]
   if (n && listen && voice.paused) play()
@@ -250,6 +310,8 @@ byId('prev').onclick = () => step(-1)
 next.onclick = () => step(1)
 narration.onclick = toggleVoice
 voice.onplay = () => {
+  useAudio = true
+  cancelAnimationFrame(silentFrame)
   syncControl()
   cancelAnimationFrame(progressFrame)
   tick()
@@ -263,6 +325,8 @@ voice.onended = syncControl
 voice.onseeked = voice.ontimeupdate = updateProgress
 
 progress.oninput = () => {
+  useAudio = true
+  cancelAnimationFrame(silentFrame)
   const start = cues[page-1]
   const end = cues[page]
   voice.currentTime = start + (end-start-.025) * (+progress.value / 1000)
@@ -283,15 +347,19 @@ document.addEventListener('keydown', event => {
   event.preventDefault()
 })
 reader.onpointerdown = event => {
-  if (!event.isPrimary || event.target.closest('input,button,nav') || event.button !== 0) return
-  drag = {id:event.pointerId, x:event.clientX, y:event.clientY}
-  reader.setPointerCapture(event.pointerId)
+  if (!event.isPrimary || event.button !== 0) return
+  const onLine = Boolean(event.target.closest('#lines button'))
+  if (!onLine && event.target.closest('input,button,nav')) return
+  drag = {id:event.pointerId, x:event.clientX, y:event.clientY, onLine}
+  if (!onLine) reader.setPointerCapture(event.pointerId)
 }
 reader.onpointermove = event => {
-  if (drag?.id !== event.pointerId || reduced.matches || !byId('table').naturalWidth) return
+  if (drag?.id !== event.pointerId) return
   const dx = event.clientX-drag.x, dy = event.clientY-drag.y
   if (!drag.turn) {
     if (Math.abs(dx)<Math.max(12,Math.abs(dy)*1.3)) return
+    if (drag.onLine) reader.setPointerCapture(event.pointerId)
+    if (reduced.matches || !byId('table').naturalWidth) return
     const direction = dx<0 ? 1 : -1
     const target = page+direction
     if (target < 0 || target > pages.length) return
@@ -310,10 +378,10 @@ reader.onpointerup = event => {
     step(direction)
   } else if (drag.turn) {
     drag.turn.release(false)
-  } else if (!motion && !reduced.matches && Math.hypot(dx,dy)<8) {
+  } else if (!drag.onLine && !motion && !reduced.matches && Math.hypot(dx,dy)<8) {
     const {top,bottom,left,right} = stage.getBoundingClientRect()
     if (drag.x>left && drag.x<right && drag.y>top && drag.y<bottom) {
-      bounce(stage.firstElementChild)
+      replay(page ? .58 : 0)
     }
   }
   drag = null

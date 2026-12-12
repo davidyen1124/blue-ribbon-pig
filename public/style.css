@@ -130,7 +130,6 @@ h2:after {
   transform:rotate(-1deg);
 }
 #lines{top:43%;font-size:calc(var(--fit,1) * min(2.13cqw,3.82cqh));line-height:5.88cqh;letter-spacing:.022em;pointer-events:auto}
-#lines span{display:block;white-space:nowrap}
 .quote{text-indent:-.46em}
 #number{
   position:absolute;top:79.7%;left:26.85%;transform:translateX(-50%);
@@ -166,25 +165,43 @@ h2:after {
 .scenery img{object-fit:fill}
 .tile{display:block;background-size:200% 200%;background-repeat:no-repeat;background-position:var(--pos)}
 .motion{position:absolute;inset:0;transform-origin:50% 96%}
-.theatre.alive .rock .motion{animation:rock 5.6s ease-in-out infinite}
-.theatre.alive .sway .motion{animation:sway 4.6s ease-in-out infinite}
-.theatre.alive .float .motion{animation:drift 3.3s ease-in-out infinite}
-.theatre.alive .egg .motion{animation:toss 4.4s linear infinite}
-.theatre.alive .slip .motion{animation:tumble 4.25s ease-in-out infinite}
-@keyframes rock{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(1.1deg)}}
-@keyframes sway{0%,100%{transform:rotate(.6deg)}50%{transform:rotate(-2.6deg)}}
-@keyframes drift{0%,100%{transform:translateY(3%) rotate(-6deg)}50%{transform:translateY(-11%) rotate(7deg)}}
-@keyframes tumble{0%,100%{transform:rotate(-3deg) translateY(1%)}54%{transform:rotate(6deg) translateY(-2%)}}
-@keyframes toss{
-  0%,7%,100%{transform:translateY(0) rotate(-6deg)}
-  20%{transform:translateY(-46%) rotate(9deg)}
-  33%{transform:translateY(-59%) rotate(15deg)}
-  46%{transform:translateY(-46%) rotate(9deg)}
-  59%{transform:translateY(0) rotate(-6deg)}
-  64%{transform:translateY(-8%) rotate(-3deg)}
-  69%{transform:translateY(0) rotate(-6deg)}
+/* A square camera keeps the skillet, egg and toast together on every screen. */
+.ensemble{inset:0;width:100%;height:100%}
+.playfield{
+  --size:min(51.1cqw,84.3cqh);
+  position:absolute;
+  left:50%;bottom:2.7%;
+  width:var(--size);height:var(--size);
+  transform:translateX(-50%);
 }
-
+.playfield canvas{width:100%;height:100%;position:absolute;inset:0}
+.actor{
+  position:absolute;
+  transform-origin:50% 100%;
+  will-change:transform;
+  filter:drop-shadow(.1cqw .17cqw .1cqw #30130742) drop-shadow(.38cqw .68cqw .53cqw #401a085c);
+}
+.print{
+  position:absolute;inset:0;
+  background-repeat:no-repeat;
+}
+.cover.cooking .piece:not(.ensemble,.scenery),
+.cover:not(.cooking) .ensemble{display:none}
+#lines button{
+  position:relative;white-space:nowrap;
+  display:block;text-align:left;touch-action:pan-y pinch-zoom;
+  letter-spacing:inherit;line-height:inherit;
+}
+#lines button:before{
+  content:"";position:absolute;left:0;bottom:12%;
+  height:.32em;width:100%;z-index:-1;
+  transform-origin:left center;
+  transform:scaleX(0) rotate(-.7deg);
+  background:linear-gradient(94deg,#f2ae0da8,#f7bb2740);
+  border-radius:55% 20% 65% 24%;
+  transition:transform .26s ease-out;
+}
+#lines .speaking:before,#lines button:focus-visible:before{transform:scaleX(1) rotate(-.7deg)}
 /* The active marker is also the page's seek control. */
 nav,#dots{display:flex;align-items:center;justify-content:center}
 nav{
@@ -244,10 +261,11 @@ nav>button{width:var(--control);height:max(36px,var(--control));font-size:calc(v
 }
 @media(max-aspect-ratio:1/1){
   #reader{width:min(100vw,73dvh);height:min(100dvh,235vw);mask-image:none}
-  #stage [data-part="ham"]{bottom:53%}
+  #stage .piece:not(.ensemble)[data-part="ham"]{bottom:53%}
   #brand{top:10.3%;left:10.2%;font-size:min(3.05cqw,1.61cqh);gap:.35em}
   #stage{left:5.3%;top:.4%;width:89.4%;height:50.5%}
   #stage .scenery{height:74%}
+  .playfield{--size:min(89.4cqw,50.5cqh)}
   .reading #brand span:last-child{display:none}
   .reading #brand:after{content:"";position:absolute;inset:-.7em}
   #front{top:50.7%;left:10%;width:80%}
@@ -265,7 +283,7 @@ nav>button{width:var(--control);height:max(36px,var(--control));font-size:calc(v
   #reader[data-page="0"] nav{--gap:5.7cqw;--dot:clamp(7px,2cqw,14px)}
 }
 @media(max-aspect-ratio:27/50){
-  #stage [data-part="chef"]{width:94%;left:5%;height:85%;bottom:14%}
+  #stage .piece:not(.ensemble)[data-part="chef"]{width:94%;left:5%;height:85%;bottom:14%}
   #stage [data-part="chef"] img{object-fit:fill}
 }
 @media(min-aspect-ratio:3/5) and (max-aspect-ratio:1/1){

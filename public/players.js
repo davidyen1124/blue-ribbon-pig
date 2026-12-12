@@ -1,0 +1,83 @@
+// A paper stage uses a 100 x 100 world, independent of the book's aspect ratio.
+// Each actor has a hinge for page turns and a separate moving part. Nested transforms
+// keep a held object on the same trajectory as its actor, even during a drag.
+import { perform, cast, sources } from './scenes.js'
+
+const asset = name => typeof name === 'number' ? 'players/'+name+'.webp' : 'paper/'+name+'.webp'
+
+export function playbill(page) {
+  return [page,...sources[page]].map(asset)
+}
+
+function layer(name) {
+  const hinge = document.createElement('div')
+  hinge.className = 'piece ensemble'
+  hinge.dataset.part = name
+  const stage = document.createElement('div')
+  stage.className = 'playfield'
+  hinge.append(stage)
+  return [hinge,stage]
+}
+
+function puppet(art) {
+  const el = document.createElement('div')
+  el.className = 'actor'
+  const cutout = document.createElement('div')
+  cutout.className = 'print'
+  el.append(cutout)
+  art.append(el)
+  let last, lastCell, unit
+  // The anchor is the bottom centre of the square print. Artwork in sheets
+  // is selected with a discrete cut, like replacing a stop-motion puppet.
+  return function pose(source,cell,x,y,size,angle=0,opacity=1,mirror=false) {
+    // WebKit rasterizes a filtered layer at its layout size. Give an actor
+    // entering from zero a larger backing as it grows, even after a seek.
+    if (!unit || size>unit) {
+      unit = Math.max(36,Math.ceil(size/24)*24)
+      el.style.width = unit+'%'
+      el.style.height = unit+'%'
+      el.style.left = -unit/2+'%'
+      el.style.top = -unit+'%'
+    }
+    if (last!==source || lastCell!==cell) {
+      cutout.style.backgroundImage = 'url('+asset(source)+')'
+      last = source
+      el.dataset.art = source
+      cutout.style.backgroundSize = cell<0?'contain':'200% 200%'
+      cutout.style.backgroundPosition = cell<0?'center bottom':
+        (cell%2?'100%':'0')+' '+(cell>1?'100%':'0')
+      // The gutters on these photographed sheets sit just off the centre line.
+      const inset = cell<0 ? 0 : (source===9 ? 2.8 : source===12 ? 2.4 : .6)
+      cutout.style.clipPath = cell<0?'none':'inset('+
+        [cell<2?0:inset,cell%2?0:inset,cell<2?inset:0,cell%2?inset:0].join('% ')+'%)'
+      el.dataset.pose = cell
+      lastCell = cell
+    }
+    el.style.transform = 'translate3d('+x*100/unit+'%,'+y*100/unit+'%,0) rotate('+angle+'deg) scale('+(mirror?-1:1)*size/unit+','+size/unit+')'
+    el.style.opacity = opacity
+  }
+}
+
+export function players(page,scene) {
+  const actors = {}
+  for (const name of cast[page]) {
+    const [hinge,art] = layer(name)
+    scene.append(hinge)
+    actors[name] = puppet(art)
+  }
+  const [hinge,art] = layer('effects')
+  const paper = document.createElement('canvas')
+  paper.width = paper.height = 800
+  art.append(paper)
+  scene.append(hinge)
+  const ctx = paper.getContext('2d')
+  ctx.scale(8,8)
+  ctx.lineCap = ctx.lineJoin = 'round'
+  let lastTime
+  return time => {
+    if (lastTime===time) return
+    lastTime = time
+    ctx.clearRect(0,0,100,100)
+    perform[page](time,actors,ctx)
+  }
+}
