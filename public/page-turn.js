@@ -56,19 +56,20 @@ function copyInk(g, bounds, x0, y0) {
     g.fillRect(nx,ny+nh/2,nh*2.15,1)
     g.fillRect(nx+nw-nh*2.15,ny+nh/2,nh*2.15,1)
   } else {
-    drawImage(byId('title'))
-    drawType(byId('front').querySelector('p'),true)
+    const ending = !byId('ending').hidden
+    drawImage(byId(ending?'fin':'title'))
+    if (!ending) drawType(byId('front').querySelector('p'),true)
     g.globalCompositeOperation='source-over'
-    for (const el of document.querySelectorAll('.modes button')) {
+    for (const el of document.querySelectorAll('section:not([hidden]) > .modes button')) {
       const [x,y,w,h] = rect(el)
-      g.fillStyle = el.id==='listen'?'#052ca7':'#fff1d3'
+      g.fillStyle = el.id==='read'?'#fff1d3':'#052ca7'
       g.beginPath()
       g.roundRect(x,y,w,h,h/2)
       g.fill()
       const svg = el.firstElementChild
       const [ix,iy,iw,ih] = rect(svg)
       const listen = el.id==='listen'
-      const symbol = byId(listen?'play':'book')
+      const symbol = byId(svg.querySelector('use').getAttribute('href').slice(1))
       const icon = new Path2D(symbol.firstElementChild.getAttribute('d'))
       g.save()
       g.translate(ix,iy)

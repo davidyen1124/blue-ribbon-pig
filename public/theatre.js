@@ -15,7 +15,8 @@ const sets = [
   ['school', ['pig7',3,10,94,86]],
   ['kitchen', ['pig8',10,13,76,80], ['ham',1,60,24,24], ['cheese',75,55,26,27]],
   ['kitchen', ['pig9',3,2,95,89]],
-  ['kitchen', ['pig10',8,9,85,89], ['breakfast',60,-2,40,36]]
+  ['kitchen', ['pig10',8,9,85,89], ['breakfast',60,-2,40,36]],
+  ['kitchen', ['cheers',6,7,88,88]]
 ]
 const tiles = {
   egg:['props','0 0'], toast:['props','100% 0'], ham:['props','0 100%'], cheese:['props','100% 100%'],

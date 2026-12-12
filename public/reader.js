@@ -15,10 +15,13 @@ progress.max = 1000
 progress.value = 0
 progress.setAttribute('aria-label','本頁旁白進度')
 const narration = byId('narrate')
+const restart = byId('restart')
 const next = byId('next')
 const dots = byId('dots')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const ending = pages.length + 1
 let page = 0
+let listenAgain = false
 let progressFrame, noticeTimeout, drag, motion
 
 function notify(message) {
@@ -37,8 +40,9 @@ function setControl(button, symbol, label) {
 
 function print(n) {
   byId('front').hidden = !!n
-  byId('leaf').hidden = !n
-  if (!n) return
+  byId('ending').hidden = n!==ending
+  byId('leaf').hidden = !n || n===ending
+  if (!n || n===ending) return
   const {title,lines} = pages[n-1]
   byId('number').textContent = String(n).padStart(2,'0')
   byId('heading').textContent = title
@@ -57,13 +61,19 @@ function print(n) {
   byId('lines').style.setProperty('--fit',Math.min(1,14/widest))
 }
 
+// The turn also prints offscreen copies. Focus replay only on the settled page.
+function showPage(n) {
+  print(n)
+  if (n===ending) restart.focus({preventScroll:true})
+}
+
 // In listen mode the audio is the clock, including while paused or seeking.
 // Silent reading uses its own one-shot clock and never advances the page.
 let mounted, silentFrame, useAudio = false
 function paint(time) {
   if (mounted!==page) return
   stage.firstElementChild.draw?.(time)
-  if (!page) return
+  if (!page || page===ending) return
   const line = linesAt[page].findLastIndex(start=>start<=time)
   const current = byId('lines').children[line]
   const previous = byId('lines').querySelector('.speaking')
@@ -75,7 +85,7 @@ function paint(time) {
 function runSilent(offset) {
   cancelAnimationFrame(silentFrame)
   if (reduced.matches) return
-  const duration = page ? cues[page]-cues[page-1] : 4.7
+  const duration = page===ending ? 5.6 : page ? cues[page]-cues[page-1] : 4.7
   const silentStart = performance.now()-offset*1000
   function frame(now) {
     if (mounted!==page || useAudio) return
@@ -86,7 +96,7 @@ function runSilent(offset) {
   frame(performance.now())
 }
 function replay(offset) {
-  if (!page) {
+  if (!page || page===ending) {
     runSilent(0)
   } else if (!voice.paused || reduced.matches) {
     voice.currentTime = cues[page-1]+offset
@@ -104,7 +114,7 @@ function mount(n,animate) {
   const scene = build(n)
   stage.replaceChildren(scene)
   stage.setAttribute('role','img')
-  stage.setAttribute('aria-label',n ? pages[n-1].alt :
+  stage.setAttribute('aria-label',n===ending ? '阿排和媽媽用兩片吐司乾杯，一起吃早餐。' : n ? pages[n-1].alt :
     '阿排戴著廚師帽，繫著藍帶，鼻頭沾了麵粉，面前放著一盤藍帶豬排。')
   const ready = preload(n)
   function begin() {
@@ -159,7 +169,7 @@ function createTurn(from,to) {
     cancelAnimationFrame(frame)
     clearTurn()
     if (committed) {
-      print(to)
+      showPage(to)
       open()
     } else {
       print(from)
@@ -193,7 +203,7 @@ function turn(from,to) {
   motion?.finish()
   drag = null
   if (reduced.matches || from===to || !byId('table').naturalWidth) {
-    print(to)
+    showPage(to)
     mount(to,false)
     return
   }
@@ -214,9 +224,12 @@ function render(n,initial=false) {
   const last = page
   page = n
   reader.dataset.page = n
-  byId('prev').hidden = next.hidden = narration.hidden = !n
-  if (n === pages.length) setControl(next, 'home', '回到封面')
-  else setControl(next, 'chevron', '下一頁')
+  byId('prev').hidden = next.hidden = !n
+  narration.hidden = !n || n===ending
+  if (n===ending) {
+    restart.querySelector('span').textContent = listenAgain ? '再聽一次' : '再讀一次'
+    setControl(next, 'home', '回到封面')
+  } else setControl(next, 'chevron', '下一頁')
   Array.from(dots.children).forEach((marker,i) => {
     marker.classList.toggle('current',i===n)
     marker.classList.toggle('past',i<n)
@@ -224,7 +237,7 @@ function render(n,initial=false) {
     if (i===n) button.setAttribute('aria-current','page')
     else button.removeAttribute('aria-current')
   })
-  if (n) dots.children[n].append(progress)
+  if (n && n!==ending) dots.children[n].append(progress)
   else progress.remove()
   if (initial) {
     print(0)
@@ -236,7 +249,7 @@ function render(n,initial=false) {
 // Keep the audio timeline authoritative even after seeking or tab suspension.
 // Each recorded chapter has a 900ms lead-in to let its page open.
 function updateProgress() {
-  if (!page) return
+  if (!page || page===ending) return
   const time = voice.currentTime
   if (!voice.paused && !voice.seeking) {
     const active = Math.min(pages.length, cues.findLastIndex(start => start <= time + .001) + 1)
@@ -271,31 +284,34 @@ function play() {
   })
 }
 function go(n, listen = !voice.paused) {
-  if (n < 0 || n > pages.length) return
-  if (!listen || !n) voice.pause()
-  useAudio = Boolean(n && listen)
+  if (n < 0 || n > ending) return
+  if (!n) listenAgain = false
+  useAudio = Boolean(n && n!==ending && listen)
+  if (!useAudio) voice.pause()
   render(n)
+  if (n===ending) return
   voice.currentTime = cues[Math.max(0, n - 1)]
-  if (n && listen && voice.paused) play()
+  if (useAudio && voice.paused) play()
   updateProgress()
   syncControl()
 }
 function step(direction) {
-  if (direction === 1 && page === pages.length) go(0)
+  if (direction === 1 && page === ending) go(0)
   else go(page + direction)
 }
 function toggleVoice() {
-  if (!page || voice.ended) go(1, true)
+  if (page===ending) go(1, listenAgain)
+  else if (!page || voice.ended) go(1, true)
   else if (voice.paused) play()
   else voice.pause()
 }
 
-for (const [i, title] of ['封面', ...pages.map(p => p.title)].entries()) {
+for (const [i, title] of ['封面', ...pages.map(p => p.title), '故事結束'].entries()) {
   const marker = document.createElement('div')
   marker.className = 'dot'
   const dot = document.createElement('button')
   dot.type = 'button'
-  dot.title = i ? String(i).padStart(2,'0') + '　' + title : title
+  dot.title = i && i!==ending ? String(i).padStart(2,'0') + '　' + title : title
   dot.setAttribute('aria-label', dot.title)
   dot.onclick = () => { if (i!==page) go(i) }
   marker.append(dot)
@@ -303,10 +319,13 @@ for (const [i, title] of ['封面', ...pages.map(p => p.title)].entries()) {
 }
 byId('listen').onclick = () => go(1, true)
 byId('read').onclick = () => go(1, false)
+restart.onclick = () => go(1, listenAgain)
 byId('prev').onclick = () => step(-1)
 next.onclick = () => step(1)
 narration.onclick = toggleVoice
 voice.onplay = () => {
+  if (voice.paused || !page || page===ending) return
+  listenAgain = true
   useAudio = true
   cancelAnimationFrame(silentFrame)
   syncControl()
@@ -318,7 +337,9 @@ voice.onpause = () => {
   updateProgress()
   syncControl()
 }
-voice.onended = syncControl
+voice.onended = () => {
+  if (page===pages.length && voice.ended) go(ending, false)
+}
 voice.onseeked = voice.ontimeupdate = updateProgress
 
 progress.oninput = () => {
@@ -338,7 +359,7 @@ document.addEventListener('keydown', event => {
   if (key === 'ArrowRight' || key === 'PageDown') step(1)
   else if (key === 'ArrowLeft' || key === 'PageUp') step(-1)
   else if (key === 'Home') go(0)
-  else if (key === 'End') go(pages.length)
+  else if (key === 'End') go(ending)
   else if (key === ' ' && !event.target.closest('button')) toggleVoice()
   else return
   event.preventDefault()
@@ -359,7 +380,7 @@ reader.onpointermove = event => {
     if (reduced.matches || !byId('table').naturalWidth) return
     const direction = dx<0 ? 1 : -1
     const target = page+direction
-    if (target < 0 || target > pages.length) return
+    if (target < 0 || target > ending) return
     motion?.finish()
     drag.direction = direction
     motion = drag.turn = createTurn(page,target)

@@ -34,7 +34,7 @@ const actionBeats = [
 ]
 
 function syncToVoice(draw, page) {
-  if (!page) return draw
+  if (!actionBeats[page]?.length) return draw
   const times = [0, ...linesAt[page], cues[page]-cues[page-1]]
   const beats = actionBeats[page]
   return (seconds, actors, ink) => {
@@ -45,18 +45,18 @@ function syncToVoice(draw, page) {
   }
 }
 
-// Extra sheets and individual prints, then the order from back to front.
+// All sheets and individual prints, then the order from back to front.
 export const sources = [
-  ['chef','plate'], ['things'], ['props','pig2',13,15], [12],
-  ['pig4','things'], [11], ['props','pig6',13,15], ['pig7'],
-  [11,14,'props','pig8'], ['pig9'], [11,13,'pig10','things']
+  [0,'chef','plate'], [1,'things'], [2,'props','pig2',13,15], [3,12],
+  [4,'pig4','things'], [5,11], [6,'props','pig6',13,15], [7,'pig7'],
+  [8,11,14,'props','pig8'], [9,'pig9'], [10,11,13,'pig10','things'], ['cheers']
 ]
 export const cast = [
-  ['chef','plate'], ['pig1','flowers'], ['mum','pig2','egg'],
+  ['chef','plate'], [['pig1','effects'],'flowers'], ['mum','pig2','egg'],
   ['pig3','bread','toaster','bills'], ['pig4','dad','phone'],
-  ['principal','ribbon','pig5'], ['principal','pig6','toast','egg'],
+  [['principal','ribbon','fingers'],'pig5'], ['principal','pig6','toast','egg'],
   ['pig7'], ['butter','pig8','ham','cheese','crumbs'],
-  ['pig9'], ['mum','pig10','breakfast','cheese']
+  ['pig9'], ['mum','pig10','breakfast','cheese'], [['cheers','effects']]
 ]
 
 // pose(sheet, quadrant, horizontal centre, baseline, size, degrees, opacity, mirrored)
@@ -79,30 +79,47 @@ function newborn(t,{pig1,flowers},ink) {
   const wake = hop(t,3.22,4.3,3)
   const size = 83+8*breath+4*ease(t,10.37,10.76)
   const pose = t<3.35 ? 0 : t<6.36 ? 1 : t<10.46 ? 2 : 3
-  pig1(1,pose,52,94-wake-asks*1.7-hop(t,10.38,10.92,5),size,
-    3*Math.sin(t*2)*pulse(t,.3,5.1)-2*asks-3*breath)
+  const x = 52, y = 94-wake-asks*1.7-hop(t,10.38,10.92,5)
+  const angle = 3*Math.sin(t*2)*pulse(t,.3,5.1)-2*asks-3*breath
+  pig1(1,pose,x,y,size,angle)
   flowers('things',3,81,99,29,5*asks)
   hearts(ink,t,.92,38,44)
-  if (t>4 && t<6) {
+  // Work in the 627px print's coordinates, with the same pivot as the cutout.
+  ink.save()
+  ink.translate(x,y)
+  ink.rotate(angle*Math.PI/180)
+  ink.scale(size/627,size/627)
+  ink.translate(-313.5,-627)
+  if (pose===1 && t>4 && t<6) {
+    ink.globalAlpha = 1-ease(t,5.75,6)
+    ink.fillStyle='#fff4cc'
+    ink.strokeStyle='#633311'
+    ink.lineWidth=4
     for (let i=0;i<3;i++) {
-      ink.fillStyle='#fff4cc'
       ink.beginPath()
-      ink.arc(13+i*6,25,1.65*ease(t,4+i*.35,4.26+i*.35),0,Math.PI*2)
+      ink.arc(161+i*33,193,10*ease(t,4+i*.32,4.24+i*.32),0,Math.PI*2)
       ink.fill()
-    }
-  }
-  // The little intake of breath and the hold before the punchline.
-  for (let i=0;i<3;i++) {
-    const p = phase(t,7.36+i*.41,8.5+i*.41)
-    if (p>0 && p<1) {
-      ink.strokeStyle='#fff5d6'
-      ink.lineWidth=.9
-      ink.beginPath()
-      ink.moveTo(4+23*p,32+i*3)
-      ink.quadraticCurveTo(15+20*p,32+i*3,18+19*p,41+i*3)
       ink.stroke()
     }
   }
+  if (pose===2) {
+    // Keep the tips in the open mouth as each wisp draws back into it.
+    ink.translate(237,289)
+    ink.strokeStyle='#fff7dd'
+    for (let i=0;i<3;i++) {
+      const p = phase(t,8.08+i*.18,9.64+i*.18)
+      if (!p || p===1) continue
+      const reach = ease(p,0,.35)-ease(p,.55,1)
+      ink.globalAlpha = Math.sin(p*Math.PI)**.6
+      ink.lineWidth = 4.5
+      ink.beginPath()
+      ink.moveTo(0,6*i-6)
+      ink.quadraticCurveTo((15+i*11)*reach,-(25-i*11)*reach,
+        (34+i*13)*reach,(-32+24*i)*reach)
+      ink.stroke()
+    }
+  }
+  ink.restore()
   rays(ink,t,10.43,75,20,21)
   rays(ink,t,11.59,28,46,-62,8)
 }
@@ -179,18 +196,23 @@ function phoneCall(t,{pig4,dad,phone},ink) {
   rays(ink,t,12.11,85,42,61)
 }
 
-function award(t,{principal,ribbon,pig5},ink) {
+function award(t,{principal,ribbon,fingers,pig5},ink) {
   const lift = ease(t,2.16,2.87)
   const show = ease(t,2.66,3.6)
   const announce = chatter(t,5,8.47,5)+chatter(t,8.94,10.97,4)
   const pride = pulse(t,8.93,10.88)
   const surprised = hop(t,3.44,4.08,10)+hop(t,4.08,4.45,3)+hop(t,9.98,10.56,5)
   const height = 65+9*lift+3*pride
-  principal(5,t<2.62?0:1,39,92-announce*1.6,height)
+  const x = 39, y = 92-announce*1.6
+  principal(5,t<2.62?0:1,x,y,height)
   const length = 43*show+6*pride
-  // Fix the top of the banner to the headmaster's raised fist.
+  // Hang the fold inside the fist. The fingers cover it on the same hinge.
+  const gripX = x+(158-313.5)*height/627
+  const gripY = y+(55-627)*height/627
   const angle = (1-show)*-28+Math.sin(5*(t-3))*7*Math.exp(-Math.max(t-3,0)*.37)+pride*7
-  ribbon(11,0,39-height*.215-length*Math.sin(angle*Math.PI/180),92-announce*1.6-height*.806+length,length,angle,show)
+  const radians = angle*Math.PI/180
+  ribbon(11,0,gripX-length*Math.sin(radians),gripY+length*Math.cos(radians),length,angle)
+  fingers(5,1,x,y,height,0,t<2.62?0:1)
   pig5(5,t<3.53?2:3,71,95-surprised,55+5*show+5*pride,4*pride)
   stars(ink,t,3.04,20,51,16)
   rays(ink,t,3.61,85,39,46)
@@ -351,7 +373,38 @@ function home(t,{mum,pig10,breakfast,cheese},ink) {
   rays(ink,t,15.06,66,77,61,8)
 }
 
+function breakfastTogether(t,{cheers},ink) {
+  cheers('cheers',-1,50,95,87)
+  // The toast tips meet just below their noses.
+  ink.save()
+  ink.translate(49,47)
+  ink.scale(.45,.45)
+  stars(ink,t,1.12,0,0,11)
+  hearts(ink,t,1.90,0,0)
+  ink.restore()
+  // A last curl of steam from each cup, then the picture comes to rest.
+  ink.save()
+  const steam=ink.createLinearGradient(0,55,0,72)
+  steam.addColorStop(0,'#fff8e900')
+  steam.addColorStop(1,'#fff8e9')
+  ink.lineWidth=.54
+  ink.strokeStyle=steam
+  for (const x of [22,75]) {
+    for (let i=0;i<3;i++) {
+      const p=phase(t,1+i,3.55+i)
+      const y=72-p*7
+      const drift=Math.sin(p*6+i)*1.8
+      ink.globalAlpha=.6*Math.sin(p*Math.PI)
+      ink.beginPath()
+      ink.moveTo(x+drift,y)
+      ink.bezierCurveTo(x+5,y-4,x-4,y-6,x+drift,y-12)
+      ink.stroke()
+    }
+  }
+  ink.restore()
+}
+
 export const perform = [
   kitchen, newborn, firstEgg, rent, phoneCall, award,
-  secondEgg, graduation, tumble, crispy, home
+  secondEgg, graduation, tumble, crispy, home, breakfastTogether
 ].map(syncToVoice)

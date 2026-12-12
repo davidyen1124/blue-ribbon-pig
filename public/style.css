@@ -58,7 +58,7 @@ img{display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
 #table,#printing,#turn,.theatre{position:absolute;inset:0;width:100%;height:100%}
 #turn{z-index:5;pointer-events:none}
 #table{z-index:-1}
-#front {
+#front,#ending {
   position:absolute;
   width:34.6%;
   top:25.5%;
@@ -84,7 +84,7 @@ h1 img{width:100%;height:27.9cqh;mix-blend-mode:multiply}
   gap:.31em;
   color:#361708;
 }
-#listen{
+#listen,#restart{
   color:var(--cream);
   background:linear-gradient(159deg,#103bc9,#00269d 68%,#031761);
   border-color:#032383;
@@ -92,6 +92,9 @@ h1 img{width:100%;height:27.9cqh;mix-blend-mode:multiply}
 }
 .modes svg{width:1.27em;height:1.25em;stroke-width:2}
 #listen svg{width:1.1em;height:1.1em;margin-left:-.13em}
+#fin{width:100%;height:31cqh;mix-blend-mode:multiply}
+#restart{width:auto;padding:0 1.05em}
+#restart svg{width:1.05em;height:1.05em}
 #leaf{position:absolute;inset:0;pointer-events:none}
 h2,#lines{position:absolute;left:13.25%}
 h2{
@@ -170,6 +173,11 @@ h2:after {
   position:absolute;inset:0;
   background-repeat:no-repeat;
 }
+/* The curled fingers of the raised hand lie in front of the ribbon. */
+[data-actor="fingers"]{
+  filter:none;
+  clip-path:polygon(13% 0,42% 0,42% 13%,34% 13%,32% 15.5%,30.5% 18%,28% 18.8%,25% 18.3%,21% 16%,13% 15%);
+}
 .cover.cooking .piece:not(.ensemble,.scenery),
 .cover:not(.cooking) .ensemble{display:none}
 #lines button{
@@ -219,7 +227,7 @@ nav>button{width:var(--control);height:max(36px,var(--control));font-size:calc(v
 }
 .dot.past button:before{background:var(--gold)}
 .dot.current{width:var(--active)}
-[data-page="0"] .dot.current{width:calc(var(--gap)*2.1)}
+.dot.current:not(:has(input)){width:calc(var(--gap)*2.1)}
 .dot.current button:before{width:69%;background:var(--gold);height:calc(var(--dot)*1.22)}
 .dot.current:has(input) button{display:none}
 #progress{
@@ -262,8 +270,9 @@ nav>button{width:var(--control);height:max(36px,var(--control));font-size:calc(v
   #stage{left:5.3%;top:.4%;width:89.4%;height:50.5%}
   #stage .scenery{height:74%}
   .playfield{--size:min(88cqw,46.75cqh)}
-  #front{top:53%;left:10%;width:80%}
+  #front,#ending{top:53%;left:10%;width:80%}
   h1 img{height:17.4cqh;object-fit:fill}
+  #fin{height:20cqh}
   #front p{font-size:min(5.55cqw,3.13cqh);margin-top:-.4cqh}
   .modes{margin-top:3cqh;gap:2.55cqw}
   .modes button{font-size:min(5.05cqw,2.9cqh);min-height:2.1em;width:44%}

@@ -6,7 +6,7 @@ import { perform, cast, sources } from './scenes.js'
 const asset = name => typeof name === 'number' ? 'players/'+name+'.webp' : 'paper/'+name+'.webp'
 
 export function playbill(page) {
-  return [page,...sources[page]].map(asset)
+  return sources[page].map(asset)
 }
 
 function layer(name) {
@@ -54,9 +54,10 @@ function selectPrint(el,source,cell) {
   el.style.backgroundPosition = (right?'100%':'0')+' '+(lower?'100%':'0')
 }
 
-function puppet(art) {
+function puppet(art,name) {
   const el = document.createElement('div')
   el.className = 'actor'
+  el.dataset.actor = name
   const cutout = document.createElement('div')
   cutout.className = 'print'
   el.append(cutout)
@@ -88,16 +89,23 @@ function puppet(art) {
 
 export function players(page,scene) {
   const actors = {}
-  for (const name of cast[page]) {
-    const [hinge,art] = layer(name)
-    scene.append(hinge)
-    actors[name] = puppet(art)
-  }
-  const [hinge,art] = layer('effects')
   const paper = document.createElement('canvas')
   paper.width = paper.height = 800
-  art.append(paper)
-  scene.append(hinge)
+  // A group shares a hinge, so the hand and its prop also fold as one.
+  for (const part of cast[page]) {
+    const names = Array.isArray(part) ? part : [part]
+    const [hinge,art] = layer(names[0])
+    scene.append(hinge)
+    for (const name of names) {
+      if (name==='effects') art.append(paper)
+      else actors[name] = puppet(art,name)
+    }
+  }
+  if (!paper.parentNode) {
+    const [hinge,art] = layer('effects')
+    art.append(paper)
+    scene.append(hinge)
+  }
   const ctx = paper.getContext('2d')
   ctx.scale(8,8)
   ctx.lineCap = ctx.lineJoin = 'round'
