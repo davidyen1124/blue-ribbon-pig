@@ -1,0 +1,52 @@
+{
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v3",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "language_code": "zh",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8
+  },
+  "takes": [
+    {
+      "page": 1,
+      "script": "[warmly] 小豬阿排出生那天，全家都在等他哭。阿排張開嘴，深吸一口氣……[inhales] [curious] 請問，早餐幾點開始？"
+    },
+    {
+      "page": 2,
+      "script": "[warmly] 三岁那年，阿排第一次煎蛋。锅子一甩，[surprised] 蛋就不见了！妈妈看了他一眼。[pause] 儿子，别低头。妈去拿吐司。"
+    },
+    {
+      "page": 3,
+      "script": "[storytelling] 到了二十八岁，阿排是个大男人了。有工作，有房租，还有两根胡子。妈妈问他，最想做什么？[warmly] 早餐啊，换我做给你吃。"
+    },
+    {
+      "page": 4,
+      "script": "[excited]「爸，我考上 C I A 了！」爸爸壓低聲音。[whispers]「你是特務了？」[sighs]「爸，是美國烹飪學院。」[whispers]「懂了。你對外都這樣說。」"
+    },
+    {
+      "page": 5,
+      "script": "[storytelling] 毕业考那天，校长拿出一条蓝带。[announcing] 谁能做出一顿早餐，让我一辈子忘不了，这条蓝带就归谁。"
+    },
+    {
+      "page": 6,
+      "script": "[playfully] 阿排煎了颗蛋。手腕一抖，[surprised] 蛋又飞了！这回，他有准备。趁蛋还没掉下来，他把吐司垫在校长头上。"
+    },
+    {
+      "page": 7,
+      "script": "[serious] 校长顶着早餐，沉默了好久。[long pause] 四十年了，总算有人知道，我喜欢吃厚片。[warmly] 他亲手替阿排系上了蓝带。"
+    },
+    {
+      "page": 8,
+      "script": "[excited] 阿排高兴得转了三圈半。最后那半圈，踩到一块奶油。[surprised] 咻！他滑过火腿，卷进起司，一头栽进烤得金黄的面包粉。"
+    },
+    {
+      "page": 9,
+      "script": "[playfully] 咔滋！盘子里冒出一个猪鼻子。阿排真的变成了蓝带猪排！他低头看了看自己。[hesitant] 糟糕，我好像考得太熟了。"
+    },
+    {
+      "page": 10,
+      "script": "[warmly] 回到家，阿排端出一份蛋吐司。妈妈一口也没吃，先抱紧了他。[softly] 妈，我也好想你。不过……[strained] 你再抱下去，起司就要挤出来了！"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "no-referrer" },
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'" }
+    ]},
+    { "source": "/(art|audio|fonts)/(.*)", "headers": [
+      { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+    ]}
+  ]
+}
