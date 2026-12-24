@@ -1,25 +1,56 @@
-# 藍帶豬排
+# 藍帶豬排 · Blue Ribbon Pig
 
-[翻開立體書](https://davidyen1124.github.io/blue-ribbon-pig/)
+**[▶ Open the book: davidyen1124.github.io/blue-ribbon-pig](https://davidyen1124.github.io/blue-ribbon-pig/)** (sound
+on, breakfast not included)
 
-「聽故事」會跟著國語旁白和配樂自動翻頁。「自己讀」只播放配樂，點音符可暫停或繼續。用左右方向鍵、拖曳書頁或點選下方的圓點翻頁。拖動當頁的金色長點可調整旁白進度。輕點角色可重演本頁，輕點一句文字可從該句開始看。朗讀時，金色底線會跟著旁白移動。點下方第一個圓點回到封面並停止播放。
+![Pai, a pig in a chef's hat and a blue ribbon, smiles behind a plate of pork cutlet. Nobody has explained the cutlet to him.](docs/readme/cover.jpg)
 
-第十頁的旁白結束後，會自動翻到阿排和媽媽一起吃早餐的「完」字頁。自己讀時，從第十頁再翻一頁即可看到結尾。點「再聽一次」或「再讀一次」會依原來的模式從第一頁重播。
+A pop-up picture book about 阿排 (Pai), a small pig with one dream: to make his mother breakfast.
 
-## 製作
+It helps to know that 藍帶 means "blue ribbon", as in Le Cordon Bleu, the cooking school. It also helps to know that
+藍帶豬排 is a breaded pork cutlet stuffed with ham and cheese. The book is about both. The pig finds out last.
 
-- 故事共十頁。阿排就讀的 CIA 指美國烹飪學院。藍帶考試、校長和故事情節皆為虛構。
-- `public/book.js` 收錄繁體中文正文、插圖描述與旁白時間點。每個時間點以秒為單位，最後一個是錄音終點。
-- `public/audio/book.mp3` 是國語旁白，使用 ElevenLabs 的 Eleven v4 模型與 Jessica 聲線合成。每段開頭留有 0.9 秒供翻頁使用。網站不需要 API 金鑰。
-- 《兩個人的早餐》是為繪本寫的三拍子爵士曲。鋼琴、撥奏低音提琴與鐵琴的取樣出處見 [樂器錄音與授權](public/audio/credits.txt)。`public/audio/breakfast.mp3` 是純音樂版，`public/audio/story.mp3` 已混入旁白。兩者長度都是 127.6 秒。第 120.57 秒翻到「完」，配樂在母子碰杯時收尾。
-- 重新製作配樂時，先備妥 C++17、pkg-config、libsndfile、FFmpeg 和 LiveRoom 樂器取樣庫。在專案根目錄執行 `sh production/music/render.sh ../AfterHoursBeats/LiveRoom/bank`。如需指定 WAV 工作目錄，可在指令末尾加上路徑。樂譜與翻頁秒數在 `production/music/breakfast.cpp`。更新旁白時也要對照 `public/book.js` 的時間點，並調整混音指令裡的結尾時間。
-- 點選播放時，網頁使用原生音訊元件，並在支援的瀏覽器將 `navigator.audioSession.type` 設為 `playback`。旁白、音樂和動畫共用同一條時間軸。測試 iPhone 靜音模式時，請用實機開啟靜音模式、保留媒體音量，分別測試「聽故事」和「自己讀」。
-- `production/narration.json` 收錄繁體中文錄音稿與表演提示。錄音時依 `pronunciation_hints` 用同音字引導「特務」、「繫上」和「起司」的讀音，書頁保留原字。
-- `public/page-turn.js` 以 Canvas 呈現書頁彎曲、光影與透視。`public/theatre.js` 管理紙偶、道具、場景與摺疊動畫。系統開啟減少動態效果時，直接切換到新頁。
-- `public/scenes.js` 的 `linesAt` 記錄各句在當頁的起始秒數，含翻頁時間。`actionBeats` 將頁首、四句旁白和頁尾對應到紙偶的動作時間。`public/players.js` 控制紙偶換姿勢和道具移動，`public/accents.js` 負責麵包粉、星光和愛心。`public/players` 裡的圖檔依頁碼排列，0 是封面，11 到 15 是道具和補充動作。生成提示收錄在 `production/acting-prompts.json`。
-- `production/pop-up-prompts.json` 收錄內建 Image Gen 的插圖提示。立體書素材在 `public/paper`。初版插圖和音樂封存在 `production/first-edition`，不會發布到網站。
-- 內嵌字型使用霞鶩文楷 TC 與馬善政毛筆楷書的子集，授權文件在 `public/fonts`。結尾插圖為 `public/paper/cheers.webp`，`public/art/end.svg` 的「完」字取自馬善政毛筆楷書。加入新文字時請一併檢查字型涵蓋範圍。
+## The story so far
 
-## 發布
+| Page | What happens | What somebody says about it |
+| --- | --- | --- |
+| 1 | A piglet is born. The whole family waits for the first cry. | 「請問，早餐幾點開始？」 (Excuse me, what time does breakfast start?) |
+| 2 | Age three, first fried egg. He flips the pan. The egg is gone. It's on his head. | 「兒子，別低頭。媽去拿吐司。」 (Son, don't look down. Mom's getting the toast.) |
+| 3 | Age 28. He has a job, rent to pay and two whiskers. | 「早餐啊。換我做給妳吃。」 (Breakfast. My turn to make it for you.) |
+| 4 | He gets into the CIA. The Culinary Institute of America. He explains this to his father. | 「懂了。你對外都這樣說。」 (Got it. That's what you tell people.) |
+| 5, 6 | The final exam: cook a breakfast the principal will never forget. The egg goes up again. This time Pai has toast ready, on the principal's head. | Nothing yet. He's wearing it. |
+| 7 | A long silence. | 「四十年了，總算有人知道，我喜歡吃厚片。」 (Forty years, and finally somebody knows I like my toast thick.) |
+| 8 | Pai spins for joy, three and a half times. The last half finds the butter. Then the ham. Then the cheese. Then the breadcrumbs. | 咻！ (Whoosh!) |
+| 9 | You can see where this is going. He couldn't. | 「糟糕，我好像烤得太熟了。」 (Oh no. I think I'm overdone.) |
+| 10 | He goes home and makes his mother breakfast. She hugs him first. | 「妳再抱下去，起司就要擠出來了！」 (Keep hugging and the cheese will come out!) |
 
-這是靜態網站，不需要安裝套件或建置。推送到 `main` 後，GitHub Actions 會把 `public` 發布到 GitHub Pages，設定在 `.github/workflows/deploy.yml`。預覽時請使用支援 HTTP Range 的靜態伺服器，讓瀏覽器能隨時跳到指定頁的錄音位置。
+| "I got into the CIA" | A breakfast he'll never forget | Overdone |
+| --- | --- | --- |
+| ![Pai phones his father, who is now certain his son is a spy](docs/readme/phone-call.jpg) | ![The principal wears a slice of toast and a fried egg on his head, and thinks about it](docs/readme/thick-toast.jpg) | ![Pai, breaded and golden, sits on a plate wearing his blue ribbon](docs/readme/cutlet.jpg) |
+
+## How to read a pig
+
+- **聽故事 (Tell me the story)** reads it to you in Mandarin and turns its own pages. Two minutes, no effort.
+- **自己讀 (I'll read it myself)** leaves you alone with the band.
+- Turn pages with ← →, by dragging the paper, or with the dots at the bottom.
+- Tap a character and they'll do the whole thing again, egg included. Tap a sentence to start from there.
+
+## What's in the breading
+
+- **No framework, no build step, no packages.** It's a folder of files. The pig is the most complicated part.
+- **Paper that bends.** Every page turn is drawn on a canvas, with the curl, the shadow and the light.
+- **Its own jazz waltz**, 《兩個人的早餐》 (Breakfast for Two), for piano, plucked double bass and vibraphone. It was
+  written to end on the clink of two breakfast glasses.
+
+## Serve it at home
+
+```sh
+npx serve public
+```
+
+Any static server will do, as long as it supports HTTP range requests, so the narrator can jump to your page. Push to
+`main` and GitHub Actions puts `public/` on GitHub Pages.
+
+More: [production notes](docs/DEVELOPMENT.md) (繁體中文) · [instrument credits](public/audio/credits.txt)
+
+*The exam, the principal and the ribbon are fictional. No pig was breaded by anyone but himself.*
