@@ -1,7 +1,0 @@
-.env*
-.git/
-.vercel/
-node_modules/
-production/
-README.md
-.DS_Store
