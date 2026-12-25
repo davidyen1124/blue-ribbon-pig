@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><base href="/"><title>look at the models (development only)</title><style>body{margin:0;background:#cbb993}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c"></canvas>
+<script type="module">
+import * as T from 'three'
+import { loadModels, model, MODELS } from '/src/models.ts'
+import { Actor } from '/src/actor.ts'
+import { bodyMat, bodyUniforms, G, Lamp, casts, tickLook, flatMat, rgb } from '/src/look.ts'
+const cv = document.getElementById('c'), gl = new T.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true }); gl.setPixelRatio(devicePixelRatio); gl.setSize(innerWidth, innerHeight, false); gl.outputColorSpace = T.LinearSRGBColorSpace; gl.setClearColor(0xcbb993)
+await loadModels(); const lamp = new Lamp(1024)
+let n = 0
+window.shot = async (who, o = {}) => {
+  const s = new T.Scene(), list = who.split(' '), cam = new T.PerspectiveCamera(24, innerWidth / innerHeight, 0.05, 30), w = o.w ?? 0.62
+  const floor = new T.Mesh(new T.PlaneGeometry(20, 20).rotateX(-Math.PI / 2), flatMat('#d9c9a0')); s.add(floor)
+  const A = list.map((spec, i) => { const [name, face] = spec.split(':'), d = model(name); let a, x = (i - (list.length - 1) / 2) * w
+    if (d.eyes) { a = new Actor(name, o.s ?? 0.4); a.root.position.x = x; a.yaw = o.yaw ?? 0.25; if (face) a.mood(face); for (const p of (o.wear ?? '').split(' ')) if (p) a.wear(p); if (o.pose) a.pose = o.pose; Object.assign(a, o.set ?? {}); o.fn?.(a); s.add(a.root) }
+    else { const g = new T.Group(), u = bodyUniforms(); u.uInk.value = rgb('#4a1f26'); for (const p of d.parts) for (const outline of [false, true]) { const m = new T.Mesh(p.geo, bodyMat(u, { rigid: true, gloss: p.gloss, outline })); m.position.fromArray(p.at); if (!outline) casts(m); g.add(m) } g.scale.setScalar(o.s ?? 0.4); g.position.x = x; g.rotation.y = o.yaw ?? 0.25; s.add(g) }
+    return a })
+  const y = o.y ?? 0.24; cam.position.set(0, y + (o.up ?? 0.5), o.d ?? 2.6); cam.lookAt(0, y, 0); lamp.at(0, 0)
+  for (let i = 0; i < 90; i++) { n += 1 / 60; tickLook(n); for (const a of A) a?.update(1 / 60) }
+  lamp.draw(gl, s); gl.render(s, cam); return gl.info.render.triangles
+}
+window.ok = true
+</script>

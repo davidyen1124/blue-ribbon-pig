@@ -1,0 +1,53 @@
+// Pictures made with image_gen (Codex): the printed ground of every spread and the painted card that stands up on it.
+// The people, animals and props are sculpted in tools/sculpt.mjs, never painted.
+export const STYLE = 'Style: hand-painted picture-book art for a funny, slightly sinister Taiwanese children\'s book. Opaque gouache and wax crayon on rough paper, visible dry-brush strokes and crayon grain, thick wobbly dark-brown ink outlines around every shape, slightly wonky hand-cut forms, bold flat colours, strong silhouettes. No text, no letters, no numbers, no signature, no watermark, no people, no animals unless the brief names one.'
+export const CUTOUT = 'It is one die-cut piece for a pop-up book: a single connected shape seen exactly from the front (no perspective view from above), completely inside the canvas with a small empty margin on every side, flat along its bottom edge, no ground, no cast shadow, nothing floating loose beside it. Everything outside the shape is transparent.'
+const L = '1536x1024 (landscape)', P = '1024x1536 (portrait)', Q = '1024x1024 (square)'
+const card = (name, size, prompt) => ({ name: 'c-' + name, size, transparent: true, prompt })
+const ground = (n, prompt) => ({ name: 'g' + n, size: L, prompt: `The printed ground of one pop-up book spread, seen straight from above like a map or a floor plan, edge to edge, full-bleed: ${prompt} Calm and fairly even, no big objects, nothing standing up, detail mostly near the edges; the middle stays simple because figures will stand on it. No shadows.` })
+export const ASSETS = [
+  { name: 'cover', size: Q, plain: true, style: 'Photorealistic flat scan, evenly lit, no perspective.', prompt: 'The front cover of an old, loved picture book, straight-on, filling the whole canvas edge to edge: deep royal-blue bookbinding linen, visible weave, worn and slightly faded at the edges and corners. Stamped into it in gold foil: an ornate border made of forks, knives, curly pig tails, parsley and little ribbons. The large middle area is empty blue linen. Gold foil slightly rubbed off in places. No text, no letters, no picture in the middle, no shadows, no background beyond the cover.' },
+  { name: 'endpaper', size: Q, prompt: 'A seamless repeating endpaper pattern on warm cream paper: small yellow tape measures curling around pink curly pig tails, tiny forks and knives, tiny parsley sprigs, in dusty pink, mustard and navy. Evenly spaced, flat, square-on, tileable, no border.' },
+  ground(1, 'a sunny green meadow with short brush-stroke grass, a few daisies, a winding sandy path and two brown mud puddles.'),
+  ground(2, 'the lobby of a very grand hotel: cream marble with a broad deep-red carpet running from the top to the bottom through the middle, golden scroll ornament along its edges.'),
+  ground(3, 'the floor of an old Taiwanese kitchen: small faded mint-green and cream tiles in a checker pattern, some cracked, a few oil stains.'),
+  ground(4, 'a retro bathroom floor of small pink, white and turquoise mosaic tiles with two soapy puddles and a turquoise bath mat at one side.'),
+  ground(5, 'dark blue-grey cobblestones at night, fallen brown leaves, a few chicken bones, a pale path up the middle.'),
+  ground(6, 'the wooden floor of an old classroom, warm honey planks running from top to bottom, chalk dust, ink stains, a few crumpled paper balls.'),
+  ground(7, 'a calm spa floor: raked white sand in curved lines with a path of dark round stepping stones, a few pink petals.'),
+  ground(8, 'dark volcanic-red kitchen tiles with glowing orange cracks between them, soot and oil drops.'),
+  ground(9, 'an almost empty page of rough cream paper with only big loose crayon swirls of wind in light blue and grey, and a few torn scraps of paper.'),
+  ground(10, 'a kitchen floor after a food fight: yellow and white checker tiles covered with spilled flour, egg splats, breadcrumbs, skid marks and hoof prints.'),
+  ground(11, 'a night-market street in the rain: dark violet asphalt with warm yellow and red lantern reflections, painted white line, a few confetti dots.'),
+  ground(12, 'a deep midnight-blue night sky with small hand-painted cream stars and thin clouds, seen like a quilt.'),
+  card('barn', L, 'An old Taiwanese pigsty: long and low, red brick, rusty corrugated-iron roof with a tyre lying on it, one wide dark doorway in the middle, a washing line with small checked shirts, a blue plastic barrel, a tiny TV aerial.'),
+  card('hills', L, 'A long low strip of rolling green hills, much wider than tall (about four times as wide as it is high): rice terraces, sugar cane, banana plants, a few tiny farmhouses with red roofs, layered light and dark greens.'),
+  card('fence', L, 'A long crooked farm fence, much wider than tall (about six times as wide as it is high): weathered wooden boards of different heights nailed together, one board hanging loose, tall grass and a few morning glories along the bottom.'),
+  card('palm', P, 'Three tall thin betel-nut palms growing together from one clump of grass, bending a little in the wind.'),
+  card('sun', Q, 'A big round golden sun with thick crayon rays and a worried face: raised eyebrows, eyes looking sideways, a small tight smile.'),
+  card('cloud', L, 'One fat white gouache cloud with a soft blue belly.'),
+  card('hotel', L, 'A gigantic grand hotel built like a Chinese palace: many floors of deep-red columns, sweeping golden tiled roofs with upturned corners, rows of glowing windows, a red carpet stair and golden doors in the middle. Pompous and symmetrical.'),
+  card('curtain', P, 'One heavy crimson velvet theatre curtain gathered to the LEFT side with a thick golden rope and tassel, golden fringe along the edge.'),
+  card('plant', P, 'A tall potted palm in a gleaming brass hotel planter.'),
+  card('kitchen', L, 'The back wall of a small old Taiwanese kitchen as one wide irregular cut-out: mint-green wall, a window with a decorative iron flower grille and evening light, a wooden shelf with soy sauce bottles, jars and a red rice cooker, hanging pans, ladles, garlic and a flowered apron.'),
+  card('fridge', P, 'A chubby old 1970s mint-green refrigerator with rust spots, fruit magnets and a child\'s crayon drawing of a pork chop stuck on the door.'),
+  card('bathroom', L, 'The wall of a retro Taiwanese bathroom as one wide irregular cut-out: turquoise tiles, a frosted window, a round mirror, a pink towel on a rail, a big water heater with pipes, a shelf full of cooking spices instead of shampoo (star anise, cinnamon, ginger, chillies in jars).'),
+  card('castle', L, 'A sinister cooking academy on a rock: a crooked dark-violet castle whose towers are shaped like a giant fork, a knife, a pepper mill and a chef\'s hat, tiny glowing orange windows, smoking chimneys, bats.'),
+  card('gate', P, 'One tall stone gate pillar with a black iron gate wing attached to its RIGHT side; the iron bars end in forks; a carved stone pork chop sits on top of the pillar.'),
+  card('deadtree', P, 'A crooked bare black tree with empty branches from which three wooden spoons and one sausage hang on strings.'),
+  card('moon', Q, 'A huge pale-yellow full moon with craters, a thin violet cloud across it.'),
+  card('blackboard', L, 'A big old wooden school blackboard on two legs. On the dark green board, drawn in white chalk with a childlike hand: one fat pig seen from the side facing left, divided into butcher\'s cuts by dashed chalk lines, with small arrows. Absolutely no writing.'),
+  card('bookshelf', P, 'A tall crooked bookshelf stuffed with thick old cookbooks without titles, jars with pickles, a mortar, a globe that is a cabbage, a small stuffed fork trophy.'),
+  card('window', P, 'A tall gothic arched window with diamond panes, moonlight behind it, a dusty purple curtain, cobwebs.'),
+  card('spa', L, 'A spa backdrop as one wide cut-out: a bamboo screen, a plain linen door curtain, shelves with rolled white towels, lit candles, pink orchids, a bowl of cucumber slices; next to the towels stand a sack of flour, a carton of eggs and a big box of breadcrumbs.'),
+  card('steam', L, 'One long low bank of curling white and pale-pink steam clouds.'),
+  card('flames', L, 'A long row of big wild flames, much wider than tall (about three times as wide as it is high): red, orange and yellow gouache tongues with crayon edges, burning along one flat bottom line.'),
+  card('stove', L, 'A gigantic infernal restaurant kitchen range as one wide cut-out: black iron stove, huge copper extractor hood, hanging hooks, ladles, cleavers and pans, red glow from the oven doors, soot.'),
+  card('laundry', L, 'A washing line between two bamboo poles with chef\'s jackets, checked trousers and a giant pair of underpants, all blown hard to the right by a storm.'),
+  card('pantry', L, 'A wall of kitchen shelves collapsing: tilted planks, falling pots, plates, flour bags bursting, eggs, a clock, sauce bottles in mid-air but all overlapping into one connected cut-out shape.'),
+  card('shop', L, 'The cosy front of a small Taiwanese night-market restaurant: warm glowing windows, striped blue-and-white awning, red lanterns, steam, wooden stools, a big EMPTY blue signboard with a golden frame on the roof and a huge golden-brown breaded cutlet sculpture on top of the sign.'),
+  card('skyline', L, 'A long low strip of a Taiwanese city skyline at night, much wider than tall (about four times as wide as it is high): dark violet apartment blocks with water tanks, one very tall segmented tower, hundreds of small warm windows.'),
+  card('lanterns', L, 'A long string of red and yellow paper lanterns hanging in a shallow curve between two bamboo poles, much wider than tall.'),
+  card('nighthills', L, 'A long low strip of sleeping dark-blue hills with tiny farmhouses, one lit window, trees, much wider than tall (about four times as wide as it is high).'),
+  card('sleepmoon', Q, 'A big cream-coloured crescent moon with a sleeping face, wearing a blue nightcap.'),
+]

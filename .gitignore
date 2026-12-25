@@ -1,3 +1,16 @@
-.env*
 node_modules/
+dist/
+.env*
+.qa/
+.local/
+art/rejects/
+art/logs/
+blender/build/
+blender/node/
+**/__pycache__/
+tools/.sounds/
+*.blend1
 .DS_Store
+art/fonts/*.ttf
+art/raw/
+tools/sims.env

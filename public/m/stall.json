@@ -1,0 +1,317 @@
+{
+ "uv": 1,
+ "lightmaps": {
+  "back": {
+   "a": {
+    "file": "l/back_a.webp",
+    "range": 0.1209
+   },
+   "b": {
+    "file": "l/back_b.webp",
+    "range": 2.6
+   }
+  },
+  "block": {
+   "a": {
+    "file": "l/block_a.webp",
+    "range": 1.3336
+   },
+   "b": {
+    "file": "l/block_b.webp",
+    "range": 1.0987
+   }
+  },
+  "board": {
+   "a": {
+    "file": "l/back_a.webp",
+    "range": 0.1209
+   },
+   "b": {
+    "file": "l/back_b.webp",
+    "range": 2.6
+   }
+  },
+  "cleaver_mesh": {
+   "a": {
+    "file": "l/movers_a.webp",
+    "range": 0.5278
+   },
+   "b": {
+    "file": "l/movers_b.webp",
+    "range": 9
+   }
+  },
+  "counter": {
+   "a": {
+    "file": "l/counter_a.webp",
+    "range": 0.8962
+   },
+   "b": {
+    "file": "l/counter_b.webp",
+    "range": 1.3855
+   }
+  },
+  "far": {
+   "a": {
+    "file": "l/far_a.webp",
+    "range": 0.0451
+   },
+   "b": {
+    "file": "l/far_b.webp",
+    "range": 0.7099
+   }
+  },
+  "flychaser_mesh": {
+   "a": {
+    "file": "l/movers_a.webp",
+    "range": 0.5278
+   },
+   "b": {
+    "file": "l/movers_b.webp",
+    "range": 9
+   }
+  },
+  "needle_mesh": {
+   "a": {
+    "file": "l/movers_a.webp",
+    "range": 0.5278
+   },
+   "b": {
+    "file": "l/movers_b.webp",
+    "range": 9
+   }
+  },
+  "shade_1_mesh": {
+   "a": {
+    "file": "l/movers_a.webp",
+    "range": 0.5278
+   },
+   "b": {
+    "file": "l/movers_b.webp",
+    "range": 9
+   }
+  },
+  "shade_2_mesh": {
+   "a": {
+    "file": "l/movers_a.webp",
+    "range": 0.5278
+   },
+   "b": {
+    "file": "l/movers_b.webp",
+    "range": 9
+   }
+  },
+  "shade_3_mesh": {
+   "a": {
+    "file": "l/movers_a.webp",
+    "range": 0.5278
+   },
+   "b": {
+    "file": "l/movers_b.webp",
+    "range": 9
+   }
+  }
+ },
+ "movers": {
+  "bulb_1": {
+   "parent": "shade_1",
+   "pos": [
+    0,
+    -0.652,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "world": [
+    -0.62,
+    1.028,
+    -0.38
+   ]
+  },
+  "bulb_2": {
+   "parent": "shade_2",
+   "pos": [
+    0,
+    -0.652,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "world": [
+    0,
+    1.028,
+    -0.38
+   ]
+  },
+  "bulb_3": {
+   "parent": "shade_3",
+   "pos": [
+    0,
+    -0.652,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "world": [
+    0.62,
+    1.028,
+    -0.38
+   ]
+  },
+  "cleaver": {
+   "parent": null,
+   "pos": [
+    0.512,
+    0.0125,
+    -0.165
+   ],
+   "quat": [
+    -0.09498,
+    0.1368,
+    0.13167,
+    0.9772
+   ],
+   "world": [
+    0.512,
+    0.0125,
+    -0.165
+   ]
+  },
+  "flychaser": {
+   "parent": null,
+   "pos": [
+    0.36,
+    0.72,
+    -0.34
+   ],
+   "quat": [
+    0,
+    0.20791,
+    0,
+    0.97815
+   ],
+   "world": [
+    0.36,
+    0.72,
+    -0.34
+   ]
+  },
+  "needle": {
+   "parent": null,
+   "pos": [
+    -0.7351,
+    -0.01,
+    -0.2524
+   ],
+   "quat": [
+    0,
+    0.07846,
+    0,
+    0.99692
+   ],
+   "world": [
+    -0.7351,
+    -0.01,
+    -0.2524
+   ]
+  },
+  "shade_1": {
+   "parent": null,
+   "pos": [
+    -0.62,
+    1.68,
+    -0.38
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "world": [
+    -0.62,
+    1.68,
+    -0.38
+   ]
+  },
+  "shade_2": {
+   "parent": null,
+   "pos": [
+    0,
+    1.68,
+    -0.38
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "world": [
+    0,
+    1.68,
+    -0.38
+   ]
+  },
+  "shade_3": {
+   "parent": null,
+   "pos": [
+    0.62,
+    1.68,
+    -0.38
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "world": [
+    0.62,
+    1.68,
+    -0.38
+   ]
+  }
+ },
+ "bulbs": [
+  "bulb_1",
+  "bulb_2",
+  "bulb_3"
+ ],
+ "glow": {
+  "bulb": {
+   "set": "b",
+   "color": [
+    26,
+    17.2,
+    8.8
+   ]
+  },
+  "art_board": {
+   "set": "b",
+   "map": true,
+   "strength": 1.5
+  },
+  "altar": {
+   "set": "b",
+   "color": [
+    1.6,
+    0.08,
+    0.032
+   ]
+  }
+ },
+ "env": "m/env.hdr"
+}

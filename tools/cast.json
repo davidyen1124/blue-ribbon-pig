@@ -1,0 +1,125 @@
+{
+ "N": {
+  "stability": 0.5,
+  "seed": 713,
+  "voice": "Neil"
+ },
+ "P": {
+  "stability": 0.5,
+  "seed": 713,
+  "voice": "Mithi",
+  "pitch": 1.05
+ },
+ "M": {
+  "stability": 0.5,
+  "seed": 713,
+  "voice": "ChenF"
+ },
+ "W": {
+  "stability": 0.5,
+  "seed": 713,
+  "voice": "Hardy"
+ },
+ "H": {
+  "stability": 0.5,
+  "seed": 713,
+  "voice": "Jane",
+  "pitch": 1.04
+ },
+ "E": {
+  "stability": 0.5,
+  "seed": 713,
+  "voice": "Mithi",
+  "pitch": 1.3
+ },
+ "A": {
+  "stability": 0.5,
+  "seed": 713,
+  "voice": "KuoYu",
+  "pitch": 0.92
+ },
+ "S": {
+  "stability": 0.5,
+  "seed": 713,
+  "voice": "Devon",
+  "pitch": 1.12
+ },
+ "O": {
+  "stability": 0.5,
+  "seed": 713,
+  "voice": "Ting",
+  "pitch": 1.12
+ },
+ "F": {
+  "stability": 0.5,
+  "seed": 713,
+  "voice": "Stacy",
+  "pitch": 1.12
+ },
+ "K": {
+  "stability": 0.5,
+  "seed": 713,
+  "voice": "Andrew",
+  "pitch": 0.95
+ },
+ "C": {
+  "stability": 0.5,
+  "seed": 713,
+  "voice": "AnnaC",
+  "pitch": 1.15
+ },
+ "lines": {
+  "a11": {
+   "seed": 33,
+   "tags": "[台灣腔][annoyed]"
+  },
+  "w8b": {
+   "seed": 403
+  },
+  "x6": {
+   "seed": 33,
+   "tags": "[台灣腔][deadpan]"
+  },
+  "w6c": {
+   "seed": 401,
+   "say": "里肌肉。"
+  },
+  "w6e": {
+   "seed": 12
+  },
+  "n7a": {
+   "seed": 22,
+   "tags": "[台灣腔][gentle][bedtime story]"
+  },
+  "p6b": {
+   "seed": 102
+  },
+  "p10a": {
+   "seed": 101
+  },
+  "n3a": {
+   "seed": 401
+  },
+  "w6b": {
+   "seed": 101
+  },
+  "n11a": {
+   "seed": 204
+  },
+  "c6": {
+   "seed": 403
+  },
+  "p9a": {
+   "seed": 402
+  },
+  "p11": {
+   "seed": 403
+  },
+  "p4c": {
+   "seed": 401
+  },
+  "n12f": {
+   "seed": 504
+  }
+ }
+}

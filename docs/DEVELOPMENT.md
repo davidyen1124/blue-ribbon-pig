@@ -1,27 +1,48 @@
-# 製作筆記
+# Development
 
-[回到 README](../README.md)
+three.js + Vite + TypeScript, no UI framework. [DESIGN.md](DESIGN.md) says what the book is, [3D-notes.md](3D-notes.md)
+how the stall around it is rebuilt and baked, [SOUND.md](SOUND.md) how every effect was judged. The words are in
+`tools/lines.mjs`.
 
-## 操作
+| File | What it holds |
+| --- | --- |
+| `src/main.ts` | start-up, turning pages, fingers and keys, the loop, the end card |
+| `src/book.ts` | the paper: a bending page, two stacks, the cover, and where a thing on a turning page is (`Frame`) |
+| `src/stage.ts` | one spread: cards, props, people, and the words a scene is written with (`say`, `walk`, `tag`, `shot` …) |
+| `src/scenes1.ts`, `src/scenes2.ts` | pages 0–6 and 7–12 |
+| `src/co.ts` | scenes are generators: `yield seconds`, `yield () => done`, `yield s.say('p1a', P)` |
+| `src/actor.ts`, `src/models.ts` | the bending bodies, faces, arms, moods · the packed models |
+| `src/look.ts` | every drawn material (gouache, ink outline, card, liquids) and the reading lamp's shadow |
+| `src/stall.ts` | the photographed stall: baked light A (reading lamp) and B (red lamps), the butcher |
+| `src/camera.ts` | a shot names the box that must be seen; the camera finds the distance for any screen |
+| `src/ui.ts`, `src/style.css` | balloons, the paper line, tags, buttons |
+| `src/sound.ts`, `src/fx.ts`, `src/letters.ts`, `src/art.ts` | sound · crumbs, steam, confetti · 3D lettering · pictures |
+| `src/warm.ts` | draws every kind of material once behind the loading bar, so nothing is compiled during the story |
 
-「聽故事」會跟著國語旁白和配樂自動翻頁。「自己讀」只播放配樂，點音符可暫停或繼續。用左右方向鍵、拖曳書頁或點選下方的圓點翻頁。拖動當頁的金色長點可調整旁白進度。輕點角色可重演本頁，輕點一句文字可從該句開始看。朗讀時，金色底線會跟著旁白移動。點下方第一個圓點回到封面並停止播放。
+## Making things again
 
-第十頁的旁白結束後，會自動翻到阿排和媽媽一起吃早餐的「完」字頁。自己讀時，從第十頁再翻一頁即可看到結尾。點「再聽一次」或「再讀一次」會依原來的模式從第一頁重播。
+| What | How |
+| --- | --- |
+| Models | `node tools/sculpt.mjs [name …]` sculpts them from distance fields (`tools/sdf.mjs`) → `public/m/book.pig`; look at them in `/tools/look.html` with `npm run dev` |
+| Painted cards and page grounds | paintings in `art/masters`, cut out by `node tools/cards.mjs [name …]` → `public/art`, `src/cards.json` |
+| Voices | `node tools/voices.mjs try/record/mix` (ElevenLabs v4, Taiwanese library voices, cast in `tools/cast.json`; needs a key and spends credits). `tools/voice-check.py` transcribes every clip |
+| Music | `tools/music.py` asks a local ACE-Step 1.5 server; `tools/loops.py` cuts the takes picked in `tools/loops.json` into loops |
+| Effects | `tools/sounds.py` cuts CC0 recordings from Freesound; sources in `public/audio/s/SOURCES.md` |
+| Typefaces | `tools/fonts.sh` after any change of words: it cuts the fonts down to the characters in use and rebuilds the 3D letters |
+| The stall | `docs/3D-notes.md` |
 
-## 製作
+## Things to know
+- **Everything rides the paper.** An `Item` stands on the left or right page. Its hinge follows the page, and it is pressed
+  flat when there is no room, so people really are squashed when you turn. `s.leave` is what a scene does at that moment.
+- **Colours are painted values**: the renderer writes linear sRGB without tone mapping, and only the stall goes through a
+  film curve in its own shader.
+- **The camera moves back, never the balloon.** A balloon stays where it appeared; `Eye.fit` makes room before it opens.
+- **v4 voices** like to say short lines twice, and Taiwanese ones slip into Cantonese. Whisper hears the first, not the
+  second; every clip was listened to.
+- **iPhone Safari**: sound starts on the first tap and the context is rebuilt if a tab switch killed it; the canvas is
+  sized from its own box, not the window.
+- A lost WebGL context reloads the page. A failed download is tried three times, then a button appears.
 
-- 故事共十頁。阿排就讀的 CIA 指美國烹飪學院。藍帶考試、校長和故事情節皆為虛構。
-- `public/book.js` 收錄繁體中文正文、插圖描述與旁白時間點。每個時間點以秒為單位，最後一個是錄音終點。
-- `public/audio/book.mp3` 是國語旁白，使用 ElevenLabs 的 Eleven v4 模型與 Jessica 聲線合成。每段開頭留有 0.9 秒供翻頁使用。網站不需要 API 金鑰。
-- 《兩個人的早餐》是為繪本寫的三拍子爵士曲。鋼琴、撥奏低音提琴與鐵琴的取樣出處見 [樂器錄音與授權](../public/audio/credits.txt)。`public/audio/breakfast.mp3` 是純音樂版，`public/audio/story.mp3` 已混入旁白。兩者長度都是 127.6 秒。第 120.57 秒翻到「完」，配樂在母子碰杯時收尾。
-- 重新製作配樂時，先備妥 C++17、pkg-config、libsndfile、FFmpeg 和 LiveRoom 樂器取樣庫。在專案根目錄執行 `sh production/music/render.sh ../AfterHoursBeats/LiveRoom/bank`。如需指定 WAV 工作目錄，可在指令末尾加上路徑。樂譜與翻頁秒數在 `production/music/breakfast.cpp`。更新旁白時也要對照 `public/book.js` 的時間點，並調整混音指令裡的結尾時間。
-- 點選播放時，網頁使用原生音訊元件，並在支援的瀏覽器將 `navigator.audioSession.type` 設為 `playback`。旁白、音樂和動畫共用同一條時間軸。測試 iPhone 靜音模式時，請用實機開啟靜音模式、保留媒體音量，分別測試「聽故事」和「自己讀」。
-- `production/narration.json` 收錄繁體中文錄音稿與表演提示。錄音時依 `pronunciation_hints` 用同音字引導「特務」、「繫上」和「起司」的讀音，書頁保留原字。
-- `public/page-turn.js` 以 Canvas 呈現書頁彎曲、光影與透視。`public/theatre.js` 管理紙偶、道具、場景與摺疊動畫。系統開啟減少動態效果時，直接切換到新頁。
-- `public/scenes.js` 的 `linesAt` 記錄各句在當頁的起始秒數，含翻頁時間。`actionBeats` 將頁首、四句旁白和頁尾對應到紙偶的動作時間。`public/players.js` 控制紙偶換姿勢和道具移動，`public/accents.js` 負責麵包粉、星光和愛心。`public/players` 裡的圖檔依頁碼排列，0 是封面，11 到 15 是道具和補充動作。生成提示收錄在 `production/acting-prompts.json`。
-- `production/pop-up-prompts.json` 收錄內建 Image Gen 的插圖提示。立體書素材在 `public/paper`。初版插圖和音樂封存在 `production/first-edition`，不會發布到網站。
-- 內嵌字型使用霞鶩文楷 TC 與馬善政毛筆楷書的子集，授權文件在 `public/fonts`。結尾插圖為 `public/paper/cheers.webp`，`public/art/end.svg` 的「完」字取自馬善政毛筆楷書。加入新文字時請一併檢查字型涵蓋範圍。
-
-## 發布
-
-這是靜態網站，不需要安裝套件或建置。推送到 `main` 後，GitHub Actions 會把 `public` 發布到 GitHub Pages，設定在 `.github/workflows/deploy.yml`。預覽時請使用支援 HTTP Range 的靜態伺服器，讓瀏覽器能隨時跳到指定頁的錄音位置。
+## Deploy
+Push to `main`: `.github/workflows/deploy.yml` runs the check, builds, and puts `dist` on GitHub Pages. The site lives in
+a subfolder, so all paths are relative; only `public/404.html` spells out `/blue-ribbon-pig/`.
