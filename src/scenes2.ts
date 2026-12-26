@@ -124,9 +124,9 @@ const night: Scene = {
       yield s.say('n12c', undefined, { after: 0.5 }); for (const a of A) { a.asleep = false; a.roll = 0; a.mood('o') } s.look(X.cam.pos); S.play('oink', { v: 0.3 }); yield 1.1
       // out of the book
       X.lock(true); const D = X.stall, man = D.man, BOTH = { pts: [[-1.06, 0, 0.43], [1.06, 0, 0.43], [-0.9, 2.72, -2.6], [0.9, 2.72, -2.6]], pitch: 0.3 }
-      man.mood('happy'); man.root.visible = true; S.song('', 1.6); S.loop('night_loop', 0.5); s.shot({ ...BOTH, ease: 1 }); s.look(V(0, 1.8, -2.4)); for (const a of A) a.mood('worry'); s.par(during(s, 2.4, (k) => { D.a = 1 - 0.86 * ss(0, 1, k) })); yield s.say('n12d', undefined, { after: 0.5 })
+      man.mood('happy'); man.root.visible = true; S.song('', 1.6); S.loop('stew_loop', 0.38); s.shot({ ...BOTH, ease: 1 }); s.look(V(0, 1.8, -2.4)); for (const a of A) a.mood('worry'); s.par(during(s, 2.4, (k) => { D.a = 1 - 0.86 * ss(0, 1, k) })); yield s.say('n12d', undefined, { after: 0.5 })
       for (const i of [0, 2, 1]) { S.play('lamp_click'); D.lamp(i, true); yield 0.42 } S.song('stall'); S.play('neon_on', { v: 0.3 }); s.tint.setRGB(1.0, 0.72, 0.66); s.day = 0.8; s.glow.setRGB(0.5, 0.12, 0.06); s.glowAt.set(0, 1.6, -1.4, 0.5); man.look = X.cam.pos; const talk = function* (id: string, face: Parameters<Actor['face']>[0], after = 0.5): Co { man.face(face, 6); s.speaking = man; yield s.say(id, undefined, { after: 0 }); s.speaking = null; man.voice = 0; yield after }; s.tick(() => { if (s.speaking === man) { const v = S.mouth(); man.voice = v ?? 0.3 + 0.4 * abs(sin(s.t * 12)) } })
-      yield 0.4; man.pose = 'hips'; yield talk('n12e', 'happy', 0.6); for (const a of A) a.mood('shock'); man.look = V(0, 0, 0); yield talk('n12f', 'sad', 0.6); S.play('knife_sharpen', { v: 0.6 }); man.look = X.cam.pos; man.mood('smug'); yield 0.8; yield talk('n12g', 'happy', 0.1)
+      yield 0.4; man.pose = 'hips'; yield talk('n12e', 'happy', 0.6); for (const a of A) a.mood('shock'); man.look = V(0, 0, 0); yield talk('n12f', 'sad', 0.6); S.play('chop', { v: 1 }); man.look = X.cam.pos; man.mood('smug'); yield 1.5; yield talk('n12g', 'happy', 0.1)
       yield s.tag('手舉高', { at: () => V(0, 1.1, -1.5), big: true, auto: 9 })
       // he pulls the tape straight between his two hands, in front of the reader
       const tp = ruler(3.4, 0.24, 0.05, 20), h0 = V(0, 0, 0), h1 = V(0, 0, 0), L = V(-0.6, 1.26, 0.62), R = V(-0.42, 1.26, 0.62); X.scene.add(tp.g); man.hands = [R, L]; s.tick(() => { man.handAt(1, h0); man.handAt(0, h1); tp.g.position.set(h0.x - 0.06, h0.y, h0.z + 0.13); tp.g.rotation.z = Math.atan2(h1.y - h0.y, max(0.2, h1.x - h0.x)); tp.show(h1.x - h0.x + 0.14) }); tp.g.visible = false; yield 0.35; tp.g.visible = true
@@ -139,7 +139,7 @@ const night: Scene = {
       yield s.tag('關書', { at: () => V(0.62, 0.42, 0.1), big: true, auto: 9 }); X.ui.unballoon(); S.play('cover_open'); s.par(during(s, 0.8, (k) => { X.book.shutting = min(0.999, k * k) })); yield 0.8; const C = X.shut(); C.shot({ ...BOTH, top: s.top, ease: 5 }); S.play('page_land'); S.play('crash', { v: 0.7 }); S.play('thud'); X.cam.shake(1.2); D.jolt(); X.fx.puff(V(0.55, 0.1, 0.42), 14, 0.05, '#efe2c4', 0.7, 0.8, 0.1); S.song('', 0.3); man.mood('shock'); man.pose = 'none'; yield 1.2
       man.pose = 'hips'; yield talk('n12k', 'sad', 0.4); for (const i of [1, 2, 0]) { S.play('lamp_click'); D.lamp(i, false); yield 0.4 } s.tint.setRGB(0.9, 0.9, 1.05); s.day = 0.62; s.glow.setRGB(0, 0, 0); C.shot({ ease: 1.4 }); s.par(during(s, 1.4, (k) => { D.a = 0.14 + 0.4 * k })); yield 1.5; man.root.visible = false
       C.peek(1); S.play('sniff', { v: 0.7 }); yield 1.1; S.play('oink', { v: 0.4 }); yield 0.5; yield s.say('n12i', undefined, { after: 0.7 })
-      S.loop('night_loop', 0); S.play('lamp_click'); X.dark(1); D.a = 0; s.leave = undefined; yield 1.5; X.end(); yield 1.2; S.play('knife_sharpen', { v: 0.25 })
+      S.loop('stew_loop', 0); S.play('lamp_click'); X.dark(1); D.a = 0; s.leave = undefined; yield 1.5; X.end(); yield 1.2; S.play('chop_last', { v: 0.9 })
     })()); void pick; void damp
   },
 }

@@ -158,7 +158,7 @@ SFX = {
     'record_scratch': [C(71853)], 'camera_flash': [[C(271010,.7,.56),C(456988,.04,.72,1.4,-6,.13)]],
     'neon_on': B['power_on'], 'cheer': B['cheer'], 'clap': B['clap_paws'], 'laugh_small': [C(678668,.09,.98,1.2)],
     'ui_tap': variants(268108,0,.05,1,1.27), 'lamp_click': [[C(348224,0,.05),C(457037,.04,.14,.91,-4,.11)]],
-    'knife_sharpen': [[C(336593,0,.68,.75,f='atempo=0.51'),C(336593,0,.68,.82,0,1.31,f='atempo=0.52')]], 'door_shut': [C(406635,.4,1.02)],
+    'chop': [C(795433,2.42,1.25,.8,f='lowpass=f=4200')], 'chop_last': [[C(795433,3.72,.5,.7,f='lowpass=f=3000'),C(465451,.97,.52,.8,-6,f='lowpass=f=1800')]], 'door_shut': [C(406635,.4,1.02)],
 }
 LOOPS = {
     'sizzle_loop': (709951,6,4,.4,None),
@@ -168,7 +168,7 @@ LOOPS = {
     'fan_loop': (162367,15.78,1.55,.15,None),
     'run_loop': (197212,.275,2.11,.02,'asetrate=65000,aresample=44100'),
     'crickets_loop': (424871,.6,5,.31,None),
-    'night_loop': ('night',0,9,.55,None)
+    'stew_loop': ('stew',0,9,.55,None)
 }
 
 
@@ -315,17 +315,18 @@ def sfx_loop(name, src, start, secs, xfade, filt):
     return looped(name, body, 1, 72)
 
 
-def night():
-    x = np.array(decode(source(424871),.5,9.6,filters='lowpass=f=5600'))
+def stew():
+    # nothing above 1.6 kHz: the crickets that were here before rang at 3.4 kHz all through the last page
+    x = np.array(decode(source(124584),4,8.2,.8,'lowpass=f=1500:p=2,lowpass=f=1500:p=2,lowpass=f=1800:p=2'))
     t = np.arange(len(x))/RATE
     motor = np.cumsum(np.interp(t,[0,2,4,4.5,7,10],[86,95,133,102,118,88]))*2*np.pi/RATE
-    SYN['night'] = x/max(abs(x))*.44+.085*np.sin(2*np.pi*120*t)+sum(
+    SYN['stew'] = x/max(abs(x))*.5+.06*np.sin(2*np.pi*120*t)+sum(
         np.sin(motor*n)/n**.64 for n in range(1,10))*.044/(1+(t-4.2)**2)
 
 
 def sources_md():
     rows = ['# Sound sources','', 'Built with `tools/sounds.py`. Each linked Freesound page identified its HQ preview as [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).',
-            'Original synthesis uses swept oscillators for squeaks, glints, drips, falls, pops and stars, plus a motor and fridge under the night insects.', '',
+            'Original synthesis uses swept oscillators for squeaks, glints, drips, falls, pops and stars, plus a motor and fridge under the simmering pot.', '',
             '| Clips | Recording | Author | Licence |','|---|---|---|---|']
     used = {}
     for name, cuts in jobs.items():
@@ -333,7 +334,7 @@ def sources_md():
             used.setdefault(c['src'],set()).add(name)
     for name,args in LOOPS.items():
         used.setdefault(args[0],set()).add(name)
-    used[424871].add('night_loop')
+    used.setdefault(124584,set()).add('stew_loop')
     for src,names in used.items():
         clips = ', '.join(sorted(names))
         if isinstance(src,str):
@@ -358,7 +359,7 @@ if __name__ == '__main__':
     for src in ids:
         if isinstance(src,int):
             source(src)
-    night()
+    stew()
     path = f'{OUT}/index.json'
     index = json.load(open(path)) if sys.argv[1:] else {}
     names = sys.argv[1:] or list(jobs)+list(LOOPS)

@@ -106,7 +106,7 @@ n11a N [proud] 阿排終於當上主廚了，還拿到藍帶喔。
 n11b N [proud] 招牌菜喔，是藍帶狼排。每天只賣一份。
 w11a W [polite] 不好意思，可以幫我翻面嗎？
 w11b W [relieved] 謝謝，那面有點燙。
-n11c N [proud] 評價喔，四點九顆星欸。
+n11c N [proud] 評價喔，四點九顆星。
 a11 A [casual] 齁，輸了啦。
 m11a M [deadpan] 皮很脆，肉有點柴。
 p11 P [proud] 媽，我有站對邊喔！

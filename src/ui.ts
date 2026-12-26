@@ -45,5 +45,7 @@ export class UI {
   }
   /** After the window changed. */
   again() { const n = this.now; if (n?.under) this.bal.hidden = true; else this.seat(); for (const p of this.pins) this.put(p); if (n?.under) { this.bal.hidden = false; this.seat() } }
+  /** The reader wants to go on too early: the tags to press jump, else whatever is being said. */
+  nudge() { const t = this.pins.map((p) => p.el), l = t.length ? t : [this.bal, this.cap].filter((e) => !e.hidden).slice(0, 1); for (const e of l) e.animate({ translate: ['0 0', '-10px 0', '9px 0', '-7px 0', '5px 0', '0 0'] }, 420); return l.length > 0 }
   clear() { this.unballoon(); for (const p of this.pins) p.el.remove(); this.pins = []; this.narrate('') }
 }

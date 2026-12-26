@@ -28,7 +28,9 @@ Effects: CC0 recordings from Freesound, every one heard by Astra; under 8/10 is 
 
 ## The book (units: one page = 1 wide, 0.9 deep; 阿排 = 0.4 high)
 Story text is a line of paper at the bottom of the screen; people speak in balloons that never move once shown.
-One round button turns the page; dragging the paper does too, and ← →.
+One round button turns the page; dragging the paper does too, and ← →. All three work only when the page is finished (story
+told, every tag pressed): until then there is no button, and an early try makes the waiting tag, or whoever is talking, jump.
+Pages already read can be turned at once. On page 8 the button comes with the narrator's shout.
 Each page has at least one thing only the reader can do, on a paper tag stuck to the thing itself.
 
 | # | Page | What the reader does | What goes wrong |
@@ -56,4 +58,4 @@ The script, with every line and its id, is `tools/lines.mjs`.
 | Phone sideways (874×340, 594×368) | whole spread, low camera | paper line over the front edge, 1–2 lines |
 | Laptop, monitor | whole spread | paper line, centred, 1–2 lines |
 
-The camera never comes closer than the whole open book, on any screen, and moves back while a page turns.
+The camera never comes closer than the whole open book, on any screen, and moves back while a page turns. It never follows the mouse (David, 12-25: dizzy).

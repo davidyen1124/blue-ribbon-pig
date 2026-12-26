@@ -36,7 +36,7 @@ A very gentle man reads it to you at bedtime. He knows the family well. He named
 
 ## How to read it
 
-- Drag the paper, press 「翻頁」, or use ← and →. The page is real 3D cardboard. Whatever is standing on it gets folded.
+- When a page is finished, drag the paper, press 「翻頁」, or use ← and →. You can't skip ahead. The pigs couldn't either. The page is real 3D cardboard. Whatever is standing on it gets folded.
 - Things with a paper tag want something done to them: pour the soy sauce, stamp the pig, crack the egg, pump up the wolf.
 - Poke anybody. They have opinions. (「我最近有瘦好不好。」 I *have* lost weight lately, thank you.)
 - The speaker button turns the sound off. The screaming continues, quietly, in your head.

@@ -33,10 +33,14 @@ const words = (n: number) => { const p = n === 0 ? 'k' : ''; return Object.keys(
 function around(n: number) { keep(new Set([n - 1, n, n + 1].flatMap(art))); void need(art(n)).then(() => need(art(n + 1))).then(() => need(art(n - 1))); void S.load(['m:' + SCENES[n].music, ...words(n)]).then(() => S.load(n < LAST ? [...words(n + 1), 'm:' + SCENES[n + 1].music] : ['m:stall'])) }
 let idle = 0
 function open(n: number) { // the spread lies open
-  for (const [k, s] of stages) if (k !== n) { s.dispose(); stages.delete(k) } const s = make(n); X.stage = s; s.live = 0.001; s.shown = true; book.cur = n; S.song(SCENES[n].music); around(n); fx.mute = false; s.shot(); if (n > 0) { for (const a of s.actors) if (!a.asleep) a.sq.v += rand(2, 5); for (const i of s.items) if (i.hinge) i.inner.traverse((o) => { if (o.userData.card) o.userData.card.wob = 0.5 }); S.play('popup', { v: 0.5 }) } document.body.dataset.page = String(n)
+  for (const [k, s] of stages) if (k !== n) { s.dispose(); stages.delete(k) } const s = make(n); X.stage = s; hurry = false; s.live = 0.001; s.shown = true; book.cur = n; S.song(SCENES[n].music); around(n); fx.mute = false; s.shot(); if (n > 0) { for (const a of s.actors) if (!a.asleep) a.sq.v += rand(2, 5); for (const i of s.items) if (i.hinge) i.inner.traverse((o) => { if (o.userData.card) o.userData.card.wob = 0.5 }); S.play('popup', { v: 0.5 }) } document.body.dataset.page = String(n)
   clearTimeout(idle); idle = window.setTimeout(() => { if (!book.turn && book.cur === n && n < LAST) make(n + 1) }, 900); buttons()
 }
-function buttons() { const n = book.cur, t = !!book.turn; ui.next.hidden = n === 0 || n === LAST || t; ui.prev.hidden = n < 2 || t || locked; ui.next.classList.remove('go', 'now'); const f = ui.next.firstElementChild!; f.textContent = '翻頁'; requestAnimationFrame(pad) }
+/** Pages the reader has seen to the end: only those can be turned. On page 8 turning the page is what there is to do. */
+const read = new Set<number>(); let hurry = false
+function buttons() { const n = book.cur, t = !!book.turn; ui.next.hidden = n === 0 || n === LAST || t; ui.prev.hidden = n < 2 || t || locked; face(); requestAnimationFrame(pad) }
+/** The button keeps its place while the page is not finished, so nothing moves when it comes. */
+function face() { const c = ui.next.classList; c.toggle('wait', !read.has(book.cur)); c.toggle('go', !hurry && !!X.stage?.done); c.toggle('now', hurry); ui.next.firstElementChild!.textContent = book.cur === 8 ? '快翻頁' : '翻頁' }
 const pad = () => { const h = ui.bottom(), W = cv.clientWidth, H = cv.clientHeight; eye.setPad(8, H - ui.seen() + (book.cur === 0 ? 12 : Math.max(h, W < H ? 150 : 74))) }
 
 // ───────── turning the page
@@ -48,13 +52,15 @@ function leave(dir: 1 | -1) { // whoever is standing there finds out
 }
 let waiting = 0
 function turn(dir: 1 | -1, held = false) {
-  if (locked || book.turn || waiting || book.cur + dir < 0 || book.cur + dir > LAST || X.stage?.live === 0) return false; const n = book.cur + dir, go = () => { waiting = 0; if (!book.begin(dir, held)) return; make(n).shown = true; left = false; if (!held) { leave(dir); S.play(n + dir === 1 && dir > 0 ? 'cover_open' : 'page_turn') } else S.play('page_lift'); if (stall.b < 0.1) stall.a = 1; buttons() }
+  if (locked || book.turn || waiting || book.cur + dir < 0 || book.cur + dir > LAST || X.stage?.live === 0) return false; if (dir > 0 && book.cur > 0 && !read.has(book.cur)) { early(); return false } const n = book.cur + dir, go = () => { waiting = 0; if (!book.begin(dir, held)) return; make(n).shown = true; left = false; if (!held) { leave(dir); S.play(n + dir === 1 && dir > 0 ? 'cover_open' : 'page_turn') } else S.play('page_lift'); if (stall.b < 0.1) stall.a = 1; buttons() }
   if (held) { go(); return true } waiting = 1; void Promise.race([need(art(n)), new Promise((r) => setTimeout(r, 2500))]).then(go); return true
 }
+/** Too early: whatever the page is waiting for shows itself. */
+function early() { S.play('paper_wobble', { v: 0.5 }); if (!ui.nudge()) for (const a of X.stage.actors) a.thump(4) }
 book.onHalf = () => { const t = book.turn; if (t) away(stages.get(t.t > 0.5 ? t.b : t.a) ?? X.stage) }
 X.go = (n) => { if (n === book.cur + 1) turn(1) }
 book.onLand = (n) => { S.play('page_land'); if (n < 0) { for (const s of stages.values()) s.shown = s === X.stage; buttons(); left = false; return } stall.jolt(); eye.shake(0.45); fx.puff(new Vector3(book.cur === 0 ? 0.9 : -0.9, 0.06, 0.2), 5, 0.02, '#efe2c4', 0.3, 0.5, 0.05); open(n) }
-X.now = (on) => { ui.next.classList.toggle('now', on); ui.next.firstElementChild!.textContent = on ? '快翻頁' : '翻頁' }
+X.now = (on) => { hurry = on; if (on) read.add(book.cur); face() }
 let locked = false; X.lock = (on) => { locked = on; buttons() }
 X.dark = (v) => { shade.style.opacity = String(v); if (!v) return; ui.clear() }
 
@@ -66,13 +72,13 @@ X.end = () => {
   const off = ui.tag('再聽一次', () => new Vector3(0, -0.42, -2.1).applyMatrix4(c.matrixWorld), () => { off(); ending = null; w.removeFromParent(); X.restart() }, true); centre = true; ui.again()
 }
 let ending: ((dt: number) => void) | null = null, centre = false
-X.restart = () => { X.dark(1); setTimeout(() => { centre = locked = false; for (const s of stages.values()) s.dispose(); stages.clear(); book.group.visible = stall.group.visible = true; stall.a = 1; stall.b = 0; stall.man.root.visible = false; stall.man.hands = [null, null]; book.cur = 0; book.turn = null; book.shutting = -1; void need(art(0)); open(0); eye.cut(); X.dark(0) }, 260) }
+X.restart = () => { X.dark(1); setTimeout(() => { centre = locked = false; read.clear(); for (const s of stages.values()) s.dispose(); stages.clear(); book.group.visible = stall.group.visible = true; stall.a = 1; stall.b = 0; stall.man.root.visible = false; stall.man.hands = [null, null]; book.cur = 0; book.turn = null; book.shutting = -1; void need(art(0)); open(0); eye.cut(); X.dark(0) }, 260) }
 
 // ───────── fingers and keys
 const ray = new Raycaster(), ndc = new Vector2(), tmp = new Vector3(), tmp2 = new Vector3(); let down: { x: number; y: number; id: number; t: number; drag: number; w: number } | null = null, lastX = 0, lastT = 0, fling = 0
 cv.addEventListener('pointerdown', (e) => { if (down) return; down = { x: e.clientX, y: e.clientY, id: e.pointerId, t: performance.now(), drag: 0, w: Math.max(150, Math.min(innerWidth * 0.62, 620)) }; lastX = e.clientX; lastT = e.timeStamp; fling = 0; try { cv.setPointerCapture(e.pointerId) } catch { /* fine */ } })
 cv.addEventListener('pointermove', (e) => {
-  if (!down) { if (e.pointerType === 'mouse') { eye.lean.x = (e.clientX / innerWidth - 0.5) * 2; eye.lean.y = (0.5 - e.clientY / innerHeight) * 2; hover(e.clientX, e.clientY) } return } if (e.pointerId !== down.id) return
+  if (!down) { if (e.pointerType === 'mouse') hover(e.clientX, e.clientY); return } if (e.pointerId !== down.id) return
   const dx = e.clientX - down.x; if (!down.drag && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(e.clientY - down.y) * 1.2 && book.cur > 0 && !book.turn) { const d = dx < 0 ? 1 : -1; if (!(d < 0 && book.cur < 2) && turn(d, true)) { down.drag = d; cv.classList.add('drag') } else down.drag = 9 }
   if (Math.abs(down.drag) === 1 && book.turn) { const k = clamp((dx * -down.drag) / down.w); book.drag(down.drag > 0 ? Math.cos(k * Math.PI) : -Math.cos(k * Math.PI)); if (k > 0.22) leave(down.drag as 1 | -1); fling = ((e.clientX - lastX) / Math.max(4, e.timeStamp - lastT)) * -1; lastX = e.clientX; lastT = e.timeStamp }
 })
@@ -108,7 +114,7 @@ function pace(dt: number) { if (document.hidden || X.t < 4) return; slow = dt > 
 function frame(ms: number) {
   requestAnimationFrame(frame); if (dead) return; const dt = Math.min(0.05, Math.max(0.001, (ms - last) / 1000)); last = ms; size(); X.t += dt; tickLook(X.t); pace(dt)
   book.update(dt); for (const s of [...stages.values()]) if (s.shown) s.update(dt)
-  const s = X.stage, k = 1 - Math.exp(-6 * dt); if (s && !ending) (book.turn && book.theta > 0 ? stages.get(book.turn.t > 0.5 ? book.turn.b : book.turn.a) ?? s : s).light(k); if (s && s.live > 0.3 && !s.done && !s.co.busy && !book.turn) { s.done = true; if (book.cur > 0 && book.cur < LAST) ui.next.classList.add('go') }
+  const s = X.stage, k = 1 - Math.exp(-6 * dt); if (s && !ending) (book.turn && book.theta > 0 ? stages.get(book.turn.t > 0.5 ? book.turn.b : book.turn.a) ?? s : s).light(k); if (s && s.live > 0.3 && !s.done && !s.co.busy && !book.turn) { s.done = true; read.add(book.cur); face() }
   const B = stall.u.uBook.value, open = book.cur === 0 && !book.turn ? 0 : book.turn?.a === 0 ? clamp(book.turn.t * 1.6) : book.shutting >= 0 ? 1 - book.shutting : 1; B.x = -1.05 * open; fx.update(dt); stall.update(dt, X.t); eye.update(dt); if (ending) ending(dt); lamp.at(0, 0); lamp.draw(gl, scene); gl.render(scene, eye.cam); if (centre) { centre = false; ui.again() }
 }
 async function start() {

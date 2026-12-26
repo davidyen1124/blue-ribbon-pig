@@ -27,8 +27,9 @@ oil_drop_in (something big goes into hot oil: huge sizzle, 2 s), pan_clang ×3, 
 **Things**: stamp ×2 (big wooden rubber stamp slammed), tape_out ×2 (steel tape measure pulled out), tape_snap ×2 (it whips back in), fan_click, fan_loop (old electric fan), pump ×3 (bicycle pump stroke), stretch ×2 (balloon rubber
 under tension), balloon_fly (a big balloon farts round the room, 2.5 s), pop_big, gate ×1 (iron gate creaks), thunder ×2, school_bell, chalk ×2, water_rise (a room floods, 2 s), swim ×2, splash ×2, boing ×3, slip ×2, bonk ×3,
 whoosh ×4, thud ×3, slap ×2, run_loop (tiny hooves scrambling), skid, crash ×2 (kitchen pots everywhere), feathers, sparkle ×2, star_ding ×5 (five notes going up, for rating stars), angels (a short "aaah" choir, 2 s), fanfare (short, a bit
-crooked), record_scratch, crickets_loop (awkward silence), camera_flash, neon_on, cheer ×2 (small crowd), clap, laugh_small, ui_tap ×2, lamp_click (pull-cord lamp switch), night_loop (quiet market at night: distant scooter,
-crickets, a fridge hum), knife_sharpen (two slow strokes, for the last page), door_shut.
+crooked), record_scratch, crickets_loop (awkward silence), camera_flash, neon_on, cheer ×2 (small crowd), clap, laugh_small, ui_tap ×2, lamp_click (pull-cord lamp switch), stew_loop (the butcher's pot at night: slow
+simmering, a fridge hum, a distant scooter; nothing above 2 kHz, because crickets rang in the reader's ears here), chop (two slow cuts on
+the block, last page), chop_last (one more, in the dark), door_shut.
 
 ## Hand back
 `public/audio/s/index.json` (durations, loop points), `SOURCES.md`, and a short table in this file under "Heard" (clip, what you heard, score). List anything you are unsure about at the top.
@@ -211,7 +212,8 @@ I listened to all 182 AAC clips as mono 24 kHz WAVs, including all eight loop jo
 | ui_tap_1 | Tiny dry tick | 9 |
 | ui_tap_2 | Brighter tick | 9 |
 | lamp_click | Double switch click | 9 |
-| knife_sharpen | Two drawn-out scraping rings | 9 |
+| chop | Two substantial wooden thocks, no metallic edge | 8 |
+| chop_last | One heavier, darker, final impact | 9 |
 | door_shut | Solid slam and brief resonance | 9 |
 | sizzle_loop | Close sizzling with irregular crackles | 9 |
 | bubbles_loop | Dense cartoon bubbling, smooth repeat | 10 |
@@ -220,4 +222,4 @@ I listened to all 182 AAC clips as mono 24 kHz WAVs, including all eight loop jo
 | fan_loop | Steady sputtering motor flutter | 9 |
 | run_loop | Immediate galloping clatter | 10 |
 | crickets_loop | Continuous high trilling with a faint distant bark | 8 |
-| night_loop | Crickets over low hum, small engine passes and fades | 9 |
+| stew_loop | Wet, rolling bubbles, low hum, a passing engine; nothing high | 8 |

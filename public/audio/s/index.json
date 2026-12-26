@@ -687,10 +687,6 @@
     "file": "lamp_click.m4a",
     "dur": 0.257
   },
-  "knife_sharpen": {
-    "file": "knife_sharpen.m4a",
-    "dur": 2.738
-  },
   "door_shut": {
     "file": "door_shut.m4a",
     "dur": 0.917
@@ -751,8 +747,16 @@
       5.06
     ]
   },
-  "night_loop": {
-    "file": "night_loop.m4a",
+  "chop": {
+    "file": "chop.m4a",
+    "dur": 1.511
+  },
+  "chop_last": {
+    "file": "chop_last.m4a",
+    "dur": 0.658
+  },
+  "stew_loop": {
+    "file": "stew_loop.m4a",
     "dur": 9.12,
     "loop": [
       0.06,
