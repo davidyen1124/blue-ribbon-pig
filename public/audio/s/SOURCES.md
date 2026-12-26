@@ -1,7 +1,7 @@
 # Sound sources
 
 Built with `tools/sounds.py`. Each linked Freesound page identified its HQ preview as [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-Original synthesis uses swept oscillators for squeaks, glints, drips, falls, pops and stars, plus a motor and fridge under the simmering pot.
+Original synthesis uses swept oscillators for squeaks, glints, drips, falls and pops, plus a motor and fridge under the simmering pot.
 
 | Clips | Recording | Author | Licence |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Original synthesis uses swept oscillators for squeaks, glints, drips, falls, pop
 | page_land_2, popdown_1, popdown_2 | [Book Dropping 2.wav](https://freesound.org/people/LightDJ/sounds/267482/) | LightDJ | CC0 1.0 |
 | cover_open | [Wood Creak Single V10](https://freesound.org/people/Rudmer_Rotteveel/sounds/506665/) | Rudmer_Rotteveel | CC0 1.0 |
 | cover_open, cover_shut | [Book Drop - 10](https://freesound.org/people/SpaceJoe/sounds/484906/) | SpaceJoe | CC0 1.0 |
-| chop_last, cover_shut, thud_1 | [foley_Cardboard Box Drop.wav](https://freesound.org/people/ittou/sounds/465451/) | ittou | CC0 1.0 |
+| chop_last, cover_shut, star_ding_5, thud_1 | [foley_Cardboard Box Drop.wav](https://freesound.org/people/ittou/sounds/465451/) | ittou | CC0 1.0 |
 | popup_1, popup_2, popup_3, popup_4, popup_5 | [pencil snap break wood crack fruit stem branch twig.flac](https://freesound.org/people/kyles/sounds/637746/) | kyles | CC0 1.0 |
 | letter_pop_1, letter_pop_2, letter_pop_3, letter_pop_4, popup_1, popup_2, popup_3, popup_4, popup_5, veg_drop_1, veg_drop_2 | [Pop sound](https://freesound.org/people/deraj/sounds/202230/) | deraj | CC0 1.0 |
 | squash_1 | Synthesized (rubber0) | Original | Original |
@@ -123,11 +123,8 @@ Original synthesis uses swept oscillators for squeaks, glints, drips, falls, pop
 | skid | [chair wood old push slide across concrete floor scrape.flac](https://freesound.org/people/kyles/sounds/455673/) | kyles | CC0 1.0 |
 | sparkle_1, sparkle_2 | [Bottle_Clink.mp3](https://freesound.org/people/schoman3/sounds/506913/) | schoman3 | CC0 1.0 |
 | sparkle_1, sparkle_2 | [clinking glass.aiff](https://freesound.org/people/TheWah/sounds/104815/) | TheWah | CC0 1.0 |
-| star_ding_1 | Synthesized (star0) | Original | Original |
-| star_ding_2 | Synthesized (star1) | Original | Original |
-| star_ding_3 | Synthesized (star2) | Original | Original |
-| star_ding_4 | Synthesized (star3) | Original | Original |
-| star_ding_5 | Synthesized (star4) | Original | Original |
+| star_ding_1, star_ding_2, star_ding_3, star_ding_4, star_ding_5 | [Reception Bell](https://freesound.org/people/FlashTrauma/sounds/398281/) | FlashTrauma | CC0 1.0 |
+| chop, chop_last, star_ding_5 | [Chopping Board](https://freesound.org/people/Ultra-Edward/sounds/795433/) | Ultra-Edward | CC0 1.0 |
 | angels | [AHHHH](https://freesound.org/people/random_intruder/sounds/392172/) | random_intruder | CC0 1.0 |
 | fanfare | [Tada Fanfare A](https://freesound.org/people/plasterbrain/sounds/397355/) | plasterbrain | CC0 1.0 |
 | fanfare | [Party horn.wav](https://freesound.org/people/audiosmedia/sounds/170583/) | audiosmedia | CC0 1.0 |
@@ -142,7 +139,6 @@ Original synthesis uses swept oscillators for squeaks, glints, drips, falls, pop
 | laugh_small | [AF Crowd Small Laugh.wav](https://freesound.org/people/mglennsound/sounds/678668/) | mglennsound | CC0 1.0 |
 | ui_tap_1, ui_tap_2 | [Button Tick](https://freesound.org/people/NenadSimic/sounds/268108/) | NenadSimic | CC0 1.0 |
 | lamp_click | [Switch Light 06.wav](https://freesound.org/people/tbrook/sounds/348224/) | tbrook | CC0 1.0 |
-| chop, chop_last | [Chopping Board](https://freesound.org/people/Ultra-Edward/sounds/795433/) | Ultra-Edward | CC0 1.0 |
 | door_shut | [Bathroom door slam shut_more air.wav](https://freesound.org/people/tlcolbe/sounds/406635/) | tlcolbe | CC0 1.0 |
 | timer_tick_loop | [Kitchen Wall Clock Ticking 2](https://freesound.org/people/giddster/sounds/434841/) | giddster | CC0 1.0 |
 | fan_loop | [Various Helicopter Loops](https://freesound.org/people/qubodup/sounds/162367/) | qubodup | CC0 1.0 |

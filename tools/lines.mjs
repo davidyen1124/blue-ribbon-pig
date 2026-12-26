@@ -22,7 +22,7 @@ n1e N [casual] 翻頁的時候喔，如果有聽到慘叫……不要理他們�
 n2a N [gentle] 阿公去年去台北的大飯店，就沒有再回來了。
 n2b N [casual] 今年過年，飯店終於把他送回來了。
 p2a P [impressed] 哇，阿公曬得好黑喔！
-n2c N [proud] 他在飯店很紅欸，評價四點八顆星。
+n2c N [proud] 他在飯店很紅欸，評價喔，四點八顆星。
 m2a M [deadpan] 扣掉的零點二，一定是太鹹啦。
 p2b P [casual] 媽，我以後也要去大飯店當主廚。
 m2b M [casual] 可以啊，你記得站對邊就好。

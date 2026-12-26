@@ -26,7 +26,7 @@ glass_smack (something flat hits a window pane), glass_squeak (slides down it, 1
 oil_drop_in (something big goes into hot oil: huge sizzle, 2 s), pan_clang ×3, plate ×2, cloche_open (silver lid lifted, ringing), cloche_close, timer_tick_loop, timer_ding, cutlery ×2.
 **Things**: stamp ×2 (big wooden rubber stamp slammed), tape_out ×2 (steel tape measure pulled out), tape_snap ×2 (it whips back in), fan_click, fan_loop (old electric fan), pump ×3 (bicycle pump stroke), stretch ×2 (balloon rubber
 under tension), balloon_fly (a big balloon farts round the room, 2.5 s), pop_big, gate ×1 (iron gate creaks), thunder ×2, school_bell, chalk ×2, water_rise (a room floods, 2 s), swim ×2, splash ×2, boing ×3, slip ×2, bonk ×3,
-whoosh ×4, thud ×3, slap ×2, run_loop (tiny hooves scrambling), skid, crash ×2 (kitchen pots everywhere), feathers, sparkle ×2, star_ding ×5 (five notes going up, for rating stars), angels (a short "aaah" choir, 2 s), fanfare (short, a bit
+whoosh ×4, thud ×3, slap ×2, run_loop (tiny hooves scrambling), skid, crash ×2 (kitchen pots everywhere), feathers, sparkle ×2, star_ding ×5 (one real reception bell, struck again and again, for rating stars; the fifth is a dud), angels (a short "aaah" choir, 2 s), fanfare (short, a bit
 crooked), record_scratch, crickets_loop (awkward silence), camera_flash, neon_on, cheer ×2 (small crowd), clap, laugh_small, ui_tap ×2, lamp_click (pull-cord lamp switch), stew_loop (the butcher's pot at night: slow
 simmering, a fridge hum, a distant scooter; nothing above 2 kHz, because crickets rang in the reader's ears here), chop (two slow cuts on
 the block, last page), chop_last (one more, in the dark), door_shut.
@@ -195,11 +195,11 @@ I listened to all 182 AAC clips as mono 24 kHz WAVs, including all eight loop jo
 | feathers | Flutter mixed with rustling | 8 |
 | sparkle_1 | Tinkling cascade | 10 |
 | sparkle_2 | Bright scattered chimes | 9 |
-| star_ding_1 | Warm low bell note | 9 |
-| star_ding_2 | Clear higher chime | 9 |
-| star_ding_3 | Singing middle ping | 9 |
-| star_ding_4 | Bright high ping | 9 |
-| star_ding_5 | Top twinkle with a tail | 9 |
+| star_ding_1 | A real hotel desk bell, metallic ring with a mechanical click | 9 |
+| star_ding_2 | A real hotel desk bell, metallic ring with a mechanical click | 9 |
+| star_ding_3 | A real hotel desk bell, metallic ring with a mechanical click | 9 |
+| star_ding_4 | A real hotel desk bell, metallic ring with a mechanical click | 9 |
+| star_ding_5 | An abrupt dead thunk: the star that is missing | 9 |
 | angels | Full sustained ah chord | 10 |
 | fanfare | Triumphant brass with a broken ending | 10 |
 | record_scratch | Abrupt backward scratch | 10 |

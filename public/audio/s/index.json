@@ -621,23 +621,23 @@
   },
   "star_ding_1": {
     "file": "star_ding_1.m4a",
-    "dur": 0.65
+    "dur": 0.95
   },
   "star_ding_2": {
     "file": "star_ding_2.m4a",
-    "dur": 0.65
+    "dur": 0.95
   },
   "star_ding_3": {
     "file": "star_ding_3.m4a",
-    "dur": 0.65
+    "dur": 0.95
   },
   "star_ding_4": {
     "file": "star_ding_4.m4a",
-    "dur": 0.65
+    "dur": 0.95
   },
   "star_ding_5": {
     "file": "star_ding_5.m4a",
-    "dur": 0.65
+    "dur": 0.303
   },
   "angels": {
     "file": "angels.m4a",

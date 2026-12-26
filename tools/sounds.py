@@ -85,6 +85,7 @@ def slide(key, dur, pitches, decay=0, vibrato=0):
     return C(key)
 
 SYN = {}
+BELL = 'lowpass=f=2200,highshelf=f=2600:g=-7'
 squeaks = [slide('rubber'+str(i),.31,[390,910+i*85,750,260+i*53],3,.11) for i in range(4)]
 SFX = {
     'page_turn': [[C(src,a,d,r),C(489974,.18,.38,r,-8,.16),C(683096,.31,.49,.84,-13)]
@@ -152,7 +153,9 @@ SFX = {
                C(206171,.06,.7,r,-4,.52),C(816971,0,.54,r,-3,.78)] for r in (.81,1.26)],
     'feathers': [[C(405552,0,.59,1.4),C(489974,.41,.63,1.37,-5,.19)]],
     'sparkle': B['chandelier'],
-    'star_ding': [slide('star'+str(i),.65,[f*1.003,f,f],7) for i,f in enumerate((784,988,1175,1568,1976))],
+    # one real reception bell, struck again and again like a guest in a hurry (a scale would sound like a game); the fifth is a dud
+    'star_ding': [C(398281,0,.95*r,r,f=BELL+',afade=t=out:st=0.06:d=0.88:curve=cub') for r in (.655,.645,.662,.65)]
+               + [[C(398281,0,.03,.6,-6,f='lowpass=f=2500'),C(795433,3.72,.22,.9,f='lowpass=f=3000'),C(465451,.97,.3,1.1,-5,.03,f='lowpass=f=1500')]],
     'angels': [[C(392172,.1,2*r,r,-i*2) for i,r in enumerate((1,1.25,1.5))]],
     'fanfare': [[C(397355,.02,1.3),C(170583,.01,.78,.92,-7,.59)]],
     'record_scratch': [C(71853)], 'camera_flash': [[C(271010,.7,.56),C(456988,.04,.72,1.4,-6,.13)]],
@@ -326,7 +329,7 @@ def stew():
 
 def sources_md():
     rows = ['# Sound sources','', 'Built with `tools/sounds.py`. Each linked Freesound page identified its HQ preview as [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).',
-            'Original synthesis uses swept oscillators for squeaks, glints, drips, falls, pops and stars, plus a motor and fridge under the simmering pot.', '',
+            'Original synthesis uses swept oscillators for squeaks, glints, drips, falls and pops, plus a motor and fridge under the simmering pot.', '',
             '| Clips | Recording | Author | Licence |','|---|---|---|---|']
     used = {}
     for name, cuts in jobs.items():
