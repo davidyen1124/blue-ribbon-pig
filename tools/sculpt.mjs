@@ -70,7 +70,8 @@ const blotches = (seed, n, area, r0, r1, f) => { const q = rnd(seed), P = []; fo
 const stripes = (y, w) => { const t = y / w, s = abs(t - floor(t) - 0.5); return (s - 0.25) * w * 2 }
 const ring = (f, r) => (x, y, z) => abs(f(x, y, z)) - r
 const eyes = (f, x, y, r, sink = 0.32, r2 = r) => [[x, y, frontZ(f, x, y) - r * sink, r], [-x, y, frontZ(f, -x, y) - r2 * sink, r2]]
-const W1 = () => [1, 0], W0 = () => [0, 0]
+/** RIDE: sits on the skin and moves with it when the belly grows. */
+const W1 = () => [1, 0], W0 = () => [0, 0], RIDE = () => [0, -1]
 
 const PINK = '#f2a0a0', PINKL = '#f9c3bb', PINKD = '#d9727c', INK = '#4a1f26', CLOTH = '#fff8ea', BLUE = '#2456b8', BLUED = '#17357c', GOLD = '#f0b62c', STEEL = '#aeb6c2', WOOD = '#c98a4b', WOODD = '#8d5a2c'
 
@@ -98,14 +99,17 @@ M.pai = () => {
   const scarf = smin(0.02, torus(0, 0.487, 0.01, 0.182, 0.034, 0.9), knot)
   const band = (x, y, z) => max(abs(hypot(x, z) - 0.185) - 0.012, abs(y - 0.06) - 0.06) - 0.006
   const puff = (x, y, z) => { const a = atan2(z, x), l = cos(a * 6) * 0.5 + 0.5; return ell(0, 0.2, 0, 0.235 + 0.026 * l, 0.115, 0.235 + 0.026 * l)(x, y, z) }
-  const rib = uni(rot(box(0.03, -0.07, 0, 0.022, 0.07, 0.006, 0.004), [0, 0, 0], 'z', 0.3), rot(box(-0.03, -0.07, 0, 0.022, 0.07, 0.006, 0.004), [0, 0, 0], 'z', -0.3)), ros = (x, y, z) => { const a = atan2(y, x), r = 0.058 + 0.007 * cos(a * 12); return max(hypot(x, y) - r, abs(z) - 0.012) - 0.004 }
+  // the blue ribbon: a sash from the shoulder to the hip and a rosette with long tails on his chest
+  const cloth = grow(smin(0.1, body, ell(0, 0.6, 0.015, 0.2, 0.2, 0.2)), 0.013), sash = (x, y, z) => max(cloth(x, y, z), abs(x * (z > 0 ? 0.72 : -0.72) + (y - 0.335) * 0.7) - 0.042, y - 0.475, 0.12 - y), rc = [-0.105, 0.285], rz = frontZ(cloth, ...rc) + 0.012
+  const tails = uni(...[-1, 1].map((k) => rot(box(rc[0] + k * 0.028, rc[1] - 0.105, rz - 0.004, 0.026, 0.085, 0.006, 0.004), [rc[0], rc[1], rz], 'z', k * 0.24))), rose = (x, y, z) => { const X = x - rc[0], Y = y - rc[1], a = atan2(Y, X), r = 0.078 + 0.009 * cos(a * 14); return max(hypot(X, Y) - r, abs(z - rz - 0.012) - 0.014) - 0.004 }, coin = cyl(rc[0], rc[1], 0, 0.1, 0.1, 0); void coin
+  const seal = (x, y, z) => max(hypot(x - rc[0], y - rc[1]) - 0.043, abs(z - rz - 0.028) - 0.01) - 0.004
   return {
     parts: [
       join('body', part('b', all, { a: PINK, b2: '#6b2a35', c: PINKL, w, h: 0.0105, err: 0.0006, f: [nostril(H), (x, y, z) => max(blush(H)(x, y, z), min(0.135 - hypot(x, (y - 0.3) * 0.8), z - 0.05))] }), part('t', curl(0.33, -0.17), { a: PINK, w: (x, y, z) => [0, ss(-0.17, -0.27, z)], h: 0.007 })),
       mouth(H.full, 0.578, 0.3, 0.15), pigEar([0.185, 0.9, 0.0]),
       join('scarf', part('s', scarf, { a: BLUE, b2: '#dfe9ff', on: 'body', wear: 1, h: 0.009, f: [(x, y, z) => 0.009 - abs(hypot(x * 16 - Math.round(x * 16), (y + z) * 16 - Math.round((y + z) * 16)) - 0.0) / 16 - 0.0] })),
       join('hat', part('h1', band, { a: CLOTH, at: [0.02, 0.93, -0.01], wear: 1, h: 0.0095 }), part('h2', puff, { a: '#fffdf6', b2: '#e6dcc8', at: [0.02, 0.93, -0.01], wear: 1, h: 0.012, f: [(x, y, z) => 0.012 - abs(sin(atan2(z, x) * 3)) * 0.12] })),
-      join('ribbon', part('r1', rib, { a: BLUED, at: [-0.1, 0.35, 0.205], on: 'body', wear: 1, h: 0.0055 }), part('r2', ros, { a: BLUE, b2: '#ffe9a8', at: [-0.1, 0.35, 0.205], on: 'body', wear: 1, h: 0.006, f: [(x, y) => 0.03 - hypot(x, y)] })),
+      join('ribbon', part('r0', sash, { a: BLUE, b2: '#ffe9a8', on: 'body', wear: 1, h: 0.0085, err: 0.0005, f: [(x, y, z) => 0.0055 - abs(abs(x * (z > 0 ? 0.72 : -0.72) + (y - 0.335) * 0.7) - 0.03)] }), part('r1', tails, { a: BLUED, b2: '#ffe9a8', w: RIDE, on: 'body', wear: 1, h: 0.0055 }), part('r2', rose, { a: BLUE, b2: '#7fb2ff', w: RIDE, on: 'body', wear: 1, h: 0.006, f: [(x, y) => 0.008 - abs(hypot(x - rc[0], y - rc[1]) - 0.062)] }), part('r3', seal, { a: GOLD, b2: '#fff3bf', w: RIDE, on: 'body', wear: 1, h: 0.0055, f: [(x, y) => 0.004 - abs(hypot(x - rc[0], y - rc[1]) - 0.032)] })),
     ],
     ...pigDef(H, { eyes: eyes(H.bare, 0.118, 0.838, 0.102, 0.42, 0.108), neck: [0, 0.5, 0], arm: [0.18, 0.42, 0.04], leg: [0.1, 0.16, 0], r: [0.043, 0.047], height: 1.0 }),
   }
@@ -172,7 +176,7 @@ M.wolf = () => {
   const st = twin(chain([[0.0, 0, 0.02, 0.026], [0.07, -0.012, 0.0, 0.03], [0.15, 0.0, -0.04, 0.022], [0.205, 0.045, -0.07, 0.013], [0.19, 0.09, -0.075, 0.009], [0.155, 0.085, -0.065, 0.006]], 0.016))
   const ear = smin(0.02, cap([0, 0, 0], [0.05, 0.2, 0], 0.075, 0.012), cap([-0.02, 0.02, 0], [0.04, 0.12, 0], 0.06, 0.02))
   return { parts: [join('body', part('b', all, { a: G1, b2: G2, c: '#3f465c', w: (x, y, z) => [ss(1.04, 1.2, y + z * 0.12), 0], h: 0.0125, err: 0.0007, f: [(x, y, z) => max(min(1.235 - y, z - 0.03, y - 1.0), fur(x, y, z) < 0.01 ? 1.2 - y : -1), (x, y, z) => min(0.022 - abs(x) + (y - 1.38) * 0.4, y - 1.36, 0.16 - z)] }), part('tl', tail, { a: G1, b2: G2, w: (x, y, z) => [0, ss(-0.15, -0.5, z)], h: 0.012, f: [(x, y) => y - 0.66] }), part('n', nose, { a: '#22181f', w: W1, h: 0.0085, gloss: 1 }), part('te', teeth, { a: '#fff6dd', w: W1, h: 0.0065 }),
-      part('co', coat, { a: '#fffaf0', b2: BLUE, c: '#d9cfc0', w: W0, h: 0.0125, err: 0.0005, f: [(x, y, z) => min(sash(x, y), z + 0.02), (x, y, z) => min(0.006 - abs(x + 0.012), z)] }), part('bt', buttons, { a: GOLD, w: W0, h: 0.0075 }), part('cl', collar, { a: '#fffdf6', w: (x, y) => [0.15, 0], h: 0.01 }), part('md', med, { a: GOLD, b2: '#fff0b0', w: W0, h: 0.0075, f: [(x, y) => 0.028 - hypot(x - 0.175, y - 0.5)] })),
+      part('co', coat, { a: '#fffaf0', b2: BLUE, c: '#d9cfc0', w: W0, h: 0.0125, err: 0.0005, f: [(x, y, z) => min(sash(x, y), z + 0.02), (x, y, z) => min(0.006 - abs(x + 0.012), z)] }), part('bt', buttons, { a: GOLD, w: RIDE, h: 0.0075 }), part('cl', collar, { a: '#fffdf6', w: (x, y) => [0.15, 0], h: 0.01 }), part('md', med, { a: GOLD, b2: '#fff0b0', w: RIDE, h: 0.0075, f: [(x, y) => 0.028 - hypot(x - 0.175, y - 0.5)] })),
     join('jaw', part('j', jaw, { a: G2, b2: '#7d2734', at: [0, 1.16, 0.12], h: 0.0095, f: [(x, y, z) => min(y - 0.034, 0.06 - abs(x))] }), part('lt', lt, { a: '#fff6dd', at: [0, 1.16, 0.12], h: 0.0055 }), part('tg', tongue, { a: '#e86a78', at: [0, 1.16, 0.12], h: 0.0085 })),
     part('earL', ear, { a: G1, b2: '#d99aa4', at: [0.12, 1.44, -0.02], h: 0.0085, f: [(x, y, z) => min(z - 0.004, 0.034 - abs(x - y * 0.25), y - 0.01)] }),
     join('hat', part('h1', band, { a: CLOTH, at: [-0.01, 1.45, -0.03], wear: 1, h: 0.0095 }), part('h2', puff, { a: '#fffdf6', b2: '#e6dcc8', at: [-0.01, 1.45, -0.03], wear: 1, h: 0.012, f: [(x, y, z) => 0.012 - abs(sin(atan2(z, x) * 3.5)) * 0.12] })),
@@ -183,9 +187,9 @@ M.wolf = () => {
 M.hen = () => {
   const body = smin(0.16, ell(0, 0.42, -0.03, 0.27, 0.25, 0.3), ell(0, 0.8, 0.06, 0.135, 0.17, 0.135)), tail = smin(0.02, ...[-0.5, -0.17, 0.17, 0.5].map((a) => cap([a * 0.12, 0.48, -0.24], [a * 0.36, 0.82 - abs(a) * 0.16, -0.46], 0.062, 0.05))), all = smin(0.05, body, tail)
   const comb = smin(0.015, sph(0, 0.99, 0.12, 0.044), sph(0, 1.025, 0.055, 0.056), sph(0, 1.0, -0.015, 0.046)), wattle = twin(ell(0.024, 0.695, 0.2, 0.026, 0.05, 0.022)), beak = rot(ell(0, 0.802, 0.215, 0.052, 0.032, 0.1), [0, 0.802, 0.215], 'x', -0.12)
-  const scarf = smin(0.015, torus(0, 0.61, 0.035, 0.158, 0.034, 0.9), ell(0.05, 0.56, 0.2, 0.03, 0.06, 0.016), ell(-0.03, 0.555, 0.205, 0.03, 0.062, 0.016)), bag = smin(0.012, box(0.34, 0.28, 0.12, 0.085, 0.062, 0.035, 0.03)), strap = rot(torus(0.34, 0.36, 0.12, 0.062, 0.009), [0.34, 0.36, 0.12], 'x', PI / 2)
+  const scarf = smin(0.015, torus(0, 0.61, 0.035, 0.158, 0.034, 0.9), ell(0.05, 0.56, 0.2, 0.03, 0.06, 0.016), ell(-0.03, 0.555, 0.205, 0.03, 0.062, 0.016)), bag = box(0, -0.12, 0, 0.085, 0.062, 0.035, 0.03), strap = rot(torus(0, -0.045, 0, 0.055, 0.009), [0, -0.045, 0], 'x', PI / 2)
   const scal = (x, y, z) => { const a = atan2(x, z + 0.05), r = y * 15 + ((((floor(a * 3.2) % 2) + 2) % 2) * 0.5), u = abs((((a * 3.2) % 1) + 1) % 1 - 0.5), v = ((r % 1) + 1) % 1; return (y < 0.6 ? 1 : -1) * 0.05 * (0.1 - abs(v - 0.25 - u * u * 2.2)) }
-  return { parts: [join('body', part('b', all, { a: '#fbf1e0', b2: '#d8b58c', w: (x, y, z) => [ss(0.56, 0.74, y) * ss(-0.24, -0.1, z), ss(-0.24, -0.42, z)], h: 0.0115, err: 0.0005, f: [scal] }), part('c', uni(comb, wattle), { a: '#dc2a30', w: W1, h: 0.008 }), part('k', beak, { a: '#f6a92c', w: W1, h: 0.007 }), part('s', scarf, { a: '#7d4fb8', b2: '#ffd6f0', w: () => [0.35, 0], h: 0.0085, f: [(x, y, z) => 0.011 - hypot(x * 18 - Math.round(x * 18), (y + z) * 18 - Math.round((y + z) * 18)) / 18] }), part('g', uni(bag, strap), { a: '#8e3b2c', w: W0, h: 0.008 })), part('jaw', ell(0, 0, 0.055, 0.042, 0.022, 0.075), { a: '#dc8a1c', at: [0, 0.772, 0.15], h: 0.006 })],
+  return { parts: [join('body', part('b', all, { a: '#fbf1e0', b2: '#d8b58c', w: (x, y, z) => [ss(0.56, 0.74, y) * ss(-0.24, -0.1, z), ss(-0.24, -0.42, z)], h: 0.0115, err: 0.0005, f: [scal] }), part('c', uni(comb, wattle), { a: '#dc2a30', w: W1, h: 0.008 }), part('k', beak, { a: '#f6a92c', w: W1, h: 0.007 }), part('s', scarf, { a: '#7d4fb8', b2: '#ffd6f0', w: () => [0.35, 0], h: 0.0085, f: [(x, y, z) => 0.011 - hypot(x * 18 - Math.round(x * 18), (y + z) * 18 - Math.round((y + z) * 18)) / 18] })) , join('bag', part('g', uni(bag, strap), { a: '#8e3b2c', b2: '#f7c531', on: 'body', h: 0.008, f: [(x, y, z) => min(0.014 - hypot(x, y + 0.095), z)] })), part('jaw', ell(0, 0, 0.055, 0.042, 0.022, 0.075), { a: '#dc8a1c', at: [0, 0.772, 0.15], h: 0.006 })],
     eyes: [[0.075, 0.885, 0.147, 0.068], [-0.078, 0.89, 0.145, 0.076]], brow: [0.078, 0.985, 0.165, 0.055], neck: [0, 0.62, 0.02], ink: '#4a1a12', mouthAt: [0, 0.79, 0.28], hand: '#e9d3b2', limb: '#fbf1e0', foot: '#f6a92c', kind: 'wing', arm: [0.235, 0.5, 0.0], leg: [0.095, 0.22, 0], r: [0.05, 0.02], height: 1.03 }
 }
 // ═══════════════════════════════════════ things that only have a face

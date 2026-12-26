@@ -32,13 +32,25 @@ how the stall around it is rebuilt and baked, [SOUND.md](SOUND.md) how every eff
 | The stall | `docs/3D-notes.md` |
 
 ## Things to know
-- **Everything rides the paper.** An `Item` stands on the left or right page. Its hinge follows the page, and it is pressed
-  flat when there is no room, so people really are squashed when you turn. `s.leave` is what a scene does at that moment.
+- **Everything rides the paper.** The whole scene is bent in the vertex shader (`fan()` in `src/look.ts`): the angle a point
+  has around the spine is squeezed into the space that is left between the two pages, so scenery, people and lettering fold
+  together and nothing is cut in half. `Book.fan` hands each scene the curve of the moving page. Normals go through the
+  inverse transpose of the same bend; without it a flattened head flips between lit and dark. `s.leave` is what a scene does
+  when the page starts to move. Things that must not fold (`Item.free`) are drawn as they are.
+- **Things that come in later** use `.later()`: they are not there at all until the scene says so. Parked outside the page they
+  would swing through the picture during a turn.
+- **No flicker.** The hand-drawn wobble is still, not redrawn every few frames; fine paper lines fade out when they get
+  narrower than a pixel. In the riffle behind the cover every sheet has its own height on both sides.
+- **Arms and heads** (`src/actor.ts`): heads turn only as far as a neck can, hands are given a place (`reach`, `hands`) and are
+  pushed out of bodies. The butcher's two hands hold the ruler; the ruler is drawn between them.
 - **Colours are painted values**: the renderer writes linear sRGB without tone mapping, and only the stall goes through a
   film curve in its own shader.
+- **The whole book is always in the picture**, on every screen. A shot can only lean, not come closer.
 - **The camera moves back, never the balloon.** A balloon stays where it appeared; `Eye.fit` makes room before it opens.
-- **v4 voices** like to say short lines twice, and Taiwanese ones slip into Cantonese. Whisper hears the first, not the
-  second; every clip was listened to.
+- **v4 voices** like to say short lines twice, and Taiwanese ones slip into Cantonese or a mainland newsreader. Whisper hears
+  the first, not the other two. What works: the accent as the first tag (`[台灣腔]`, `[台灣國語]`), spoken words instead of
+  written ones, several seeds per line, and somebody who listens without knowing which is which. The chosen seed and accent
+  of every line are in `tools/cast.json`.
 - **iPhone Safari**: sound starts on the first tap and the context is rebuilt if a tab switch killed it; the canvas is
   sized from its own box, not the window.
 - A lost WebGL context reloads the page. A failed download is tried three times, then a button appears.

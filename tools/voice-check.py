@@ -10,4 +10,5 @@ for id, who, file, text in rows:
     got = r['text'].strip(); k = difflib.SequenceMatcher(None, norm(text), norm(got)).ratio()
     out[id] = dict(text=text, got=cc.convert(got), k=round(k, 2), words=[[w['word'], round(float(w['start']), 2), round(float(w['end']), 2)] for s in r['segments'] for w in s.get('words', [])])
     print(f"{'  ' if k > .84 else '✗ '}{id:6} {who} {k:.2f} {text}  →  {cc.convert(got)}", flush=True)
-json.dump(out, open('.local/heard.json', 'w'), ensure_ascii=False, indent=0)
+import os
+json.dump(out, open(os.environ.get('OUT', '.local/heard.json'), 'w'), ensure_ascii=False, indent=0)

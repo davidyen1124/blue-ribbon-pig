@@ -3,7 +3,7 @@ import opentype from 'opentype.js'
 import { execFileSync } from 'node:child_process'
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-const T = '藍帶豬排好名字大飯店第一顆蛋錄取通知校長認識食材放鬆下畢業考薄片照譜做新開幕晚安狼完合格', W = '啪砰咚滋咻啵嘎哇轟噗嘩噹喀咕嚕鏘呸嗝完！？～'
+const T = '0123456789藍帶豬排好名字大飯店第一顆蛋錄取通知校長認識食材放鬆下畢業考薄片照譜做新開幕晚安狼完合格', W = '第一二三天控肉合格啪砰咚滋咻啵嘎哇轟噗嘩噹喀咕嚕鏘呸嗝完！？～'
 const venv = process.env.HOME + '/Projects/RiceBallRiot/.venv/bin/python', dir = tmpdir() + '/brp-glyphs'; mkdirSync(dir, { recursive: true })
 const cut = (font, chars, wght) => {
   execFileSync(venv, ['-m', 'fontTools.subset', `art/fonts/${font}.ttf`, '--text=' + chars, `--output-file=${dir}/${font}.ttf`])

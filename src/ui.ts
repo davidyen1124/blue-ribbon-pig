@@ -11,7 +11,7 @@ export class UI {
   narrate(t: string) { if (t === this.capT) return; this.capT = t; const p = document.createElement('p'); words(p, t); this.cap.replaceChildren(p); this.cap.hidden = !t }
   /** A balloon is put in place once and stays there. */
   balloon(t: string, top: () => Vector3, mouth: () => Vector3, shout = false, under?: () => Vector3) {
-    const b = this.bal; b.hidden = false; b.className = shout ? 'shout' : ''; words(b.firstElementChild!, t); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; this.now = { top, mouth, under }; if (!under) X.cam.fit(top(), b.offsetHeight + 30 + this.safe('t')); this.seat(); return ++this.no
+    const b = this.bal; b.hidden = false; b.className = shout ? 'shout' : ''; words(b.firstElementChild!, t); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; this.now = { top, mouth, under }; this.seat(); return ++this.no
   }
   private no = 0
   /** Takes the balloon away, unless somebody else is talking by now. */
@@ -44,6 +44,6 @@ export class UI {
     p.el.style.left = Math.round(best[0]) + 'px'; p.el.style.top = Math.round(best[1]) + 'px'
   }
   /** After the window changed. */
-  again() { const n = this.now; if (n && !n.under) X.cam.fit(n.top(), this.bal.offsetHeight + 30 + this.safe('t')); if (n?.under) this.bal.hidden = true; else this.seat(); for (const p of this.pins) this.put(p); if (n?.under) { this.bal.hidden = false; this.seat() } }
+  again() { const n = this.now; if (n?.under) this.bal.hidden = true; else this.seat(); for (const p of this.pins) this.put(p); if (n?.under) { this.bal.hidden = false; this.seat() } }
   clear() { this.unballoon(); for (const p of this.pins) p.el.remove(); this.pins = []; this.narrate('') }
 }

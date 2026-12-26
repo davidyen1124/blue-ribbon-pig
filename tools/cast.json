@@ -1,125 +1,81 @@
 {
- "N": {
-  "stability": 0.5,
-  "seed": 713,
-  "voice": "Neil"
- },
- "P": {
-  "stability": 0.5,
-  "seed": 713,
-  "voice": "Mithi",
-  "pitch": 1.05
- },
- "M": {
-  "stability": 0.5,
-  "seed": 713,
-  "voice": "ChenF"
- },
- "W": {
-  "stability": 0.5,
-  "seed": 713,
-  "voice": "Hardy"
- },
- "H": {
-  "stability": 0.5,
-  "seed": 713,
-  "voice": "Jane",
-  "pitch": 1.04
- },
- "E": {
-  "stability": 0.5,
-  "seed": 713,
-  "voice": "Mithi",
-  "pitch": 1.3
- },
- "A": {
-  "stability": 0.5,
-  "seed": 713,
-  "voice": "KuoYu",
-  "pitch": 0.92
- },
- "S": {
-  "stability": 0.5,
-  "seed": 713,
-  "voice": "Devon",
-  "pitch": 1.12
- },
- "O": {
-  "stability": 0.5,
-  "seed": 713,
-  "voice": "Ting",
-  "pitch": 1.12
- },
- "F": {
-  "stability": 0.5,
-  "seed": 713,
-  "voice": "Stacy",
-  "pitch": 1.12
- },
- "K": {
-  "stability": 0.5,
-  "seed": 713,
-  "voice": "Andrew",
-  "pitch": 0.95
- },
- "C": {
-  "stability": 0.5,
-  "seed": 713,
-  "voice": "AnnaC",
-  "pitch": 1.15
- },
+ "N": {"stability":0.5,"seed":713,"voice":"Neil","who":"台灣腔"},
+ "P": {"stability":0.5,"seed":713,"voice":"Mithi","who":"七歲的台灣小朋友"},
+ "M": {"stability":0.5,"seed":713,"voice":"ChenF","who":"台灣國語"},
+ "W": {"stability":0.5,"seed":713,"voice":"Hardy","who":"台灣腔"},
+ "H": {"stability":0.5,"seed":713,"voice":"Chihiro","who":"台灣腔"},
+ "E": {"stability":0.5,"seed":713,"voice":"Mithi","who":"七歲的台灣小朋友"},
+ "A": {"stability":0.5,"seed":713,"voice":"Neil","who":"台灣腔][old man"},
+ "S": {"stability":0.5,"seed":713,"voice":"James","who":"台灣腔"},
+ "O": {"stability":0.5,"seed":713,"voice":"Evan","who":"台灣國語"},
+ "F": {"stability":0.5,"seed":713,"voice":"Yui","who":"台灣腔"},
+ "K": {"stability":0.5,"seed":713,"voice":"YiMin","who":"台灣腔"},
+ "C": {"stability":0.5,"seed":713,"voice":"YiMin","who":"台灣國語"},
  "lines": {
-  "a11": {
-   "seed": 33,
-   "tags": "[台灣腔][annoyed]"
-  },
-  "w8b": {
-   "seed": 403
-  },
-  "x6": {
-   "seed": 33,
-   "tags": "[台灣腔][deadpan]"
-  },
-  "w6c": {
-   "seed": 401,
-   "say": "里肌肉。"
-  },
-  "w6e": {
-   "seed": 12
-  },
-  "n7a": {
-   "seed": 22,
-   "tags": "[台灣腔][gentle][bedtime story]"
-  },
-  "p6b": {
-   "seed": 102
-  },
-  "p10a": {
-   "seed": 101
-  },
-  "n3a": {
-   "seed": 401
-  },
-  "w6b": {
-   "seed": 101
-  },
-  "n11a": {
-   "seed": 204
-  },
-  "c6": {
-   "seed": 403
-  },
-  "p9a": {
-   "seed": 402
-  },
-  "p11": {
-   "seed": 403
-  },
-  "p4c": {
-   "seed": 401
-  },
-  "n12f": {
-   "seed": 504
-  }
+  "w8c": {"seed":5},
+  "k0": {"seed":99},
+  "k1": {"seed":21},
+  "n1a": {"seed":99},
+  "p1a": {"seed":5},
+  "o1a": {"seed":5},
+  "k1a": {"seed":58},
+  "s1b": {"seed":58},
+  "n2b": {"seed":58},
+  "p2a": {"seed":58},
+  "n2c": {"seed":21},
+  "p2b": {"seed":5},
+  "m2b": {"seed":21},
+  "n3a": {"seed":21},
+  "n3b": {"seed":21},
+  "n3c": {"seed":58},
+  "n4a": {"seed":21},
+  "n4b": {"seed":58},
+  "p4a": {"seed":21},
+  "n4c": {"seed":5},
+  "w5a": {"seed":5},
+  "w5c": {"seed":21},
+  "n5b": {"seed":21},
+  "n6a": {"seed":5},
+  "w6a": {"seed":21},
+  "w6b": {"seed":21},
+  "w6c": {"seed":21},
+  "w6d": {"seed":58},
+  "w6e": {"seed":21},
+  "w6f": {"say":"豬耳朵。"},
+  "n7a": {"seed":58},
+  "w7a": {"seed":21},
+  "w7b": {"seed":58},
+  "w7c": {"seed":21},
+  "n7b": {"say":"夾一片火腿，再加一片氣司。"},
+  "p8a": {"seed":58},
+  "o8": {"seed":5},
+  "p8b": {"seed":99},
+  "n8b": {"seed":5},
+  "w8b": {"seed":58},
+  "p9a": {"seed":5},
+  "n9b": {"seed":21},
+  "w9b": {"seed":58},
+  "h10a": {"seed":5},
+  "p10a": {"seed":5},
+  "p10b": {"seed":58},
+  "n10b": {"seed":58},
+  "n11b": {"seed":21},
+  "w11a": {"seed":21},
+  "n11c": {"seed":21},
+  "a11": {"seed":5},
+  "m11a": {"seed":58},
+  "p11": {"seed":58},
+  "m11b": {"seed":58},
+  "n12a": {"who":"台灣國語","seed":5},
+  "n12b": {"seed":5},
+  "n12c": {"seed":21},
+  "n12g": {"seed":21},
+  "n12h": {"seed":58},
+  "n12i": {"seed":21},
+  "x12": {"seed":99},
+  "n1e": {"seed":99},
+  "w9a": {"seed":5},
+  "x3": {"seed":5},
+  "x10": {"seed":5}
  }
 }

@@ -21,7 +21,7 @@ export class Stall {
     this.group.add(glb.scene); this.group.scale.setScalar(10 / 3); glb.scene.updateMatrixWorld(true); glb.scene.traverse((o) => { if (o.name) this.node[o.name] = o })
     glb.scene.traverse((o) => { const m = o as Mesh; if (!m.isMesh) return; let up: Object3D | null = m, L: Info['lightmaps'][string] | undefined, top = ''; while (up && !L) { L = info.lightmaps[up.name]; up = up.parent } for (up = m; up; up = up.parent) if (/^(bulb|shade)_/.test(up.name)) { top = up.name; break } this.light(m, L && files.get(L.a.file) ? { a: files.get(L.a.file)!, b: files.get(L.b.file)!, ra: L.a.range, rb: L.b.range } : null, top) })
     for (const n of ['shade_1', 'shade_2', 'shade_3']) { const o = this.node[n]; if (o) this.swing.push({ o, q: o.quaternion.clone(), s: new Spring(0, 9, 0.35), k: rand(6) }) } scene.add(this.group)
-    this.man = new Actor('butcher', 2.32); this.man.root.position.set(0, -1.72, -2.86); this.man.root.visible = false; scene.add(this.man.root)
+    this.man = new Actor('butcher', 2.32); this.man.free = true; this.man.root.position.set(0, -1.72, -2.86); this.man.root.visible = false; scene.add(this.man.root)
   }
   private light(m: Mesh, L: { a: Texture; b: Texture; ra: number; rb: number } | null, top: string) {
     const mat = (m.material = (m.material as MeshStandardMaterial).clone()) as MeshStandardMaterial; if (mat.map) mat.map.anisotropy = 8; mat.toneMapped = false

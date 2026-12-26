@@ -18,14 +18,14 @@ const GEO: Record<Kind, () => BufferGeometry> = {
 const MAX: Record<Kind, number> = { puff: 150, cube: 170, drop: 130, feather: 90, star: 70, heart: 24, mist: 60, bub: 90 }
 const v = new Vector3(), q = new Quaternion()
 class Swarm {
-  bits: Bit[] = []; private ip: InstancedBufferAttribute; private iq: InstancedBufferAttribute; private ic: InstancedBufferAttribute; private next = 0; private geo: InstancedBufferGeometry; private shown = 0
+  mute = false; bits: Bit[] = []; private ip: InstancedBufferAttribute; private iq: InstancedBufferAttribute; private ic: InstancedBufferAttribute; private next = 0; private geo: InstancedBufferGeometry; private shown = 0
   constructor(kind: Kind, group: Group, ink: string) {
     const n = MAX[kind], b = GEO[kind](), g = (this.geo = new InstancedBufferGeometry()); g.setAttribute('position', b.attributes.position); g.setAttribute('normal', b.attributes.normal); if (b.index) g.setIndex(b.index)
     this.ip = new InstancedBufferAttribute(new Float32Array(n * 4), 4); this.iq = new InstancedBufferAttribute(new Float32Array(n * 4), 4); this.ic = new InstancedBufferAttribute(new Float32Array(n * 4).fill(1), 4); g.setAttribute('ip', this.ip); g.setAttribute('iq', this.iq); g.setAttribute('ic', this.ic); g.instanceCount = 0
     for (const o of ink ? [false, true] : [false]) { const m = new Mesh(g, flatMat(o ? ink : '#ffffff', { inst: true, outline: o, mist: ink ? undefined : kind === 'bub' ? 2 : 1 })); m.frustumCulled = false; if (!o && ink) casts(m); group.add(m) }
     for (let i = 0; i < n; i++) this.bits.push({ p: new Vector3(), v: new Vector3(), q: new Quaternion(), w: new Vector3(), s: 0, grow: 0, life: 0, age: 1, g: 0, drag: 0, floor: TOP, fade: 0.3, sway: 0 })
   }
-  add(o: Partial<Omit<Bit, 'q' | 'w'>> & { p: Vector3; v: Vector3 }, color: string, spin: number) { const i = this.next, b = this.bits[i]; this.next = (i + 1) % this.bits.length; b.p.copy(o.p); b.v.copy(o.v); b.q.random(); b.w.set(rand(-1, 1), rand(-1, 1), rand(-1, 1)).multiplyScalar(spin); b.s = o.s ?? 0.02; b.grow = o.grow ?? 0; b.life = o.life ?? 1; b.age = 0; b.g = o.g ?? 3; b.drag = o.drag ?? 0; b.floor = o.floor ?? TOP; b.fade = o.fade ?? 0.3; b.sway = o.sway ?? 0; const c = rgb(color); this.ic.setXYZW(i, c.r, c.g, c.b, 1); this.ic.needsUpdate = true }
+  add(o: Partial<Omit<Bit, 'q' | 'w'>> & { p: Vector3; v: Vector3 }, color: string, spin: number) { if (this.mute) return; const i = this.next, b = this.bits[i]; this.next = (i + 1) % this.bits.length; b.p.copy(o.p); b.v.copy(o.v); b.q.random(); b.w.set(rand(-1, 1), rand(-1, 1), rand(-1, 1)).multiplyScalar(spin); b.s = o.s ?? 0.02; b.grow = o.grow ?? 0; b.life = o.life ?? 1; b.age = 0; b.g = o.g ?? 3; b.drag = o.drag ?? 0; b.floor = o.floor ?? TOP; b.fade = o.fade ?? 0.3; b.sway = o.sway ?? 0; const c = rgb(color); this.ic.setXYZW(i, c.r, c.g, c.b, 1); this.ic.needsUpdate = true }
   update(dt: number, t: number) {
     let top = 0; this.bits.forEach((b, i) => {
       if (b.age >= b.life) { this.ip.setW(i, 0); return } b.age += dt; top = i + 1; const k = Math.exp(-b.drag * dt); b.v.multiplyScalar(k); b.v.y -= b.g * dt; if (b.sway) { b.v.x += Math.sin(t * 5 + i) * b.sway * dt; b.v.z += Math.cos(t * 4 + i * 2) * b.sway * dt } b.p.addScaledVector(b.v, dt); b.s += b.grow * dt
@@ -36,6 +36,7 @@ class Swarm {
     if (top || this.shown) { this.ip.needsUpdate = this.iq.needsUpdate = true } this.shown = top; this.geo.instanceCount = top
   }
   clear() { for (const b of this.bits) b.age = b.life = 0 }
+  fade() { for (const b of this.bits) { b.life = Math.min(b.life, b.age + 0.22); b.fade = 0.2 } }
 }
 const max0 = (x: number) => (x > 0 ? x : 0)
 export class Fx {
@@ -43,6 +44,9 @@ export class Fx {
   constructor() { const ink: Record<Kind, string> = { puff: '#8a7390', cube: '#8a7a70', drop: '#4a2a26', feather: '#5a3a30', star: '#7a4a10', heart: '#7a1a30', mist: '', bub: '' }; for (const k of Object.keys(GEO) as Kind[]) this.sw[k] = new Swarm(k, this.group, ink[k]) }
   update(dt: number) { this.t += dt; for (const k in this.sw) this.sw[k as Kind].update(dt, this.t) }
   clear() { for (const k in this.sw) this.sw[k as Kind].clear() }
+  /** Everything in the air goes away softly (the page is about to turn). */
+  fade() { for (const k in this.sw) this.sw[k as Kind].fade() }
+  set mute(on: boolean) { for (const k in this.sw) this.sw[k as Kind].mute = on }
   /** A cloud of flour, dust or smoke. */
   puff(p: Vector3, n = 10, size = 0.05, color = '#fffaf0', speed = 0.5, life = 0.9, up = 0.3) { for (let i = 0; i < n; i++) { v.set(rand(-1, 1), rand(-0.3, 1), rand(-1, 1)).normalize().multiplyScalar(rand(0.3, 1) * speed); v.y += up * rand(0.3, 1); this.sw.puff.add({ p, v, s: size * rand(0.5, 1.1), grow: size * 0.6, life: life * rand(0.6, 1.2), g: -0.1, drag: 3.2, fade: life * 0.6 }, color, 1) } }
   steam(p: Vector3, size = 0.03, color = '#ffffff') { v.set(rand(-0.05, 0.05), rand(0.16, 0.3), rand(-0.03, 0.03)); this.sw.mist.add({ p: q0.copy(p).add(v2.set(rand(-1, 1) * size, 0, rand(-1, 1) * size)), v, s: size * rand(0.7, 1.3), grow: size * 1.5, life: rand(0.8, 1.5), g: -0.05, drag: 0.6, fade: 0.8, sway: 0.4 }, color, 0.6) }

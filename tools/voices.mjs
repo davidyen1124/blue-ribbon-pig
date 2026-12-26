@@ -1,6 +1,5 @@
 // ElevenLabs eleven_v4, Taiwan Mandarin. Paid requests happen only here; every take is cached in .local/voices/takes.
-//   node tools/voices.mjs audition            chef candidates, two lines each
-//   node tools/voices.mjs record [id …]       every line of the script (or some)
+//   [SEEDS=1,2,3] node tools/voices.mjs record [id …]   every line of the script (or some), one take per seed
 //   node tools/voices.mjs mix                 trim, character treatment, level → public/audio/v/<id>.m4a + src/voice.json
 import {homedir} from 'node:os'
 import {existsSync,readFileSync,writeFileSync,mkdirSync,appendFileSync,statSync} from 'node:fs'
@@ -27,18 +26,15 @@ async function take(name,text,stability,seed,file,tries=0){
   writeFileSync(file,b); appendFileSync(QA+'/ledger.jsonl',JSON.stringify({file,name,text,stability,seed})+'\n'); return file
 }
 const conf=l=>{const base=CAST[l.who],o=(CAST.lines||{})[l.id]||{};return{...base,...o}}
-const fileOf=l=>{const c=conf(l);if(c.file)return c.file;const t=(c.tags||l.tags)+(c.say||l.text);return TAKES+'/'+l.id+'-'+createHash('sha256').update(c.voice+t+c.stability+c.seed).digest('hex').slice(0,8)+'.mp3'}
+// who = the accent, always the first tag: it matters more than the voice (heard blind, 12-25)
+const say=(l,c)=>`[${c.who}]${c.tags??l.tags} ${c.say||l.text}`
+const fileOf=(l,seed)=>{const c=conf(l);if(c.file&&!seed)return c.file;return TAKES+'/'+l.id+'-'+createHash('sha256').update(c.voice+say(l,c)+c.stability+(seed||c.seed)).digest('hex').slice(0,8)+'.mp3'}
 async function pool(jobs,n=6){let i=0;const bad=[];await Promise.all(Array.from({length:n},async()=>{while(i<jobs.length){const j=jobs[i++];try{await j()}catch(e){bad.push(e.message);console.log('✗',e.message)}}}));return bad}
 const [cmd,...ids]=process.argv.slice(2)
 const pick=SCRIPT.filter(l=>!ids.length||ids.includes(l.id))
-if(cmd==='audition'){
-  mkdirSync(QA+'/audition',{recursive:true})
-  const by=Object.fromEntries(SCRIPT.map(l=>[l.id,l])),jobs=[],want=JSON.parse(readFileSync('tools/audition.json','utf8'))
-  for(const [r,[vs,ls]] of Object.entries(want))for(const v of vs)for(const l of ls)jobs.push(()=>take(v,by[l].tags+' '+by[l].text,.5,713,`${QA}/audition/${r}-${v}-${l}.mp3`))
-  const bad=await pool(jobs);console.log(jobs.length,'takes',bad.length,'failed, credits',spent)
-}
 if(cmd==='record'){
-  await pool(pick.map(l=>async()=>{const c=conf(l);await take(c.voice,(c.tags||l.tags)+' '+(c.say||l.text),c.stability,c.seed,fileOf(l))}))
+  const seeds=(process.env.SEEDS||'').split(',').filter(Boolean).map(Number)
+  await pool(pick.flatMap(l=>{const c=conf(l);return(seeds.length?seeds:[c.seed]).map(s=>()=>take(c.voice,say(l,c),c.stability,s,fileOf(l,s)))}),8)
   console.log(pick.length,'lines, credits this run',spent)
 }
 // try id=voice|tags|words=… several seeds each; the listener (whisper + ears) picks, the winner goes into cast.json
@@ -48,7 +44,7 @@ if(cmd==='try'){
   for(const w of want)for(const s of w.seeds||[11,22,33])jobs.push(()=>take(w.voice,w.tags+' '+w.say,w.stability??.5,s,`${QA}/try/${w.id}-${w.voice}-${s}.mp3`))
   await pool(jobs,8);console.log(jobs.length,'takes, credits',spent)
 }
-if(cmd==='files')for(const l of pick)console.log(l.id,l.who,fileOf(l),l.text)
+if(cmd==='files'){const seeds=(process.env.SEEDS||'').split(',').filter(Boolean).map(Number);for(const l of pick)for(const s of seeds.length?seeds:[0])console.log(l.id+(s?'#'+s:''),l.who,fileOf(l,s),l.text)}
 if(cmd==='mix'){
   mkdirSync('public/audio/v',{recursive:true});const out={}
   await pool(SCRIPT.map(l=>async()=>{

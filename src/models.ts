@@ -51,6 +51,9 @@ export function limbGeometry(kind: Def['kind'], noLegs = false) {
     const b = pos.length / 3
     for (let i = 0; i <= RINGS; i++) for (let j = 0; j < SEG; j++) { const a = j / SEG * Math.PI * 2; pos.push(Math.cos(a), Math.sin(a), 0); nor.push(Math.cos(a), Math.sin(a), 0); ak.push(L, i / RINGS, 0) }
     for (let i = 0; i < RINGS; i++) for (let j = 0; j < SEG; j++) { const a = b + i * SEG + j, c = b + i * SEG + (j + 1) % SEG; idx.push(a, a + SEG, c, c, a + SEG, c + SEG) }
+    if (L < 2) { // a round shoulder
+      let from = b; for (let c = 1; c <= 4; c++) { const e = c / 4 * Math.PI / 2, q = Math.cos(e), z = -Math.sin(e), at = pos.length / 3; for (let j = 0; j < SEG; j++) { const a = j / SEG * Math.PI * 2; pos.push(Math.cos(a) * q, Math.sin(a) * q, z); nor.push(Math.cos(a) * q, Math.sin(a) * q, z); ak.push(L, 0, 0) } for (let j = 0; j < SEG; j++) { const k = (j + 1) % SEG; idx.push(at + j, from + j, at + k, at + k, from + j, from + k) } from = at }
+    }
     const m = L % 2 ? -1 : 1
     const blob = (x: number, y: number, z: number, rx: number, ry: number, rz: number, tilt = 0) => {
       const g = new SphereGeometry(1, 12, 9), P = g.attributes.position, k = pos.length / 3, v = new Vector3(), n = new Vector3(), ax = new Vector3(0, 0, 1)
@@ -60,6 +63,7 @@ export function limbGeometry(kind: Def['kind'], noLegs = false) {
     if (L < 2) { // hands: y goes on along the arm
       if (kind === 'wing') { blob(0, 0.05, 0, 0.075, 0.1, 0.026); blob(0.04, 0.12, 0, 0.034, 0.075, 0.018, -0.5); blob(0, 0.14, 0, 0.034, 0.08, 0.018); blob(-0.04, 0.12, 0, 0.034, 0.075, 0.018, 0.5) }
       else if (kind === 'paw') { blob(0, 0.03, 0, 0.056, 0.06, 0.046); for (const a of [-0.55, 0, 0.55]) blob(Math.sin(a) * 0.055, 0.045 + Math.cos(a) * 0.045, 0.004, 0.022, 0.038, 0.024, -a); blob(0.052, 0.012, 0.014, 0.018, 0.034, 0.02, -1) }
+      else if (kind === 'none') { blob(0, 0.05, 0, 0.088, 0.088, 0.05); for (const [a, l] of [[-0.42, 0.052], [-0.14, 0.064], [0.14, 0.062], [0.4, 0.05]]) blob(Math.sin(a) * 0.15, 0.06 + Math.cos(a) * 0.1, 0.006, 0.026, l, 0.028, -a); blob(0.092, 0.045, 0.018, 0.027, 0.055, 0.03, -0.9) }
       else { blob(0, 0.02, 0, 0.047, 0.054, 0.04); blob(0.018, 0.055, 0, 0.02, 0.026, 0.028); blob(-0.018, 0.055, 0, 0.02, 0.026, 0.028) }
     } else if (kind === 'wing') { for (const a of [-0.45, 0, 0.45]) blob(Math.sin(a) * 0.05, 0.014, 0.03 + Math.cos(a) * 0.04, 0.017, 0.015, 0.06); blob(0, 0.014, -0.03, 0.015, 0.014, 0.035) }
     else if (kind === 'paw') { blob(0, 0.036, 0.045, 0.062, 0.042, 0.1); for (const a of [-0.04, 0, 0.04]) blob(a, 0.03, 0.135, 0.022, 0.026, 0.03) }
