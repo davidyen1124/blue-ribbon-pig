@@ -18,12 +18,12 @@ A very gentle man reads it to you at bedtime. He knows the family well. He named
 
 | Page | What happens | What somebody says about it |
 | --- | --- | --- |
-| 1 | The children are introduced and measured. Everybody has gained three centimetres. | 「翻頁的時候如果有聽到慘叫，不要理他們喔。」 (If you hear screaming when you turn the page, just ignore them.) |
+| 1 | The children are introduced and measured. Everybody has gained three centimetres. | 「翻頁的時候喔，如果有聽到慘叫……不要理他們喔。」 (If you hear screaming when you turn the page, just ignore them.) |
 | 2 | Grandpa comes home from the hotel, under a silver lid. He got 4.8 stars. | 「哇，阿公曬得好黑喔！」 (Wow, Grandpa, what a tan!) |
 | 3 | Pai fries his first egg. A hen comes in, looking for her son. | 「那個……你要加胡椒嗎？」 (Um… would you like pepper with that?) |
 | 4 | He gets into cooking school. The letter says: don't eat for three days, and bathe in salt. | 「他泡了三天，有夠入味。」 (He soaked for three days. Very well seasoned.) |
 | 5 | The principal is a wolf with a kind face and a rubber stamp. | 「歡迎歡迎，食材！沒有啦，我是說同學。」 (Welcome, ingredients! I mean, students.) |
-| 6 | First class: know your ingredients. The principal's drool reaches the third row. | 「救命啊，我不會游泳！」 (Help, I can't swim! — a cabbage) |
+| 6 | First class: know your ingredients. The principal's drool reaches the third row. | 「救命啊！我、我不會游泳啊！」 (Help, I can't swim! — a cabbage) |
 | 7 | Second class: relax. A flour facial, an egg bath, a breadcrumb scrub. | 「免錢啦。你就是學費啊。」 (No charge. You are the tuition.) |
 | 8 | The final exam is a hot spring at 180 °C. Pai finally thinks about the title of the book. | 「你還在看什麼，翻頁啊！」 (What are you still looking at? Turn the page!) |
 | 9 | You turned the page. The wolf was standing on it. | 「我怎麼變這麼扁？」 (How did I get this flat?) |

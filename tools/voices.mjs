@@ -14,11 +14,13 @@ const V={"Jane":"0Aj540a9UWvQPWdx9Zq4","Neil":"auoHciLZJwKTwYUoRTYz","ChihWei":"
 const CAST=JSON.parse(readFileSync('tools/cast.json','utf8'))
 const key=()=>readFileSync(homedir()+'/.config/elevenlabs/tts.key','utf8').trim()
 let spent=0
+// clone_strength 1 is what keeps the accent: at 0 (the default) v4 smooths a native Taiwanese voice towards a mainland newsreader
+const SET=(stability)=>({stability,similarity_boost:1,clone_strength:1})
 async function take(name,text,stability,seed,file,tries=0){
   if(existsSync(file))return file
   const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+V[name]+'?output_format=mp3_44100_128',{method:'POST',
     headers:{'xi-api-key':key(),'Content-Type':'application/json'},signal:AbortSignal.timeout(120000),
-    body:JSON.stringify({text,model_id:'eleven_v4',language_code:'zh',voice_settings:{stability},seed})})
+    body:JSON.stringify({text,model_id:'eleven_v4',language_code:'zh',voice_settings:SET(stability),seed})})
   if((r.status===409||r.status===429)&&tries<6){await new Promise(f=>setTimeout(f,900*(tries+1)));return take(name,text,stability,seed,file,tries+1)}
   if(!r.ok){const t=await r.text();throw Error(r.status+' '+t.slice(0,300))}
   spent+=Number(r.headers.get('character-cost')||0)
@@ -26,9 +28,8 @@ async function take(name,text,stability,seed,file,tries=0){
   writeFileSync(file,b); appendFileSync(QA+'/ledger.jsonl',JSON.stringify({file,name,text,stability,seed})+'\n'); return file
 }
 const conf=l=>{const base=CAST[l.who],o=(CAST.lines||{})[l.id]||{};return{...base,...o}}
-// who = the accent, always the first tag: it matters more than the voice (heard blind, 12-25)
-const say=(l,c)=>`[${c.who}]${c.tags??l.tags} ${c.say||l.text}`
-const fileOf=(l,seed)=>{const c=conf(l);if(c.file&&!seed)return c.file;return TAKES+'/'+l.id+'-'+createHash('sha256').update(c.voice+say(l,c)+c.stability+(seed||c.seed)).digest('hex').slice(0,8)+'.mp3'}
+const say=(l,c)=>`${c.tags??l.tags} ${c.say||l.text}`
+const fileOf=(l,seed)=>{const c=conf(l);if(c.file&&!seed)return c.file;return TAKES+'/'+l.id+'-'+createHash('sha256').update('cs1'+c.voice+say(l,c)+c.stability+(seed||c.seed)).digest('hex').slice(0,8)+'.mp3'}
 async function pool(jobs,n=6){let i=0;const bad=[];await Promise.all(Array.from({length:n},async()=>{while(i<jobs.length){const j=jobs[i++];try{await j()}catch(e){bad.push(e.message);console.log('✗',e.message)}}}));return bad}
 const [cmd,...ids]=process.argv.slice(2)
 const pick=SCRIPT.filter(l=>!ids.length||ids.includes(l.id))

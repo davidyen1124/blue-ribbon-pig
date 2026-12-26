@@ -21,9 +21,9 @@ standing in it. Page 1 warns you about the screaming. On page 8 you use it: turn
 - No blood, no knives going in. Everything dark happens in what people say.
 
 ## Sound
-Voices: ElevenLabs v4, native Taiwanese library voices only. Several readings of every line are listened to blind (Astra), and
-only takes that sound like Taiwan get in. The words are written the way people talk (啦, 喔, 欸, 齁), because bookish lines pull
-the voice back to a newsreader. Music: ACE-Step, local.
+Voices: ElevenLabs v4, native Taiwanese library voices only. Every line has several takes: the accent is measured
+against real speakers from Taiwan and the mainland, the acting is judged by ear (Astra). The words are written the way people
+talk (啦, 喔, 欸, 齁), because bookish lines pull the voice back to a newsreader. Music: ACE-Step, local.
 Effects: CC0 recordings from Freesound, every one heard by Astra; under 8/10 is replaced.
 
 ## The book (units: one page = 1 wide, 0.9 deep; 阿排 = 0.4 high)

@@ -47,10 +47,14 @@ how the stall around it is rebuilt and baked, [SOUND.md](SOUND.md) how every eff
   film curve in its own shader.
 - **The whole book is always in the picture**, on every screen. A shot can only lean, not come closer.
 - **The camera moves back, never the balloon.** A balloon stays where it appeared; `Eye.fit` makes room before it opens.
-- **v4 voices** like to say short lines twice, and Taiwanese ones slip into Cantonese or a mainland newsreader. Whisper hears
-  the first, not the other two. What works: the accent as the first tag (`[台灣腔]`, `[台灣國語]`), spoken words instead of
-  written ones, several seeds per line, and somebody who listens without knowing which is which. The chosen seed and accent
-  of every line are in `tools/cast.json`.
+- **v4 voices**: `clone_strength: 1` is what keeps a Taiwanese voice Taiwanese. It is 0 by default, and then v4 smooths every
+  library voice towards a mainland newsreader (the API ignores settings it does not know, so check that it works). Mood tags
+  are fine; accent tags are not needed. Ears alone passed a mainland-sounding cast once, so the accent is now also measured:
+  a small classifier trained on real speakers from both sides (Common Voice, CC0). Compare only voices that read the
+  same words: some lines score low for everybody.
+- Lines that belong together (the wolf's shopping list, 敷臉／泡澡／去角質) are one take, cut at its pauses. v4 still says some
+  short lines twice, slips into Cantonese, or reads 起司 as "cheese": every clip is transcribed, and `said` in
+  `tools/cast.json` is what the voice was really given (頰 for 夾, so that it is read jiá).
 - **iPhone Safari**: sound starts on the first tap and the context is rebuilt if a tab switch killed it; the canvas is
   sized from its own box, not the window.
 - A lost WebGL context reloads the page. A failed download is tried three times, then a button appears.
