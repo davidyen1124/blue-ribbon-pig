@@ -139,7 +139,7 @@ const night: Scene = {
       yield s.tag('關書', { at: () => V(0.62, 0.42, 0.1), big: true, auto: 9 }); X.ui.unballoon(); S.play('cover_open'); s.par(during(s, 0.8, (k) => { X.book.shutting = min(0.999, k * k) })); yield 0.8; const C = X.shut(); C.shot({ ...BOTH, top: s.top, ease: 5 }); S.play('page_land'); S.play('crash', { v: 0.7 }); S.play('thud'); X.cam.shake(1.2); D.jolt(); X.fx.puff(V(0.55, 0.1, 0.42), 14, 0.05, '#efe2c4', 0.7, 0.8, 0.1); S.song('', 0.3); man.mood('shock'); man.pose = 'none'; yield 1.2
       man.pose = 'hips'; yield talk('n12k', 'sad', 0.4); for (const i of [1, 2, 0]) { S.play('lamp_click'); D.lamp(i, false); yield 0.4 } s.tint.setRGB(0.9, 0.9, 1.05); s.day = 0.62; s.glow.setRGB(0, 0, 0); C.shot({ ease: 1.4 }); s.par(during(s, 1.4, (k) => { D.a = 0.14 + 0.4 * k })); yield 1.5; man.root.visible = false
       C.peek(1); S.play('sniff', { v: 0.7 }); yield 1.1; S.play('oink', { v: 0.4 }); yield 0.5; yield s.say('n12i', undefined, { after: 0.7 })
-      S.loop('stew_loop', 0); S.play('lamp_click'); X.dark(1); D.a = 0; s.leave = undefined; yield 1.5; X.end(); yield 1.2; S.play('chop_last', { v: 0.9 })
+      S.loop('stew_loop', 0); S.play('lamp_click'); X.dark(1); D.a = 0; s.leave = undefined; yield 1.5; S.play('chop_last', { v: 0.9, delay: 1.2 }); X.end()
     })()); void pick; void damp
   },
 }
